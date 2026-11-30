@@ -74,7 +74,7 @@ export function scoreCards(s, roles, keys = []) {
         '</small>' +
         controls +
         rounds +
-        (effects || rapid ? '<span class="fx-chips">' + effects + rapid + '</span>' : '') +
+        (s.powerups || effects || rapid ? '<span class="fx-chips">' + effects + rapid + '</span>' : '') +
         '</span><b>' +
         esc(t.score) +
         '</b></article>'

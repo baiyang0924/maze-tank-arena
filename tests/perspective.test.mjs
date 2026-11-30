@@ -156,8 +156,7 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
       assert.doesNotMatch(await p.locator('#main').innerText(), /\bP\d+\b/i);
       const labels = await p.evaluate(() => Array.from(window.drawnNames));
       assert.ok(
-        labels.includes('▼ 我') &&
-          labels.includes(self) &&
+        labels.includes('▼ 我 · ' + self) &&
           labels.some((t) => t.startsWith('◇ 队友')) &&
           labels.some((t) => t.startsWith('△ 敌方'))
       );
@@ -227,17 +226,28 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
     assert.match(await host.locator('#modal-content').innerText(), /8 秒/);
     await photo(host, '06-道具图鉴');
     await host.click('#modal-close');
-    await wait(()=>h.latest().tanks[0].cooldown===0,'普通炮完成装填');
+    await wait(() => h.latest().tanks[0].cooldown === 0, '普通炮完成装填');
     await host.keyboard.press('Space');
     await host.locator('[data-act=saved-replay]').waitFor();
-    await click(host,'saved-replay');await host.waitForSelector('#replay-board');
-    await wait(()=>host.locator('#scores .neutral').count().then(n=>n===2),'回放中的两名中立参赛者');
-    assert.equal(await host.locator('#scores .self,#scores .enemy,#scores .ally').count(),0);
-    assert.ok(await host.evaluate(()=>window.drawnNames.has('○ 参赛者 · 玩家一号')));
-    await photo(host,'08-录像中立视角');await click(host,'home');
+    await click(host, 'saved-replay');
+    await host.waitForSelector('#replay-board');
+    await wait(
+      () =>
+        host
+          .locator('#scores .neutral')
+          .count()
+          .then((n) => n === 2),
+      '回放中的两名中立参赛者'
+    );
+    assert.equal(await host.locator('#scores .self,#scores .enemy,#scores .ally').count(), 0);
+    assert.ok(await host.evaluate(() => window.drawnNames.has('○ 参赛者 · 玩家一号')));
+    await photo(host, '08-录像中立视角');
+    await click(host, 'home');
     await click(host, 'leave');
     await host.waitForSelector('.hero');
-    checks.push('种子38按住前进拾取护盾；真实自伤返弹由护盾消耗，仍存活。对局中的图鉴解释两种道具。第二发返弹结束比赛后，回放地图、比分均使用中立名称。');
+    checks.push(
+      '种子38按住前进拾取护盾；真实自伤返弹由护盾消耗，仍存活。对局中的图鉴解释两种道具。第二发返弹结束比赛后，回放地图、比分均使用中立名称。'
+    );
     await setup('rapid');
     await wait(() => host.locator('.fx-chip.rapid').count(), '速射倒数提示');
     await photo(host, '07-速射武器状态');

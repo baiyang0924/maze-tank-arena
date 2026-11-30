@@ -18,6 +18,8 @@ import {
 } from './settings.js';
 import {mountPreview} from './preview.js';
 import {drawBoard} from './board.js';
+import {LiveMotion} from './controls.js';
+import {arenaFullscreen} from './fullscreen.js';
 import {tankRoles, scoreCards, itemGuide, itemNotice} from './perspective.js';
 
 const $ = (s) => document.querySelector(s),
@@ -66,12 +68,11 @@ let lastSaved = null,
 let roomError = '',
   seq = 0,
   pressed = new Set(),
-  dirty = true,
-  heldBySeat = new Map(),
+  pointers = new Map(),
   lastActions = new Map(),
-  tapEnds = new Map(),
-  lastInput = 0,
   displayedTick = -1;
+const motion = new LiveMotion(), changedSeats = new Set();
+let animation = 0, liveRoles;
 let effectFeed = [],
   rapidShots = new Map(),
   announceUntil = -1;
@@ -96,6 +97,7 @@ function captureFeedback(next) {
   }
 }
 const phaseName = {lobby: '等待开局', playing: '对局进行中', paused: '已暂停', finished: '比赛结束'};
+const fullscreen=arenaFullscreen(()=>{if(view==='game')drawLive(true);},toast);
 function saveSession(value) {
   try {
     if (value) sessionStorage.setItem(storeKey, JSON.stringify(value));
@@ -199,10 +201,14 @@ function connect() {
       waiting = false;
       if (room.phase === 'lobby' && (oldPhase !== 'lobby' || oldCode !== room.code)) state = null;
       if (oldPhase === 'finished' && room.phase !== 'finished') lastSaved = null;
-      if (oldPhase !== room.phase) clearInput();
+      if (oldPhase !== room.phase || oldCode !== room.code) {
+        clearInput();
+        resetLiveMotion();
+      }
       if (['home', 'room', 'game', ''].includes(view)) {
         if (room.phase === 'lobby') showRoom();
-        else if (view !== 'game' || oldPhase !== room.phase) showGame();
+        else if (view !== 'game') showGame();
+        else if (oldPhase !== room.phase) drawLive(true);
       }
       if (autoStart && room.phase === 'lobby') {
         autoStart = false;
@@ -214,6 +220,9 @@ function connect() {
       captureFeedback(m.state);
       state = m.state;
       if (view === 'game') {
+        motion.accept(state, performance.now(), connected && room?.phase === 'playing' && !document.hidden, changedSeats);
+        changedSeats.clear();
+        if (!lastActions.size && localOwners().length) sendInputs();
         drawLive();
         if (modalKind === 'stats' && modal.open && state.tick - statsTick >= 15) {
           statsTick = state.tick;
@@ -251,6 +260,7 @@ function connect() {
     waiting = false;
     autoStart = false;
     clearInput();
+    resetLiveMotion();
     if (room) toast('连接中断，正在尝试返回原房间。');
     retryTimer = setTimeout(connect, Math.min(4000, 500 * 2 ** Math.min(3, retry++)));
   });
@@ -267,9 +277,14 @@ function clearRoom() {
   seq = 0;
   saveSession(null);
   clearInput();
+  resetLiveMotion();
 }
 function setView(next) {
-  if (view === 'game' && next !== 'game') releaseInputs();
+  if(view==='game' && next!=='game')void fullscreen.exit();
+  if (view === 'game' && next !== 'game') {
+    releaseInputs();
+    resetLiveMotion();
+  }
   if (preview) {
     preview.destroy();
     preview = null;
@@ -559,18 +574,20 @@ function showRoom() {
 }
 function showGame() {
   if (!room) return;
+  if(view==='game' && $('#game-board')){drawLive(true);return;}
   setView('game');
   const host = player?.role === 'host';
   main.innerHTML =
-    '<div class="game-header"><div><div class="eyebrow">' +
+    '<div class="game-header"><div class="live-title"><div class="eyebrow">' +
     (player?.role === 'spectator' ? 'SPECTATOR' : 'LIVE MATCH') +
     ' / ' +
     esc(room.code) +
     '</div><h1>迷宫战场</h1></div><div class="row">' +
+    '<button type="button" class="btn fullscreen-button" data-act="fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span> <span>全屏</span></button>'+
     button('stats', '对局统计', 'stats') +
     button('items', '道具图鉴', 'layers') +
     button('leave', '离开房间', 'exit') +
-    '</div></div><div class="game-layout"><section><div class="game-meta" id="game-meta"></div><div class="field-callout" id="field-status" role="status" hidden></div><div class="board-wrap"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div id="supply-feed" class="supply-feed" aria-live="polite" hidden></div><div class="toolbar game-actions">' +
+    '</div></div><div class="game-layout live-layout"><section class="game-field"><div class="arena-status"><div class="game-meta" id="game-meta"></div><div class="field-strip"><div class="field-legend" id="field-legend"></div><div class="field-callout" id="field-status" role="status" hidden></div><div id="supply-feed" class="supply-feed" aria-live="polite" hidden></div></div></div><div class="board-wrap live-board"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div class="toolbar game-actions">' +
     (host
       ? button(
           'pause',
@@ -592,7 +609,7 @@ function showGame() {
       : '') +
     '</div><div class="error" id="room-error" role="alert">' +
     esc(roomError) +
-    '</div></section><aside class="game-side"><section class="panel"><div class="panel-head"><div class="panel-title">' +
+    '</div></section><aside class="game-side"><div class="fullscreen-tools"></div><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('trophy') +
     '<strong>实时比分</strong></div></div><div id="scores"></div></section><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('tune') +
@@ -614,12 +631,29 @@ function winnerText(s, round = false) {
     ? ids.map((id) => s.tanks.find((t) => t.id === id)?.name || seatTitle(id)).join('、') + ' 获胜'
     : '平局';
 }
+function resetLiveMotion() {
+  cancelAnimationFrame(animation);
+  animation = 0;
+  motion.clear();
+  changedSeats.clear();
+}
+function paintLiveBoard() {
+  animation = 0;
+  if (!state || view !== 'game' || document.hidden) return;
+  const canvas = $('#game-board');
+  if (!canvas) return;
+  const frame = motion.sample(performance.now()) ?? state;
+  drawBoard(canvas, frame, liveRoles, room.phase === 'paused' || state.countdownTicks > 0);
+  if (motion.blend) animation = requestAnimationFrame(paintLiveBoard);
+}
 function drawLive(force = false) {
   const canvas = $('#game-board');
   if (!state || !canvas) return;
   const teams = state.teams ?? room.config.teams,
     roles = tankRoles(state.tanks, localOwners(), teams);
-  drawBoard(canvas, state, roles);
+  liveRoles = roles;
+  cancelAnimationFrame(animation);
+  paintLiveBoard();
   const seconds = Math.ceil((state.countdownTicks || 0) / 30);
   const go = !seconds && state.tick <= announceUntil && room.phase === 'playing';
   const ended = state.phase === 'finished' || room.phase === 'finished',
@@ -638,6 +672,17 @@ function drawLive(force = false) {
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;
+  // 暂停、继续和结算仅更新原控件，保留画布、键盘焦点与浏览器卷动位置。
+  const pause=$('.game-actions [data-act=pause]'),restart=$('.game-actions [data-act=restart]');
+  if(pause) {
+    const nextText=paused?'继续':'暂停';
+    if(pause.textContent.trim()!==nextText)pause.innerHTML=icon(paused?'play':'pause')+' '+nextText;
+    pause.disabled=ended;
+  }
+  if(restart){
+    const nextText=ended?'再来一局':'相同配置重开';
+    if(restart.textContent.trim()!==nextText)restart.innerHTML=icon('rewind')+' '+nextText;
+  }
   $('#game-meta').innerHTML =
     '<span class="tag on">回合 ' +
     state.round +
@@ -650,21 +695,21 @@ function drawLive(force = false) {
     '</span>';
   $('#scores').innerHTML = scoreCards({...state, teams, powerups:room.config.powerups}, roles, keys);
   const callout = $('#field-status');
-  callout.hidden = !seconds && !go;
-  if (seconds || go) {
+  callout.hidden = !seconds && !go && !paused;
+  if (seconds || go || paused) {
     const instruction = seconds
       ? localOwners().length
         ? '找到金色「我」标记，准备开战'
         : '观察参赛坦克，准备开战'
-      : '战斗开始';
+      : paused?'比赛已暂停':'战斗开始';
     const markup =
       '<b>' +
-      (seconds || '开战') +
+      (seconds || (paused?'Ⅱ':'开战')) +
       '</b><span><strong>' +
       instruction +
       '</strong><small>' +
       (paused
-        ? '倒数已暂停'
+        ? (seconds?'倒数已暂停':'等待房主继续对局')
         : seconds
           ? '倒数结束后开始移动与开火'
           : localOwners().length
@@ -675,11 +720,15 @@ function drawLive(force = false) {
   }
   const feed = $('#supply-feed'),
     visible = effectFeed.filter((e) => state.tick - e.tick <= 150);
-  feed.hidden = !visible.length;
+  feed.hidden = !visible.length || !callout.hidden;
   const log = visible.map((e) => '<div>' + icon('layers') + esc(e.message) + '</div>').join('');
   if (feed.innerHTML !== log) feed.innerHTML = log;
+  const legend=$('#field-legend');
+  legend.hidden=!callout.hidden||!feed.hidden;
+  const guide=localOwners().length?'金色车尾标记是我　◇ 队友　‹ 敌方':'观战视角 · 参赛者名称和队伍见比分板';
+  if(legend.textContent!==guide)legend.textContent=guide;
   const overlay = $('#game-overlay');
-  if (ended || (paused && !seconds) || between) {
+  if (ended || between) {
     overlay.hidden = false;
     overlay.innerHTML =
       '<div class="eyebrow">' +
@@ -959,7 +1008,7 @@ async function startReplay(id) {
 function paintReplay(r, frame) {
   const teams = frame.teams ?? r.teams ?? false,
     roles = tankRoles(frame.tanks, [], teams);
-  drawBoard($('#replay-board'), frame, roles);
+  drawBoard($('#replay-board'), frame, roles,!r.playing);
   $('#scores').innerHTML = scoreCards({...frame, teams}, roles);
 }
 async function displayFrame(r, target) {
@@ -1023,36 +1072,32 @@ function setReplayPlaying(on) {
 }
 function clearInput() {
   pressed.clear();
-  heldBySeat.clear();
+  pointers.clear();
   lastActions.clear();
-  tapEnds.clear();
-  dirty = true;
 }
 // 必须在切换视图之前发送松键。之后即使键盘事件转给表单或浏览器，服务器也不会延续旧动作。
 function releaseInputs() {
   clearInput();
   sendInputs(true);
 }
-function sendInputs(force = false) {
+function sendInputs(reset = false) {
   if (!room || room.phase !== 'playing' || !state || view !== 'game' || !connected) return;
-  const now = performance.now();
-  if (!force && !dirty && now - lastInput < 90) return;
-  lastInput = now;
-  dirty = false;
   localOwners().forEach((id, i) => {
     const row = keys[i];
     if (!row) return;
-    const touch = heldBySeat.get(id) || new Set();
+    if (reset === true || reset === id) {
+      send({type:'action', seatId:id, seq:++seq, reset:true, action:{}});
+      changedSeats.add(id);
+      lastActions.set(id,0);
+    }
+    const touch = [...pointers.values()].filter(p => p.id === id).map(p => p.name);
     const action = Object.fromEntries(
-      Object.entries(row).map(([name, code]) => [
-        name,
-        !modal.open &&
-          (pressed.has(code) || touch.has(name) || (name === 'fire' && (tapEnds.get(id) || 0) > now)),
-      ])
+      Object.entries(row).map(([name, code]) => [name, !modal.open && (pressed.has(code) || touch.includes(name))])
     );
     const mask = Object.keys(actNames).reduce((bits, k, i) => bits | (action[k] ? 1 << i : 0), 0);
     if (lastActions.get(id) !== mask) {
       send({type: 'action', seatId: id, seq: ++seq, action});
+      if (mask || lastActions.has(id)) changedSeats.add(id);
       lastActions.set(id, mask);
     }
   });
@@ -1107,49 +1152,44 @@ function keyDown(e) {
   e.preventDefault();
   if (!e.repeat && !pressed.has(e.code)) {
     pressed.add(e.code);
-    localOwners().forEach((id, i) => {
-      if (keys[i]?.fire === e.code) tapEnds.set(id, performance.now() + 52);
-    });
-    dirty = true;
-    sendInputs(true);
+    sendInputs();
   }
 }
 document.addEventListener('keydown', keyDown);
 document.addEventListener('keyup', (e) => {
   if (pressed.delete(e.code)) {
-    dirty = true;
-    sendInputs(true);
+    e.preventDefault();
+    sendInputs();
   }
 });
 window.addEventListener('blur', releaseInputs);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) releaseInputs();
+  if (document.hidden) {
+    releaseInputs();
+    resetLiveMotion();
+  } else if (view === 'game') {
+    resetLiveMotion();
+    drawLive(true);
+  }
 });
 window.addEventListener('resize', () => {
   if (view === 'game') drawLive(true);
   if (view === 'replay' && replay?.state) paintReplay(replay, replay.state);
 });
-setInterval(sendInputs, 45);
 document.addEventListener('pointerdown', (e) => {
   const el = e.target.closest('[data-touch]');
-  if (!el || !localOwners().length) return;
+  if (!el || room?.phase !== 'playing' || modal.open || !localOwners().length) return;
   e.preventDefault();
   el.setPointerCapture(e.pointerId);
-  const id = localOwners()[0];
-  const set = heldBySeat.get(id) || new Set();
-  set.add(el.dataset.touch);
-  heldBySeat.set(id, set);
-  dirty = true;
-  sendInputs(true);
+  pointers.set(e.pointerId,{id:localOwners()[0],name:el.dataset.touch});
+  sendInputs();
 });
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture'])
   document.addEventListener(ev, (e) => {
-    const k = e.target.closest('[data-touch]')?.dataset.touch;
-    if (k) {
-      for (const set of heldBySeat.values()) set.delete(k);
-      dirty = true;
-      sendInputs(true);
-    }
+    const pointer = pointers.get(e.pointerId);
+    if (!pointer) return;
+    pointers.delete(e.pointerId);
+    sendInputs(ev === 'pointerup' ? false : pointer.id);
   });
 
 async function copyText(value) {
@@ -1185,6 +1225,7 @@ function go(target) {
   }
 }
 async function handle(action, e) {
+  if(action==='fullscreen'){await fullscreen.toggle();return;}
   if (['quick', 'join', 'mode-local', 'mode-online', 'mode-algo'].includes(action) && room) {
     home();
     return;

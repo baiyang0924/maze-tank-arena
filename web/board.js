@@ -99,99 +99,119 @@ function tank(c, t, role) {
   c.fill();
   c.restore();
   c.save();
+  // 阵营标记贴在车尾，金色小箭头指向炮口方向。炮口前方始终留给弹道。
+  c.translate(t.x, t.y);
+  c.rotate(t.angle);
+  c.lineJoin = 'round';
   if (t.shield) {
     c.strokeStyle = '#a6ded3';
-    c.lineWidth = 1.3;
+    c.lineWidth = 1.1;
     c.beginPath();
-    c.arc(t.x, t.y, 15.5, 0, TAU);
+    c.arc(0, 0, 14, 0.48, TAU - 0.48);
     c.stroke();
   }
-  if (role.kind === 'self') {
-    // 外圈的黑色背衬与金色四角独立于车身配色，黑车或浅色车也能被辨认。
-    for (const [stroke, width] of [
-      ['#14150e', 3.8],
-      [role.color, 1.8],
-    ]) {
-      c.strokeStyle = stroke;
-      c.lineWidth = width;
-      for (let i = 0; i < 4; i++) {
-        c.beginPath();
-        c.arc(t.x, t.y, 18, (i * Math.PI) / 2 + 0.12, (i * Math.PI) / 2 + 1.04);
-        c.stroke();
-      }
+  const marker = role.kind;
+  if (marker === 'self') {
+    shape(
+      c,
+      [
+        [-16, -3.8],
+        [-10.7, 0],
+        [-16, 3.8],
+      ],
+      role.color,
+      '#201e12'
+    );
+    if (role.label !== '我') {
+      c.translate(-20, 0);
+      c.rotate(-t.angle);
+      c.font = 'bold 6.8px Consolas,monospace';
+      c.textBaseline = 'middle';
+      c.textAlign = 'center';
+      c.strokeStyle = '#151912';
+      c.lineWidth = 1.9;
+      c.strokeText(String(role.driver + 1), 0, 0);
+      c.fillStyle = role.color;
+      c.fillText(String(role.driver + 1), 0, 0);
     }
-  }
-  if (t.rapid) {
-    c.strokeStyle = '#ffbb64';
-    c.lineWidth = 1.6;
-    for (const d of [-2, 2]) {
-      c.beginPath();
-      c.moveTo(t.x - 3, t.y + 12 + d);
-      c.lineTo(t.x, t.y + 10 + d);
-      c.lineTo(t.x + 3, t.y + 12 + d);
-      c.stroke();
-    }
+  } else if (marker === 'ally') {
+    shape(
+      c,
+      [
+        [-16, 0],
+        [-13, -2.7],
+        [-10, 0],
+        [-13, 2.7],
+      ],
+      role.color,
+      '#213339'
+    );
+  } else if (marker === 'enemy') {
+    c.strokeStyle = role.color;
+    c.lineWidth = 1.3;
+    c.beginPath();
+    c.moveTo(-14, -2.7);
+    c.lineTo(-11, 0);
+    c.lineTo(-14, 2.7);
+    c.stroke();
   }
   c.restore();
 }
 
-function nameplates(c, tanks, roles, maze, scale) {
-  const font = Math.min(18, Math.max(9, 11 / scale)),
-    line = font * 1.35;
+// 开局或暂停时，把单行名字放在车尾或两侧。拥挤位置可直接从比分板认车。
+function nameplates(c, tanks, roles, maze, scale, bullets) {
+  const font = Math.max(5, Math.min(16, 11 / scale)),
+    height = font * 1.45;
+  const occupied = [];
+  for (const t of tanks.filter((t) => t.alive)) {
+    occupied.push({x: t.x, y: t.y, r: 12});
+    for (const distance of [16, 25, 37])
+      occupied.push({x: t.x + Math.cos(t.angle) * distance, y: t.y + Math.sin(t.angle) * distance, r: 5});
+  }
+  for (const b of bullets) occupied.push({x: b.x, y: b.y, r: 5});
   const placed = [];
   c.save();
-  c.font = '700 ' + font + 'px "Microsoft YaHei UI",sans-serif';
+  c.font = '650 ' + font + 'px "Microsoft YaHei UI",sans-serif';
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  const ordered = [...tanks].sort(
+  for (const t of [...tanks].sort(
     (a, b) => Number(roles.get(b.id).kind === 'self') - Number(roles.get(a.id).kind === 'self')
-  );
-  for (const t of ordered) {
+  )) {
     if (!t.alive) continue;
     const role = roles.get(t.id),
-      own = role.kind === 'self',
-      letters = Array.from(t.name);
-    const clipped = letters.length > 8 ? letters.slice(0, 7).join('') + '…' : t.name;
-    const name = own ? clipped : role.symbol + ' ' + role.label + ' · ' + clipped;
-    const badge = role.symbol + ' ' + role.label,
-      lines = own ? 2 : 1;
-    const width = Math.max(c.measureText(name).width, own ? c.measureText(badge).width : 0) + 8,
-      height = line * lines + 2;
-    const x = Math.max(width / 2 - 8, Math.min(maze.width + 8 - width / 2, t.x));
-    let y;
-    // 优先使用车体正上方；边界及两车靠近时，改用车体下方或相邻的一行。
-    for (const top of [t.y - 17 - height, t.y + 17, t.y - 18 - 2 * height, t.y + 18 + height]) {
-      if (top < -9 || top + height > maze.height + 9) continue;
+      chars = Array.from(t.name),
+      name = chars.length > 7 ? chars.slice(0, 7).join('') + '…' : t.name;
+    const label = role.symbol + ' ' + role.label + ' · ' + name,
+      width = c.measureText(label).width + 8;
+    for (const offset of [Math.PI, Math.PI / 2, -Math.PI / 2, Math.PI * 0.75, -Math.PI * 0.75]) {
+      const vx = Math.cos(t.angle + offset),
+        vy = Math.sin(t.angle + offset);
+      const reach = 16 + (Math.abs(vx) * width) / 2 + (Math.abs(vy) * height) / 2;
+      const x = Math.max(-8, Math.min(maze.width + 8 - width, t.x + vx * reach - width / 2));
+      const y = Math.max(-8, Math.min(maze.height + 8 - height, t.y + vy * reach - height / 2));
       if (
-        placed.some(
-          (b) => x + width / 2 > b.x && x - width / 2 < b.x + b.w && top + height > b.y && top < b.y + b.h
+        occupied.some(
+          (p) => p.x + p.r > x && p.x - p.r < x + width && p.y + p.r > y && p.y - p.r < y + height
         )
       )
         continue;
-      y = top;
+      if (placed.some((b) => x < b.x + b.w && x + width > b.x && y < b.y + b.h && y + height > b.y)) continue;
+      placed.push({x, y, w: width, h: height});
+      c.fillStyle = '#131910da';
+      c.fillRect(x, y, width, height);
+      c.fillStyle = role.color;
+      c.fillText(label, x + width / 2, y + height / 2);
       break;
-    }
-    y ??= Math.max(-9, Math.min(maze.height + 9 - height, t.y - 17 - height));
-    const left = x - width / 2;
-    placed.push({x: left, y, w: width, h: height});
-    c.fillStyle = '#101510ed';
-    c.fillRect(left, y, width, height);
-    if (own) {
-      c.fillStyle = role.color;
-      c.fillRect(left, y, width, line);
-      c.fillStyle = '#242217';
-      c.fillText(badge, x, y + line / 2);
-      c.fillStyle = '#fff5ce';
-      c.fillText(name, x, y + line * 1.5);
-    } else {
-      c.fillStyle = role.color;
-      c.fillRect(left, y, 1.4, height);
-      c.fillText(name, x, y + height / 2);
     }
   }
   c.restore();
 }
-export function drawBoard(canvas, state, roles = tankRoles(state?.tanks || [], [], state?.teams)) {
+export function drawBoard(
+  canvas,
+  state,
+  roles = tankRoles(state?.tanks || [], [], state?.teams),
+  showNames = false
+) {
   const maze = state?.maze;
   if (!canvas || !maze) return;
   const w = maze.width + 24,
@@ -200,7 +220,11 @@ export function drawBoard(canvas, state, roles = tankRoles(state?.tanks || [], [
     parent = canvas.parentElement;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   // 显示缩放只改变画布像素密度；全部坐标仍取自权威逻辑帧。
-  const cssWidth = Math.max(1, Math.min(parent.clientWidth, window.innerHeight * 0.7 * ratio));
+  const live = parent.classList.contains('live-board');
+  if (live && parent.style.getPropertyValue('--maze-ratio') !== String(ratio))
+    parent.style.setProperty('--maze-ratio', String(ratio));
+  const availableHeight = live ? parent.clientHeight : window.innerHeight * 0.7;
+  const cssWidth = Math.max(1, Math.min(parent.clientWidth, availableHeight * ratio));
   const width = Math.round(cssWidth * dpr),
     height = Math.round((cssWidth / ratio) * dpr);
   canvas.style.width = cssWidth + 'px';
@@ -295,6 +319,9 @@ export function drawBoard(canvas, state, roles = tankRoles(state?.tanks || [], [
       }
     c.restore();
   }
+  for (const t of state.tanks || []) tank(c, t, roles.get(t.id));
+  if (showNames) nameplates(c, state.tanks || [], roles, maze, cssWidth / w, state.bullets || []);
+  // 最后绘制炮弹，避免出生的第一发被车身、友军标记或暂停文字覆盖。
   for (const b of state.bullets || []) {
     const size = Math.hypot(b.vx, b.vy) || 1;
     c.strokeStyle = b.rapid ? '#ff914f' : '#efd78f8a';
@@ -306,9 +333,7 @@ export function drawBoard(canvas, state, roles = tankRoles(state?.tanks || [], [
     c.stroke();
     c.fillStyle = b.rapid ? '#ffb76e' : '#ffe3a1';
     c.beginPath();
-    c.arc(b.x, b.y, 2.65, 0, TAU);
+    c.arc(b.x, b.y, Math.min(5.5, Math.max(2.65, 2.1 / (cssWidth / w))), 0, TAU);
     c.fill();
   }
-  for (const t of state.tanks || []) tank(c, t, roles.get(t.id));
-  nameplates(c, state.tanks || [], roles, maze, cssWidth / w);
 }

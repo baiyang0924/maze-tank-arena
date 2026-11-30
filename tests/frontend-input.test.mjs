@@ -148,3 +148,172 @@ test('十六席真人按键、冲突恢复与切屏松键', {timeout: 90000}, as
     await service.close();
   }
 });
+
+// 在页面脚本之前记录真实 DOM 键盘、WebSocket 和画布调用，共用浏览器的单调时钟。
+// 浏览器测试同时核对裁判录像里的动作，避免只测到页面上一个变化的按钮。
+function instrumentControls() {
+  const trace = window.controlTrace = {keys: [], actions: [], poses: [], paint: []};
+  const poses = (at, x, y, angle) => ({at, x, y, angle});
+  let dispatch;
+  for (const type of ['keydown', 'keyup']) {
+    window.addEventListener(type, e => {
+      trace.keys.push({at:performance.now(), type, code:e.code, trusted:e.isTrusted});
+      dispatch = e.code + '.' + type;
+    }, true);
+    window.addEventListener(type, () => {dispatch = null;});
+  }
+  const NativeSocket = window.WebSocket;
+  window.WebSocket = class extends NativeSocket {
+    constructor(...args) {
+      super(...args);
+      this.addEventListener('message', e => {
+        const {type,state} = JSON.parse(e.data);
+        const tank = type === 'state' && state.tanks[0];
+        if (tank) trace.poses.push({...poses(performance.now(),tank.x,tank.y,tank.angle), tick:state.tick});
+      });
+    }
+    send(raw) {
+      const msg = JSON.parse(raw);
+      if (msg.type === 'action' && msg.seatId === 'p1') {
+        trace.actions.push({at:performance.now(), action:msg.action, dispatch});
+      }
+      super.send(raw);
+    }
+  };
+  const ctx = CanvasRenderingContext2D.prototype;
+  const {clearRect,translate,rotate} = ctx;
+  let firstTank = false, lastTranslation;
+  ctx.clearRect = function(...args) {
+    if (this.canvas.id === 'game-board') firstTank = true;
+    return clearRect.apply(this,args);
+  };
+  ctx.translate = function(x,y) {
+    if (firstTank && this.canvas.id === 'game-board') lastTranslation = [x,y];
+    return translate.call(this,x,y);
+  };
+  ctx.rotate = function(angle) {
+    if (firstTank && this.canvas.id === 'game-board' && lastTranslation) {
+      trace.paint.push(poses(performance.now(),...lastTranslation,angle));
+      firstTank = false;
+    }
+    return rotate.call(this,angle);
+  };
+}
+
+test('真实键盘从按下、倒车转向、点射到画布反馈', {timeout: 45000}, async () => {
+  const service = startServer({host:'127.0.0.1',port:0,dataDir:path.join(root,'.cache','controls-feel')});
+  await once(service.server,'listening');
+  let browser;
+  try {
+    assert.ok(exe, '需要安装的浏览器');
+    browser = await chromium.launch({executablePath:exe, headless:true, args:['--no-proxy-server',
+      '--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']});
+    const page = await browser.newPage();
+    await page.addInitScript(instrumentControls);
+    await page.goto('http://127.0.0.1:' + service.server.address().port);
+    await page.waitForSelector('#service.online');
+    await page.click('[data-act=mode-local]');
+    await page.click('.advanced summary');
+    await page.fill('[name=seed]', '212');
+    await page.click('[data-test=create-room]');
+    await page.click('[data-act=start]');
+    await page.waitForSelector('#game-board');
+    const r = [...service.rooms.rooms.values()][0], tank = r.game.tanks[0];
+    await wait(() => r.countdownTicks === 0 && r.game.tick > 1, '倒数结束');
+    const start = {x:tank.x,y:tank.y,angle:tank.angle};
+    const hasMask = bits => r.rec.actions.some(row => row[0] === bits);
+    await page.keyboard.down('w');
+    await wait(() => hasMask(1), '前进');
+    await page.keyboard.down('a');
+    await wait(() => hasMask(5), '前进同时左转');
+    await page.keyboard.up('w');
+    await wait(() => hasMask(4), '松开前进后继续左转');
+    await delay(360);
+    await page.keyboard.up('a');
+    await page.keyboard.down('s');
+    await wait(() => hasMask(2), '倒车');
+    await page.keyboard.down('d');
+    await wait(() => hasMask(10), '倒车同时右转');
+    await page.keyboard.up('s');
+    await wait(() => hasMask(8), '松开倒车后继续右转');
+    await page.keyboard.up('d');
+    await delay(120);
+    const tapFrom = r.rec.actions.length, tapStart = {x:tank.x,y:tank.y};
+    await page.keyboard.press('w');
+    await wait(() => r.rec.actions.slice(tapFrom).some(a => a[0] === 1) && !r.inputs.p1?.forward, '轻点前进');
+    await delay(90);
+    const tapFrames = r.rec.actions.slice(tapFrom).filter(a => a[0] === 1).length;
+    assert.ok(Math.hypot(tank.x-tapStart.x,tank.y-tapStart.y) > .01);
+    const stoppedAt = {x:tank.x,y:tank.y};
+    await delay(100);
+    assert.deepEqual({x:tank.x,y:tank.y},stoppedAt, '松开后位置应保持稳定');
+    const settled = await page.evaluate(() => window.controlTrace.paint.at(-1));
+    assert.equal(settled.x,stoppedAt.x);
+    assert.equal(settled.y,stoppedAt.y);
+    const shots = tank.stats.shots;
+    await page.keyboard.press('Space');
+    await wait(() => tank.stats.shots > shots && !r.inputs.p1?.fire, '一次点射并松开');
+    await delay(150);
+    assert.equal(tank.stats.shots, shots + 1);
+    const trace = await page.evaluate(() => window.controlTrace);
+    const key = (type,code) => trace.keys.find(e => e.type === type && e.code === code);
+    const transitions = [['KeyW','forward'],['KeyA','left'],['KeyS','back'],['KeyD','right'],['Space','fire']];
+    const rounded = n => Math.round(n*10)/10;
+    const sendDelay = {};
+    for (const [code,name] of transitions) {
+      for (const type of ['keydown','keyup']) {
+        const e = key(type,code);
+        assert.ok(e?.trusted);
+        const sent = trace.actions.find(m => m.at >= e.at && !!m.action[name] === (type === 'keydown'));
+        assert.ok(sent, code + ' ' + type + ' 应实际发送');
+        assert.equal(sent.dispatch, code + '.' + type, '必须在本次按键事件内发送动作');
+        sendDelay[code + '.' + type] = rounded(sent.at-e.at);
+      }
+    }
+    const began = key('keydown','KeyW').at;
+    const moved = q => q.at >= began && Math.hypot(q.x-start.x,q.y-start.y) > .01;
+    const startTurn = key('keyup','KeyW').at, endTurn = key('keyup','KeyA').at;
+    const uniqueTurns = (list) => new Set(list.filter(o => o.at>=startTurn && o.at<=endTurn)
+      .map(o => o.angle.toFixed(5))).size;
+    const result = {
+      at:new Date(), browser:browser.version(), seed:212, sendDelayMs:sendDelay,
+      pressToFirstAuthoritativeMotionMs:rounded(trace.poses.find(moved).at-began),
+      pressToFirstCanvasMotionMs:rounded(trace.paint.find(moved).at-began),
+      sustainedTurnSampleMs:rounded(endTurn-startTurn),
+      authoritativeAngles:uniqueTurns(trace.poses), displayedAngles:uniqueTurns(trace.paint),
+      fireFrames:r.rec.actions.filter(a => a[0]&16).length,
+      forwardTapFrames:tapFrames,
+      shots:tank.stats.shots-shots,
+    };
+    // 在同一个按钮上同时按住鼠标和触摸，松开一个指针后另一个必须仍然生效。
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:3});
+    const forward = page.locator('[data-touch=forward]');
+    await forward.scrollIntoViewIfNeeded();
+    const box = await forward.boundingBox();
+    const point = {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2),id:1};
+    await page.mouse.move(point.x,point.y);
+    await page.mouse.down();
+    await wait(() => r.inputs.p1?.forward,'鼠标按下屏幕前进键');
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+    await page.mouse.up();
+    await delay(70);
+    assert.equal(r.inputs.p1?.forward,true,'另一个手指仍按住前进');
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await wait(() => !r.inputs.p1?.forward,'最后一个指针正常松开');
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+    await wait(() => r.inputs.p1?.forward,'重新触按');
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+    await wait(() => !r.inputs.p1?.forward && !r.pendingPresses.p1?.forward,'触摸被系统取消后清空按住和未执行的短按');
+    result.pointerRelease = true;
+    const target = path.join(root,'docs','evidence','browser');
+    mkdirSync(target,{recursive:true});
+    writeFileSync(path.join(target,'control-timing.json'),JSON.stringify(result,null,2)+'\n');
+    console.log('本机实测', JSON.stringify(result));
+    assert.ok(result.displayedAngles > result.authoritativeAngles, '连续转动在两个服务器帧之间也绘制中间角度');
+    assert.equal(result.shots,1);
+  } finally {
+    await browser?.close();
+    await service.close();
+  }
+});
