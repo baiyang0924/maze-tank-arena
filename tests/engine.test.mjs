@@ -142,14 +142,14 @@ test('新版默认节奏的行驶距离、两格间命中帧与旧版录像相�
     for(let n=0;n<30;n++)engine.step(game,{p1:{forward:true}});
     const oneSecond=game.tanks[0].x-40;
     Object.assign(game.tanks[0],{x:40,y:40,angle:0});
-    Object.assign(game.tanks[1],{x:168,y:40});
+    Object.assign(game.tanks[1],{x:168,y:40,angle:Math.PI});
     let flight=0;
     while(game.tanks[1].alive && flight<90){engine.step(game,{p1:{fire:flight===0}});flight++;}
     return {oneSecond,flight};
   }
   const old=measure(legacy),current=measure({createGame,step});
   assert.ok(Math.abs(old.oneSecond-94)<1e-8);assert.ok(Math.abs(current.oneSecond-64)<1e-8);
-  assert.equal(old.flight,13);assert.equal(current.flight,33);
+  assert.equal(old.flight,13);assert.equal(current.flight,35);
   assert.equal(measure(previous).flight,25);
   // 1.0.0 的公开验收录像使用种子 0，初始朝向只发一炮，终局在第 55 帧。
   const recorded=legacy.createGame({cols:4,rows:4,targetScore:1,maxRounds:1,roundSeconds:30,selfDamage:false},[{id:'p1'},{id:'p2'}],0);
@@ -160,14 +160,14 @@ test('新版默认节奏的行驶距离、两格间命中帧与旧版录像相�
 
 test('护盾在同帧受击前生效，可挡反弹自伤；携盾时同类道具留在地上',()=>{
   const g=match({powerups:true}),[p,q]=g.tanks;
-  Object.assign(q,{x:72,y:40,angle:Math.PI});
+  Object.assign(q,{x:68,y:40,angle:Math.PI});
   g.items=[{type:'shield',id:91,x:p.x,y:p.y}];
   step(g,{p2:{fire:true}});
   assert.ok(p.alive);assert.equal(p.shield,false);assert.equal(p.stats.deaths,0);
   assert.deepEqual(g.events.filter(e=>e.id==='p1').map(e=>e.type),['pickup','shield']);
   const blocked=g.events.find(e=>e.type==='shield');assert.equal(blocked.source,'p2');
   assert.equal(blocked.item,'shield');assert.equal(blocked.x,p.x);
-  Object.assign(p,{x:21,angle:Math.PI});
+  Object.assign(p,{x:18.5,angle:Math.PI});
   g.items=[{type:'shield',id:92,x:p.x,y:p.y}];step(g);
   g.items=[{type:'shield',id:93,x:p.x,y:p.y}];step(g);
   assert.equal(g.items[0].id,93);assert.deepEqual(g.events,[]);
@@ -203,8 +203,8 @@ test('速射实际开火间隔、在场弹额、到期和在途弹保留；过�
 test('同一帧两枚炮弹命中持盾坦克，护盾只挡第一枚',()=>{
   const g=match({powerups:true},[{id:'p1'},{id:'p2'},{id:'p3'}]);
   const [target,east,south]=g.tanks;
-  Object.assign(east,{x:72,y:40,angle:Math.PI});
-  Object.assign(south,{x:40,y:72,angle:-Math.PI/2});
+  Object.assign(east,{x:68,y:40,angle:Math.PI});
+  Object.assign(south,{x:40,y:66,angle:-Math.PI/2});
   g.items=[{type:'shield',id:98,x:target.x,y:target.y}];
   step(g,{p2:{fire:true},p3:{fire:true}});
   assert.equal(g.events.filter(e=>e.type==='shield').length,1);
@@ -218,7 +218,7 @@ test('速射再次拾取刷新时间，摧毁与回合结束清除持有效果�
   step(g);assert.equal(p.rapid,240);frames(g,60);assert.equal(p.rapid,180);
   g.items=[{id:97,type:'rapid',x:p.x,y:p.y}];step(g);
   assert.equal(p.rapid,240);assert.ok(g.events.find(e=>e.type==='pickup').refreshed);
-  Object.assign(q,{x:72,y:40,angle:Math.PI});step(g,{p2:{fire:true}});
+  Object.assign(q,{x:68,y:40,angle:Math.PI});step(g,{p2:{fire:true}});
   assert.equal(g.phase,'intermission');assert.equal(p.rapid,0);assert.equal(q.shield,false);
   assert.deepEqual(g.events.filter(e=>e.type==='powerupEnd').map(e=>[e.item,e.reason]),[['rapid','destroyed'],['shield','roundEnd']]);
   frames(g,36);assert.ok(g.tanks.every(t=>!t.shield && !t.rapid));

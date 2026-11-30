@@ -57,6 +57,60 @@ export function circleTime(x,y,dx,dy,cx,cy,r) {
   return t<=1+EPS ? Math.max(0,t) : Infinity;
 }
 
+// 各外观共享同一装甲轮廓。命中区略收在履带内缘，车尾识别标与炮管不受弹。
+// 9.8 × 7.8 是半长、半宽，圆角半径 2.6。弹芯扫过它等价于点扫过扩张的圆角矩形。
+const hullCoreX=7.2, hullCoreY=5.2, hullCorner=2.6;
+export const projectileHitRadius = kind => kind==='rail' || kind==='phase' ? 1 : 2;
+
+function nearHull(x,y,dx,dy,r) {
+  return Math.min(x,x+dx)<=r && Math.max(x,x+dx)>=-r &&
+    Math.min(y,y+dy)<=r && Math.max(y,y+dy)>=-r;
+}
+
+export function hullHitTime(x,y,dx,dy,tank,radius=2) {
+  const px=x-tank.x, py=y-tank.y;
+  if(!nearHull(px,py,dx,dy,BODY_RADIUS+radius))return Infinity;
+  const cs=Math.cos(tank.angle),sn=Math.sin(tank.angle);
+  const u=px*cs+py*sn, v=py*cs-px*sn, du=dx*cs+dy*sn, dv=dy*cs-dx*sn;
+  const r=hullCorner+radius, hx=hullCoreX+r, hy=hullCoreY+r;
+  let enter=0,exit=1;
+  if(Math.abs(du)<EPS) {
+    if(Math.abs(u)>hx+EPS)return Infinity;
+  } else {
+    const a=(-hx-u)/du,b=(hx-u)/du;
+    enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
+  }
+  if(Math.abs(dv)<EPS) {
+    if(Math.abs(v)>hy+EPS)return Infinity;
+  } else {
+    const a=(-hy-v)/dv,b=(hy-v)/dv;
+    enter=Math.max(enter,Math.min(a,b));exit=Math.min(exit,Math.max(a,b));
+  }
+  if(enter>exit+EPS)return Infinity;
+  const eu=u+du*enter,ev=v+dv*enter;
+  if(Math.abs(eu)<=hullCoreX || Math.abs(ev)<=hullCoreY)return Math.min(1,enter);
+  return circleTime(u,v,du,dv,Math.sign(eu)*hullCoreX,Math.sign(ev)*hullCoreY,r);
+}
+
+// 一帧中先提交车辆新位置，已在飞行的弹体按这段时间内的相对运动求交；
+// 每次反弹只取对应的子时段。车体转弯时每段最多 1.5°，轮廓误差低于 0.17 单位。
+export function movingHullHitTime(x,y,dx,dy,tank,radius,old,from,to) {
+  if(!old)return hullHitTime(x,y,dx,dy,tank,radius);
+  const vx=tank.x-old.x,vy=tank.y-old.y,span=to-from;
+  const px=x-old.x-vx*from,py=y-old.y-vy*from;
+  const rx=dx-vx*span,ry=dy-vy*span;
+  if(!nearHull(px,py,rx,ry,BODY_RADIUS+radius))return Infinity;
+  const turn=wrap(tank.angle-old.angle);
+  const slices=Math.max(1,Math.ceil(Math.abs(turn*span)/(Math.PI/120)));
+  const pose={x:0,y:0,angle:old.angle};
+  for(let i=0;i<slices;i++) {
+    pose.angle=old.angle+turn*(from+span*(i+.5)/slices);
+    const at=hullHitTime(px+rx*i/slices,py+ry*i/slices,rx/slices,ry/slices,pose,radius);
+    if(Number.isFinite(at))return (i+at)/slices;
+  }
+  return Infinity;
+}
+
 // callback 在每段直线上可以报告首次坦克交点；同样的几何轨迹供人机预测使用。
 export function travel(maze,shot,seconds,maxBounces,onSegment,onBounce) {
   let remaining=seconds;

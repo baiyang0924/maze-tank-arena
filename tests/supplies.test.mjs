@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as arena from '../engine/index.mjs';
+import * as v15 from '../engine/v15/index.mjs';
 import * as previous from '../engine/v11/index.mjs';
 import {supplies} from '../web/supplies.js';
 
@@ -26,7 +27,8 @@ test('同一两格迎面射击，延迟半秒转向，旧版中弹而新默认�
     return g.tanks[1].alive;
   }
   assert.equal(survives(previous,8),true);assert.equal(survives(previous,9),false);
-  assert.equal(survives(arena,18),true);assert.equal(survives(arena,19),false);
+  assert.equal(survives(v15,18),true);assert.equal(survives(v15,19),false);
+  assert.equal(survives(arena,19),true);assert.equal(survives(arena,20),false);
 });
 
 test('七种补给全部有图鉴，固定种子每袋各一种，特殊武器不能被下一个拾取强行替换',()=>{
@@ -110,7 +112,11 @@ test('电磁炮装填即预瞄，开火后锁线，在墙角反射命中并只�
   ticks(g,15);assert.equal(victim.alive,false);assert.equal(shooter.stats.kills,1);
   const flash=g.flashes.find(f=>f.kind==='rail');
   assert.deepEqual(flash.path.slice(0,2),expected.slice(0,2));
-  assert.equal(flash.path.length,3);assert.ok(Math.abs(Math.hypot(flash.endX-victim.x,flash.endY-victim.y)-15)<.001);
+  assert.equal(flash.path.length,3);
+  const du=Math.abs(flash.endX-victim.x),dv=Math.abs(flash.endY-victim.y);
+  // 折线从右上方切到车角，1 单位光芯在圆角边界处停止。
+  assert.ok(flash.endX>victim.x && flash.endY<victim.y);
+  assert.ok(Math.abs(Math.hypot(Math.max(0,du-7.2),Math.max(0,dv-5.2))-3.6)<.001);
   const kill=g.flashes.find(f=>f.kind==='kill');assert.equal(kill.born,g.tick);assert.equal(kill.tankId,victim.id);
 });
 

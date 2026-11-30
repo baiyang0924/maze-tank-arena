@@ -1,13 +1,13 @@
 import {BEAM_CHARGE, beamPath, beamImpact} from './weapons.mjs';
-import {BODY_RADIUS, SHOT_RADIUS, WALL_HALF, mazeIndex} from './maze.mjs';
-import {circleTime,firstWall,slide,travel,wrap} from './physics.mjs';
+import {SHOT_RADIUS, WALL_HALF, mazeIndex} from './maze.mjs';
+import {hullHitTime,firstWall,slide,travel,wrap} from './physics.mjs';
+import {MUZZLE_TRAVEL} from './shot-path.mjs';
 import {TICK_RATE} from './config.mjs';
 
 const history=new WeakMap();
 const routeDistances=new WeakMap();
 const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const bearing=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
-const hitRadius=BODY_RADIUS+SHOT_RADIUS;
 
 function cellOf(maze,p){return Math.floor(p.y/maze.cell)*maze.cols+Math.floor(p.x/maze.cell);}
 function hops(maze,from,to) {
@@ -90,14 +90,14 @@ function targetAt(model,time,points=model.points) {
 
 function lane(o,origin,angle,models) {
   const {config:c}=o,v=c.bulletSpeed, shot={x:origin.x,y:origin.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,bounces:0};
-  let time=-14/v,best=0,blocked=false;
-  const duration=Math.min(c.bulletLife+14/v,Math.max(456/v,Math.min(720/v,(gap(origin,models[0].tank)+168)/v)));
+  let time=-MUZZLE_TRAVEL/v,best=0,blocked=false;
+  const duration=Math.min(c.bulletLife+MUZZLE_TRAVEL/v,Math.max(456/v,Math.min(720/v,(gap(origin,models[0].tank)+168)/v)));
   travel(o.maze,shot,duration,Math.min(c.maxBounces,4),(s,dx,dy,dt)=>{
     let blocker=Infinity;
     if(c.friendlyFire) for(const a of o.allies)
-      blocker=Math.min(blocker,circleTime(s.x,s.y,dx,dy,a.x,a.y,hitRadius));
+      blocker=Math.min(blocker,hullHitTime(s.x,s.y,dx,dy,a));
     if(c.selfDamage && s.bounces && time<1.6) {
-      blocker=Math.min(blocker,circleTime(s.x,s.y,dx,dy,origin.x,origin.y,hitRadius+1));
+      blocker=Math.min(blocker,hullHitTime(s.x,s.y,dx,dy,origin,3));
     }
     const part=Math.min(1,blocker),len2=dx*dx+dy*dy;
     if(len2>.00001)for(const model of models) {
@@ -222,7 +222,7 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   // 三帧共享一次动作。模拟第一帧真正可开火的位置，允许转弯、后退或躲弹时同时开火。
   const pose={...self};
   const steps=Math.max(1,self.cooldown),turn=Number(plan.right)-Number(plan.left);
-  const move=plan.forward?c.tankSpeed:plan.back?-c.tankSpeed*.72:0;
+  const move=(Number(plan.forward)-Number(plan.back))*c.tankSpeed;
   for(let i=0;i<steps;i++) {
     pose.angle+=turn*c.turnSpeed/TICK_RATE;
     if(move)slide(o.maze,pose,Math.cos(pose.angle)*move/TICK_RATE,Math.sin(pose.angle)*move/TICK_RATE,[...nearby,...o.allies]);
@@ -232,8 +232,8 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
     if(!specialTarget)return plan;
     const angle=bearing(pose,specialTarget);
     const clear=!firstWall(o.maze,pose.x,pose.y,specialTarget.x-pose.x,specialTarget.y-pose.y) &&
-      !(c.friendlyFire && o.allies.some(t=>Number.isFinite(circleTime(pose.x,pose.y,
-        specialTarget.x-pose.x,specialTarget.y-pose.y,t.x,t.y,hitRadius))));
+      !(c.friendlyFire && o.allies.some(t=>Number.isFinite(hullHitTime(pose.x,pose.y,
+        specialTarget.x-pose.x,specialTarget.y-pose.y,t))));
     return {...plan,fire:clear && Math.abs(wrap(pose.angle-angle))<.65};
   }
   const score=lane(o,pose,pose.angle,models);

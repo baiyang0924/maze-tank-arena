@@ -1,0 +1,76 @@
+{
+  "engine": "1.6.0",
+  "runtime": "v24.21.0",
+  "seatCount": 16,
+  "config": {
+    "maxSeats": 16,
+    "cols": 12,
+    "rows": 8,
+    "teams": true,
+    "targetScore": 1,
+    "maxRounds": 1,
+    "roundSeconds": 30,
+    "powerups": true,
+    "powerupSeconds": 1
+  },
+  "rooms": [
+    {
+      "seed": "arena-boss15-fullroom/0",
+      "ticks": 900
+    },
+    {
+      "seed": "arena-boss15-fullroom/1",
+      "ticks": 900
+    },
+    {
+      "seed": "arena-boss15-fullroom/2",
+      "ticks": 900
+    },
+    {
+      "seed": "arena-boss15-fullroom/3",
+      "ticks": 900
+    }
+  ],
+  "decisionStride": 3,
+  "deadlineMs": 80,
+  "picked": [
+    "mine",
+    "missile",
+    "phase",
+    "rail",
+    "rapid",
+    "shield",
+    "spread"
+  ],
+  "batch": {
+    "samples": 1200,
+    "p95Ms": 18.915,
+    "maxMs": 25.788
+  },
+  "allAliveBatch": {
+    "samples": 270,
+    "p95Ms": 17.053,
+    "maxMs": 24.18
+  },
+  "physics": {
+    "samples": 3600,
+    "p95Ms": 0.138,
+    "maxMs": 0.838
+  },
+  "decisions": 16159,
+  "timeouts": 0,
+  "exceptions": 0,
+  "maxSingleMs": 4.848,
+  "allRailStress": {
+    "maps": 24,
+    "batch": {
+      "samples": 24,
+      "p95Ms": 18.327,
+      "maxMs": 19.037
+    },
+    "decisions": 384,
+    "timeouts": 0,
+    "exceptions": 0,
+    "maxSingleMs": 1.459
+  }
+}

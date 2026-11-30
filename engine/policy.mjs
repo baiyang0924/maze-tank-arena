@@ -1,5 +1,6 @@
 import {BODY_RADIUS, SHOT_RADIUS, WALL_HALF, mazeIndex, seedNumber} from './maze.mjs';
-import {firstWall, circleTime, travel, slide, wrap} from './physics.mjs';
+import {firstWall, hullHitTime, projectileHitRadius, travel, slide, wrap} from './physics.mjs';
+import {MUZZLE_TRAVEL} from './shot-path.mjs';
 import {TICK_RATE} from './config.mjs';
 import {bossPlan} from './boss.mjs';
 
@@ -62,11 +63,11 @@ function firstShotTarget(o,angle,range,maxBounces) {
   travel(maze,shot,range,maxBounces,(s,dx,dy)=>{
     let first=Infinity;
     for(const t of targets) {
-      const f=circleTime(s.x,s.y,dx,dy,t.x,t.y,BODY_RADIUS+SHOT_RADIUS);
+      const f=hullHitTime(s.x,s.y,dx,dy,t);
       if(f<first) {first=f;hit=t.id;}
     }
     if(s.bounces && config.selfDamage &&
-      circleTime(s.x,s.y,dx,dy,self.x,self.y,BODY_RADIUS+SHOT_RADIUS)<first) hit=self.id;
+      hullHitTime(s.x,s.y,dx,dy,self)<first) hit=self.id;
     return hit!==null;
   });
   return hit;
@@ -111,7 +112,7 @@ function predictedThreats(o,horizon) {
       for(let i=1;i<path.length;i++) {
         if(b.owner===self.id && i===1)continue;
         const a=path[i-1],z=path[i];
-        segments.push({x:a.x,y:a.y,vx:(z.x-a.x)*TICK_RATE,vy:(z.y-a.y)*TICK_RATE,start,end:start+1/TICK_RATE});
+        segments.push({x:a.x,y:a.y,vx:(z.x-a.x)*TICK_RATE,vy:(z.y-a.y)*TICK_RATE,start,end:start+1/TICK_RATE,kind:b.kind});
       }
       continue;
     }
@@ -131,7 +132,7 @@ function predictedThreats(o,horizon) {
   return segments;
 }
 
-function riskAt(segments,x,y,vx,vy,start,end) {
+function riskAt(segments,x,y,vx,vy,start,end,pose) {
   let risk=0;
   for(const seg of segments) {
     const a=Math.max(start,seg.start), b=Math.min(end,seg.end);
@@ -140,7 +141,9 @@ function riskAt(segments,x,y,vx,vy,start,end) {
     const ux=seg.vx-vx,uy=seg.vy-vy;
     const dt=Math.max(0,Math.min(b-a,-(px*ux+py*uy)/(ux*ux+uy*uy||1)));
     const d=Math.hypot(px+ux*dt,py+uy*dt)-(seg.radius?seg.radius-15:0);
-    if(d<27) risk=Math.max(risk,(seg.weight??1)*((27-d)+(d<15?90:0))/(.35+a+dt));
+    if(d>=27)continue;
+    const collision=seg.radius ? d<15 : d<15 && Number.isFinite(hullHitTime(px,py,ux*(b-a),uy*(b-a),pose,projectileHitRadius(seg.kind)));
+    risk=Math.max(risk,(seg.weight??1)*((27-d)+(collision?90:0))/(.35+a+dt));
   }
   return risk;
 }
@@ -148,13 +151,15 @@ function riskAt(segments,x,y,vx,vy,start,end) {
 function rollMotion(o,segments,control,from,until,tank,obstacles=[]) {
   const c=o.config, dt=.075;
   const turn=Number(control.right)-Number(control.left);
-  const speed=control.forward?c.tankSpeed:control.back?-c.tankSpeed*.72:0;
+  const speed=(Number(control.forward)-Number(control.back))*c.tankSpeed;
   let risk=0;
+  const pose={x:0,y:0,angle:tank.angle};
   for(let t=from;t<until-.001;t+=dt) {
     const slice=Math.min(dt,until-t), x=tank.x,y=tank.y;
     tank.angle+=turn*c.turnSpeed*slice;
     if(speed) slide(o.maze,tank,Math.cos(tank.angle)*speed*slice,Math.sin(tank.angle)*speed*slice,obstacles);
-    risk=Math.max(risk,riskAt(segments,x,y,(tank.x-x)/slice,(tank.y-y)/slice,t,t+slice));
+    pose.angle=tank.angle-turn*c.turnSpeed*slice/2;
+    risk=Math.max(risk,riskAt(segments,x,y,(tank.x-x)/slice,(tank.y-y)/slice,t,t+slice,pose));
   }
   return risk;
 }
@@ -196,7 +201,7 @@ function bossEvade(o,plan,horizon) {
     for(const [angle,delay,weight] of rays) {
       if(delay>=horizon)continue;
       const shot={x:enemy.x,y:enemy.y,vx:Math.cos(angle)*c.bulletSpeed,vy:Math.sin(angle)*c.bulletSpeed,bounces:0};
-      let time=delay-14/c.bulletSpeed;
+      let time=delay-MUZZLE_TRAVEL/c.bulletSpeed;
       travel(o.maze,shot,Math.min(c.bulletLife,horizon-time),Math.min(c.maxBounces,3),(s,dx,dy,dt)=>{
         segments.push({x:s.x,y:s.y,vx:s.vx,vy:s.vy,start:time,end:time+dt,weight});
         time+=dt;return false;

@@ -1,7 +1,8 @@
 import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
-import {BODY_RADIUS, SHOT_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
-import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstVictim, steerMissile, advanceStationary} from './weapons.mjs';
-import {circleTime, slide, travel, wrap} from './physics.mjs';
+import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
+import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstImpact, steerMissile, advanceStationary} from './weapons.mjs';
+import {MUZZLE_TRAVEL} from './shot-path.mjs';
+import {slide, travel, wrap} from './physics.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
@@ -146,24 +147,24 @@ function burstMissile(g,b,reason,x=b.x,y=b.y) {
   g.events.push({type:'missileBurst',...data});
 }
 
-function advanceShots(g) {
+function advanceShots(g,previous) {
   const pending=[], byId=new Map(g.tanks.map(t=>[t.id,t]));
   g.bullets=g.bullets.filter(b=>{
     const shooter=byId.get(b.owner);
     if(b.kind==='mine' || Object.hasOwn(BEAM_CHARGE,b.kind)) return advanceStationary(g,b,shooter,pending);
     if(b.kind==='missile' && !b.fresh) steerMissile(g,b);
-    const duration=1/TICK_RATE+(b.fresh?14/Math.hypot(b.vx,b.vy):0);
+    const poses=b.fresh?null:previous;
+    const duration=1/TICK_RATE+(b.fresh?MUZZLE_TRAVEL/Math.hypot(b.vx,b.vy):0);
     delete b.fresh;
     const before=b.bounces;
-    let impact;
-    const exists=travel(g.maze,b,duration,g.config.maxBounces,(segment,dx,dy)=>{
-      const victim=firstVictim(g,b,segment.x,segment.y,dx,dy);
-      if(!victim) return false;
-      if(b.kind==='missile') {
-        const at=circleTime(segment.x,segment.y,dx,dy,victim.x,victim.y,BODY_RADIUS+SHOT_RADIUS);
-        impact={x:segment.x+at*dx,y:segment.y+at*dy};
-      }
-      pending.push({victim,shooter});
+    let impact,from=0;
+    const exists=travel(g.maze,b,duration,g.config.maxBounces,(segment,dx,dy,dt)=>{
+      const to=from+dt/duration;
+      const hit=firstImpact(g,b,segment.x,segment.y,dx,dy,poses,from,to);
+      from=to;
+      if(!hit)return false;
+      if(b.kind==='missile')impact={x:segment.x+hit.at*dx,y:segment.y+hit.at*dy};
+      pending.push({victim:hit.victim,shooter});
       return true;
     },shot=>addFlash(g,'bounce',5,{x:shot.x,y:shot.y,angle:Math.atan2(shot.vy,shot.vx)}));
     if(b.bounces>before) g.events.push({type:'bounce',id:b.owner});
@@ -235,6 +236,7 @@ export function step(g,actionsBySeatId={}) {
     return g;
   }
   g.roundTick++;g.remainingTicks--;
+  const previous=g.bullets.length ? new Map() : null;
   // 交替更新位移顺序，减少两辆坦克争夺狭窄通道时席位编号的偏置。
   for(let n=0;n<g.tanks.length;n++) {
     const t=g.tanks[(n+g.tick)%g.tanks.length];
@@ -245,15 +247,16 @@ export function step(g,actionsBySeatId={}) {
     const a=actionsBySeatId[t.id]??{};
     const turn=Number(a.right===true)-Number(a.left===true);
     const speed=Number(a.forward===true)-Number(a.back===true);
+    if(previous && (turn || speed))previous.set(t.id,{x:t.x,y:t.y,angle:t.angle});
     t.angle=wrap(t.angle+turn*g.config.turnSpeed/TICK_RATE);
     if(speed) {
-      const distance=speed*g.config.tankSpeed*(speed<0?.72:1)/TICK_RATE;
+      const distance=speed*g.config.tankSpeed/TICK_RATE;
       slide(g.maze,t,Math.cos(t.angle)*distance,Math.sin(t.angle)*distance,g.tanks);
     }
   }
   powerups(g);
   for(const t of g.tanks) if(t.alive && actionsBySeatId[t.id]?.fire===true) fire(g,t);
-  advanceShots(g);
+  advanceShots(g,previous);
   const sides=new Set(g.tanks.filter(t=>t.alive).map(t=>side(g,t)));
   if(sides.size<=1 || g.remainingTicks===0) closeRound(g,sides);
   return g;

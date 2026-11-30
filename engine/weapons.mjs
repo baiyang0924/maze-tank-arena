@@ -1,5 +1,5 @@
-import {BODY_RADIUS, SHOT_RADIUS} from './maze.mjs';
-import {circleTime, firstWall, wrap} from './physics.mjs';
+import {MUZZLE_TRAVEL, shotOffsets} from './shot-path.mjs';
+import {movingHullHitTime, projectileHitRadius, firstWall, wrap} from './physics.mjs';
 import {TICK_RATE} from './config.mjs';
 
 const canHit = (g, b, tank) => tank.alive && (tank.id === b.owner
@@ -40,20 +40,15 @@ export function beamPath(maze,pose,kind,maxBounces) {
 export function beamImpact(g,b,path) {
   for(let i=1;i<path.length;i++) {
     const from=path[i-1],to=path[i],dx=to.x-from.x,dy=to.y-from.y;
-    const victim=firstVictim(g,{...b,bounces:i-1},from.x,from.y,dx,dy);
-    if(victim) {
-      const at=circleTime(from.x,from.y,dx,dy,victim.x,victim.y,BODY_RADIUS+SHOT_RADIUS);
-      return {victim,index:i,point:{x:from.x+at*dx,y:from.y+at*dy}};
-    }
+    const hit=firstImpact(g,{...b,bounces:i-1},from.x,from.y,dx,dy);
+    if(hit)return {victim:hit.victim,index:i,point:{x:from.x+hit.at*dx,y:from.y+hit.at*dy}};
   }
   return null;
 }
 
 export function spawnShots(g, t, freeSlots) {
   const kind = t.weapon || 'shell';
-  const angles = kind === 'spread'
-    ? (freeSlots >= 3 ? [-0.23, 0, 0.23] : freeSlots === 2 ? [-0.12, 0.12] : [0])
-    : [0];
+  const angles = shotOffsets(kind,freeSlots);
   for (const offset of angles) {
     const angle = t.angle + offset;
     const speed = g.config.bulletSpeed * (kind === 'missile' ? 0.92 : 1);
@@ -73,7 +68,7 @@ export function spawnShots(g, t, freeSlots) {
     if(t.weaponAmmo<=0) {t.weapon=null;t.weaponAmmo=0;}
   }
   if(kind!=='mine') {
-    const dx=14*Math.cos(t.angle),dy=14*Math.sin(t.angle);
+    const dx=MUZZLE_TRAVEL*Math.cos(t.angle),dy=MUZZLE_TRAVEL*Math.sin(t.angle);
     const f=firstWall(g.maze,t.x,t.y,dx,dy)?.t??1;
     addFlash(g,'muzzle',4,{x:t.x+f*dx,y:t.y+f*dy,angle:t.angle,weaponKind:kind,tankId:t.id});
   }
@@ -81,14 +76,15 @@ export function spawnShots(g, t, freeSlots) {
   g.events.push({type:'shot', id:t.id, kind, rapid:t.rapid>0});
 }
 
-export function firstVictim(g, b, x, y, dx, dy) {
+export function firstImpact(g,b,x,y,dx,dy,previous,from=0,to=1) {
+  const radius=projectileHitRadius(b.kind);
   let soonest = Infinity, victim = null;
   for (const t of g.tanks) {
     if (!canHit(g, b, t)) continue;
-    const at = circleTime(x,y,dx,dy,t.x,t.y,BODY_RADIUS+SHOT_RADIUS);
+    const at = movingHullHitTime(x,y,dx,dy,t,radius,previous?.get(t.id),from,to);
     if (at < soonest) { soonest = at; victim = t; }
   }
-  return victim;
+  return victim ? {victim,at:soonest} : null;
 }
 
 export function steerMissile(g, b) {

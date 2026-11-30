@@ -4,6 +4,7 @@ import {mkdtempSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {createGame,step,snapshot} from '../engine/index.mjs';
 import * as current from '../engine/index.mjs';
+import * as v15 from '../engine/v15/index.mjs';
 import * as legacy from '../engine/v14/index.mjs';
 import {RecordStore,recording} from '../server/records.mjs';
 import {metrics} from '../server/protocol.mjs';
@@ -30,10 +31,10 @@ function burst(g,b) {
 }
 test('火箭正常命中和碰盾在实际接触点尾爆，相邻车辆不受溅射',()=>{
   for(const shield of [true,false]) {
-    const g=arena();Object.assign(g.tanks[1],{x:118,y:100,shield});
+    const g=arena();Object.assign(g.tanks[1],{x:118,y:100,angle:0,shield});
     Object.assign(g.tanks[2],{x:118,y:118});
-    const b=missile(g);step(g);
-    const f=burst(g,b);assert.deepEqual([f.reason,f.x,f.y],['hit',103,100]);
+    const b=missile(g,{x:104});step(g);
+    const f=burst(g,b);assert.deepEqual([f.reason,f.x,f.y],['hit',106.2,100]);
     assert.equal(g.tanks[1].alive,shield);assert.equal(g.tanks[1].shield,false);
     assert.equal(g.tanks[2].alive,true);assert.equal(g.tanks[0].stats.hits,1);
     step(g);assert.equal(g.events.filter(e=>e.type==='missileBurst').length,0);
@@ -62,9 +63,9 @@ test('飞行超时取最后一帧位置，回合结束分别收掉剩余火箭�
   for(let i=0;i<18;i++){step(g);assert.ok(!g.events.some(e=>e.type==='missileBurst'));}
   assert.ok(!g.flashes.some(f=>f.kind==='missileBurst'));
 });
-test('1.5 自然捡取并发射的火箭尾爆可倒带；1.4 同一动作重现原始录像',()=>{
+test('1.5 与新版的实战火箭尾爆可倒带，1.4 同一动作重现原始录像',()=>{
   const base='.cache/rocket-replay';mkdirSync(base,{recursive:true});
-  for(const engine of [current,legacy]) {
+  for(const engine of [current,v15,legacy]) {
     const store=new RecordStore(mkdtempSync(path.join(base,'run-')));
     const config=engine.normalizeConfig({cols:4,rows:4,seed:10,powerups:true,powerupPool:['missile'],
       powerupSeconds:1,maxRounds:1,roundSeconds:10,selfDamage:false,bulletLife:1});
@@ -80,7 +81,7 @@ test('1.5 自然捡取并发射的火箭尾爆可倒带；1.4 同一动作重现
       if(flying && !g.bullets.some(b=>b.kind==='missile'))terminal=g.tick;
     }
     assert.ok(terminal);
-    assert.equal(frames.get(terminal).flashes.some(f=>f.kind==='missileBurst'),engine===current);
+    assert.equal(frames.get(terminal).flashes.some(f=>f.kind==='missileBurst'),engine!==legacy);
     store.save(rec,g,{p1:metrics(),p2:metrics()},'ROCKET');
     for(const tick of [terminal+2,terminal-1,terminal,terminal-1])
       assert.deepEqual(store.frames(rec.id,tick,1).state,frames.get(tick));

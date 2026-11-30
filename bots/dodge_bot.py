@@ -98,7 +98,7 @@ def decide(observation):
     if clearance(tank, segments, 0, 0, 0) >= 23:
         return chase(observation)
     options = []
-    for speed in (settings["tankSpeed"], -settings["tankSpeed"] * .72, 0):
+    for speed in (settings["tankSpeed"], -settings["tankSpeed"], 0):
         vx, vy = speed * math.cos(tank["angle"]), speed * math.sin(tank["angle"])
         limit = drive_limit(tank, vx, vy, walls)
         options.append((clearance(tank, segments, vx, vy, limit), speed))

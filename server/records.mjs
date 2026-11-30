@@ -3,13 +3,14 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import * as currentEngine from '../engine/index.mjs';
+import * as rocketEngine from '../engine/v15/index.mjs';
 import * as beamEngine from '../engine/v14/index.mjs';
 import * as weaponEngine from '../engine/v13/index.mjs';
 import * as previousEngine from '../engine/v11/index.mjs';
 import * as originalEngine from '../engine/v1/index.mjs';
 import {mask,unmask,PROTOCOL} from './protocol.mjs';
 
-const playbackEngines = new Map([currentEngine,beamEngine,weaponEngine,previousEngine,originalEngine]
+const playbackEngines = new Map([currentEngine,rocketEngine,beamEngine,weaponEngine,previousEngine,originalEngine]
   .map(engine=>[engine.ENGINE_VERSION ?? '1.0.0',engine]));
 
 export function recording(config,seats,seed,spawnOffset=0) {
