@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30T12:12:33.2994432+08:00",
-  "release": "1.2.0",
-  "sha256": "0B870BED63374898E9F32A0D05FCAE270579DB2543DFA6BDF4EB5D3E36755CBD",
-  "bytes": 71153490,
+  "date": "2026-11-30T12:46:31.1659184+08:00",
+  "release": "1.3.0",
+  "sha256": "869173D7E7A585CC864E6FCE5C710A16AF17FD24F58CFBE081E7541FC16EBC12",
+  "bytes": 71317623,
   "standalone": "PATH 中无系统 Node/Python",
   "repeatLaunchSamePID": true,
   "networkMatch": "两端正常完成击毁和记分",
-  "features": "首领策略、轻点和转向、炮弹可见性、暂停和拾取布局、全屏专项通过",
+  "features": "首领、慢弹躲避、平滑转向、六种补给、真实浏览器武器与音频、全屏通过",
   "algorithmMatch": "真实 Python 程序两场换位",
   "stop": true
 }
