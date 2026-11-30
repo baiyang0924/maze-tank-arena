@@ -2,6 +2,7 @@ import {drawChase} from './board-chase.js';
 import {forgetChase} from './chase-camera.js';
 import {paintArena, tankSprite, textureReady, artworkReady} from './board-art.js';
 import {guidance, battleFlashes, drops, projectiles} from './board-fx.js';
+import {drawShellGuide} from './shell-assist.js';
 const TAU = Math.PI * 2;
 import {tankRoles} from './perspective.js';
 function shape(c, pts, fill, stroke) {
@@ -142,6 +143,32 @@ function nameplates(c, tanks, roles, maze, scale, bullets) {
   c.restore();
 }
 const backgrounds = new WeakMap();
+let ballistics, loadingTrace;
+const waitingForTrace = new Map();
+function shellGuides(canvas, state, roles, showNames, view) {
+  waitingForTrace.delete(canvas);
+  if (!view.aimAssist || !view.rules || state.phase !== 'playing') return [];
+  const drivers = state.tanks.filter(t => t.alive && (!t.weapon || t.weapon==='spread') && roles.get(t.id)?.kind === 'self');
+  if (!drivers.length) return [];
+  if (ballistics) return drivers.flatMap(t => {
+    const offsets=ballistics.shotOffsets(t.weapon,t.ammoLimit-t.bulletsInFlight);
+    return offsets.map(offset=>({points:ballistics.traceShell(state.maze,t,view.rules,offset),fan:offsets.length>1}));
+  });
+  // 在仍运行的旧服务上，权威弹道模块可能不可用，其他画面和控制照常工作。
+  if (loadingTrace !== 'unavailable') {
+    waitingForTrace.set(canvas,[state,roles,showNames,view]);
+    loadingTrace ??= import('../engine/shot-path.mjs').then(module => {
+      ballistics=module;
+      const waiting=[...waitingForTrace];
+      waitingForTrace.clear();
+      for (const [board,args] of waiting) if (board.isConnected) drawBoard(board,...args);
+    }, () => {
+      loadingTrace='unavailable';
+      waitingForTrace.clear();
+    });
+  }
+  return [];
+}
 let waitingForArt=new Map();
 artworkReady.then(()=>{
   const waiting=waitingForArt;waitingForArt=null;
@@ -193,8 +220,9 @@ export function drawBoard(
   }
   const c = canvas.getContext('2d'),
     s = width / w;
+  const paths=shellGuides(canvas,state,roles,showNames,view);
   if(view.mode==='chase') {
-    drawChase(canvas,c,state,roles,showNames,view,cssWidth,cssWidth/ratio);
+    drawChase(canvas,c,state,roles,showNames,view,cssWidth,cssWidth/ratio,paths);
     return;
   }
   forgetChase(canvas);
@@ -204,6 +232,7 @@ export function drawBoard(
   c.setTransform(s,0,0,s,0,0);
   c.translate(12,12);
   drops(c,state);
+  for (const path of paths) drawShellGuide(c,path.points,cssWidth/w,path.fan);
   guidance(c,state,roles);
   for (const t of state.tanks || []) if(!t.alive)tank(c,t,roles.get(t.id));
   battleFlashes(c,state);

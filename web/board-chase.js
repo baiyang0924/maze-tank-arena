@@ -2,6 +2,7 @@ import {chaseLens, chasePose, clipLine, eyePoint, project, shotHeight} from './c
 import {chaseDeck} from './chase-deck.js';
 import {buildWallModels, tankModel, wallModel} from './chase-models.js';
 import {drops, projectiles, guidance, battleFlashes} from './board-fx.js';
+import {drawShellGuide} from './shell-assist.js';
 
 const scenery=new WeakMap();
 const beam=kind=>kind==='rail'||kind==='phase';
@@ -37,7 +38,7 @@ function drop(c,k,item,tick) {
 function projectile(c,k,b,tick) {
   const z=b.kind==='mine'?1.9:shotHeight;
   const a=projectedAngle(k,b.x,b.y,z,Math.atan2(b.vy,b.vx));
-  billboard(c,k,b,z,18,p=>projectiles(c,{tick,bullets:[{...b,x:0,y:0,vx:Math.cos(a),vy:Math.sin(a)}]},p.scale));
+  billboard(c,k,b,z,18,p=>projectiles(c,{tick,bullets:[{...b,x:0,y:0,vx:Math.cos(a),vy:Math.sin(a)}]},p.scale,true));
 }
 function flash(c,k,f,tick) {
   const z=f.kind==='muzzle'||f.kind==='bounce'||f.kind==='missileBurst'?shotHeight:4;
@@ -89,7 +90,7 @@ function names(c,k,state,roles,showNames) {
     c.fillStyle=role.color;c.fillText(text,x,y);
   }
 }
-export function drawChase(canvas,c,state,roles,showNames,view,width,height) {
+export function drawChase(canvas,c,state,roles,showNames,view,width,height,paths=[]) {
   const tanks=state.tanks||[],maze=state.maze;
   const focus=tanks.find(t=>t.id===view.focusId)||tanks.find(t=>t.alive&&roles.get(t.id)?.kind==='self')||
     tanks.find(t=>t.alive)||tanks[0]||{id:'maze',x:maze.width/2,y:maze.height/2,angle:0};
@@ -112,6 +113,9 @@ export function drawChase(canvas,c,state,roles,showNames,view,width,height) {
     else if(kind==='tank')tankModel(c,lens,obj,roles.get(obj.id));
     else if(kind==='item')drop(c,lens,obj,state.tick);
     else projectile(c,lens,obj,state.tick);
+  }
+  for (const path of paths) {
+    for (const span of projectedPaths(lens,path.points,1)) drawShellGuide(c,span,1,path.fan);
   }
   names(c,lens,state,roles,showNames);
   beams(c,lens,state,roles);
