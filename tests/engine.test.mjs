@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createGame, step, snapshot, observe, botAction, makeMaze, normalizeConfig} from '../engine/index.mjs';
 import {mazeIndex} from '../engine/maze.mjs';
 import {firstWall, travel} from '../engine/physics.mjs';
+import * as legacy from '../engine/v1/index.mjs';
 
 function flat(cols=5,rows=4,extra=[]) {
   const w=cols*64,h=rows*64;
@@ -127,8 +128,106 @@ test('队伍友伤、幸存队伍共同记分、护盾、速射与定时道具�
   g.items=[{id:77,type:'rapid',x:p.x,y:p.y},{id:78,type:'shield',x:q.x,y:q.y}];
   step(g,{p1:{fire:true}});
   assert.ok(p.rapid>0);assert.equal(p.cooldown,5);assert.ok(q.shield);
-  frames(g,10);assert.equal(q.shield,false);assert.ok(q.alive);
-  frames(g,19);assert.equal(g.items.length,1);assert.equal(g.items[0].type,'shield');
+  frames(g,11);assert.equal(q.shield,false);assert.ok(q.alive);
+  frames(g,18);assert.equal(g.items.length,1);assert.equal(g.items[0].type,'shield');
+});
+
+test('新版默认节奏的行驶距离、两格间命中帧与旧版录像相互独立',()=>{
+  function measure(engine) {
+    const game=engine.createGame({targetScore:1,maxRounds:1},[{id:'p1'},{id:'p2'}],0);
+    game.maze=flat();
+    Object.assign(game.tanks[0],{x:40,y:40,angle:0});
+    Object.assign(game.tanks[1],{x:290,y:40});
+    for(let n=0;n<30;n++)engine.step(game,{p1:{forward:true}});
+    const oneSecond=game.tanks[0].x-40;
+    Object.assign(game.tanks[0],{x:40,y:40,angle:0});
+    Object.assign(game.tanks[1],{x:168,y:40});
+    let flight=0;
+    while(game.tanks[1].alive && flight<90){engine.step(game,{p1:{fire:flight===0}});flight++;}
+    return {oneSecond,flight};
+  }
+  const old=measure(legacy),current=measure({createGame,step});
+  assert.ok(Math.abs(old.oneSecond-94)<1e-8);assert.ok(Math.abs(current.oneSecond-56)<1e-8);
+  assert.equal(old.flight,13);assert.equal(current.flight,25);
+  // 1.0.0 的公开验收录像使用种子 0，初始朝向只发一炮，终局在第 55 帧。
+  const recorded=legacy.createGame({cols:4,rows:4,targetScore:1,maxRounds:1,roundSeconds:30,selfDamage:false},[{id:'p1'},{id:'p2'}],0);
+  for(let t=0;t<55;t++)legacy.step(recorded,{p1:{fire:t===0}});
+  assert.equal(recorded.phase,'finished');assert.equal(recorded.tick,55);
+  assert.deepEqual(recorded.winners,['p1']);assert.equal(recorded.tanks[0].stats.kills,1);
+});
+
+test('护盾在同帧受击前生效，可挡反弹自伤；携盾时同类道具留在地上',()=>{
+  const g=match({powerups:true}),[p,q]=g.tanks;
+  Object.assign(q,{x:72,y:40,angle:Math.PI});
+  g.items=[{type:'shield',id:91,x:p.x,y:p.y}];
+  step(g,{p2:{fire:true}});
+  assert.ok(p.alive);assert.equal(p.shield,false);assert.equal(p.stats.deaths,0);
+  assert.deepEqual(g.events.filter(e=>e.id==='p1').map(e=>e.type),['pickup','shield']);
+  const blocked=g.events.find(e=>e.type==='shield');assert.equal(blocked.source,'p2');
+  assert.equal(blocked.item,'shield');assert.equal(blocked.x,p.x);
+  Object.assign(p,{x:21,angle:Math.PI});
+  g.items=[{type:'shield',id:92,x:p.x,y:p.y}];step(g);
+  g.items=[{type:'shield',id:93,x:p.x,y:p.y}];step(g);
+  assert.equal(g.items[0].id,93);assert.deepEqual(g.events,[]);
+  step(g,{p1:{fire:true}});
+  assert.ok(p.alive);assert.equal(p.shield,false);assert.equal(p.stats.suicides,0);
+  assert.equal(g.events.find(e=>e.type==='shield').source,'p1');
+  step(g);assert.equal(p.shield,true);assert.equal(g.items.length,0);
+});
+
+test('速射实际开火间隔、在场弹额、到期和在途弹保留；过期后恢复原限制',()=>{
+  function firingLane() {
+    const g=match({powerups:true,powerupSeconds:60,selfDamage:false,roundSeconds:20,maxBullets:2,maxBounces:30,bulletLife:9});
+    g.tanks[0].angle=Math.PI/2;return g;
+  }
+  const ordinary=firingLane(),boosted=firingLane(),p=boosted.tanks[0];
+  boosted.items=[{id:94,type:'rapid',x:p.x,y:p.y}];
+  function shotTicks(g,count) {
+    const shots=[];
+    for(let t=0;t<count;t++){step(g,{p1:{fire:true}});if(g.events.some(e=>e.type==='shot'))shots.push(g.tick);}
+    return shots;
+  }
+  assert.deepEqual(shotTicks(ordinary,31),[1,14]);assert.deepEqual(shotTicks(boosted,31),[1,6,11,16,21]);
+  assert.equal(p.rapid,210);assert.equal(observe(boosted,'p1').self.ammoLimit,5);
+  assert.ok(boosted.bullets.every(b=>b.rapid));assert.ok(ordinary.bullets.every(b=>!b.rapid));
+  frames(boosted,209);assert.equal(p.rapid,1);
+  step(boosted,{p1:{fire:true}});assert.equal(p.rapid,0);
+  assert.deepEqual(boosted.events.filter(e=>e.type==='powerupEnd').map(e=>[e.id,e.reason]),[['p1','expired']]);
+  const state=snapshot(boosted).tanks[0];assert.equal(state.bulletsInFlight,5);assert.equal(state.ammoLimit,2);
+  assert.equal(shotTicks(boosted,20).length,0);assert.ok(shotTicks(boosted,55).length>=1);
+  assert.ok(boosted.bullets.every(b=>!b.rapid));assert.ok(boosted.bullets.length<=2);
+});
+
+test('同一帧两枚炮弹命中持盾坦克，护盾只挡第一枚',()=>{
+  const g=match({powerups:true},[{id:'p1'},{id:'p2'},{id:'p3'}]);
+  const [target,east,south]=g.tanks;
+  Object.assign(east,{x:72,y:40,angle:Math.PI});
+  Object.assign(south,{x:40,y:72,angle:-Math.PI/2});
+  g.items=[{type:'shield',id:98,x:target.x,y:target.y}];
+  step(g,{p2:{fire:true},p3:{fire:true}});
+  assert.equal(g.events.filter(e=>e.type==='shield').length,1);
+  assert.equal(target.alive,false);assert.equal(target.stats.deaths,1);
+  assert.equal(east.stats.hits+south.stats.hits,2);assert.equal(east.stats.kills+south.stats.kills,1);
+});
+
+test('速射再次拾取刷新时间，摧毁与回合结束清除持有效果且只发一次结束事件',()=>{
+  const g=match({powerups:true,roundSeconds:20,targetScore:2,maxRounds:3}),[p,q]=g.tanks;
+  g.items=[{id:95,type:'rapid',x:p.x,y:p.y},{id:96,type:'shield',x:q.x,y:q.y}];
+  step(g);assert.equal(p.rapid,240);frames(g,60);assert.equal(p.rapid,180);
+  g.items=[{id:97,type:'rapid',x:p.x,y:p.y}];step(g);
+  assert.equal(p.rapid,240);assert.ok(g.events.find(e=>e.type==='pickup').refreshed);
+  Object.assign(q,{x:72,y:40,angle:Math.PI});step(g,{p2:{fire:true}});
+  assert.equal(g.phase,'intermission');assert.equal(p.rapid,0);assert.equal(q.shield,false);
+  assert.deepEqual(g.events.filter(e=>e.type==='powerupEnd').map(e=>[e.item,e.reason]),[['rapid','destroyed'],['shield','roundEnd']]);
+  frames(g,36);assert.ok(g.tanks.every(t=>!t.shield && !t.rapid));
+});
+
+test('开启后两秒生成首个补给，之后使用配置间隔，关闭则没有补给',()=>{
+  const g=match({powerups:true,powerupSeconds:7,powerupPool:['rapid'],roundSeconds:20});
+  frames(g,59);assert.equal(g.items.length,0);step(g);assert.equal(g.items.length,1);
+  frames(g,209);assert.equal(g.items.length,1);step(g);assert.equal(g.items.length,2);
+  assert.ok(g.items.every(i=>i.type==='rapid'));
+  const off=match({powerups:false,roundSeconds:20});frames(off,300);assert.equal(off.items.length,0);
 });
 
 test('回合计时、间歇、下一回合和最高回合数平局',()=>{

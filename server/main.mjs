@@ -4,7 +4,9 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {WebSocketServer} from 'ws';
+import {once} from 'node:events';
 import {Rooms} from './rooms.mjs';
+import {InternetInvites} from './invites.mjs';
 import {RecordStore} from './records.mjs';
 import {DEFAULT_CONFIG} from '../engine/index.mjs';
 
@@ -14,28 +16,34 @@ function addresses(port) {
   return Object.entries(os.networkInterfaces()).sort(([a],[b])=>Number(/wlan|wi-fi/i.test(b))-Number(/wlan|wi-fi/i.test(a)))
     .flatMap(([,arr])=>arr.filter(i=>i.family==='IPv4'&&!i.internal&&!i.address.startsWith('169.254.')).map(i=>'http://'+i.address+':'+port));
 }
-export function startServer({port=Number(process.env.PORT??8787),host=process.env.HOST??'0.0.0.0',dataDir=process.env.ARENA_DATA??path.join(root,'data')}={}) {
-  const store=new RecordStore(path.join(dataDir,'records')), rooms=new Rooms(store,[]);
+export function startServer({port=Number(process.env.PORT??8787),host=process.env.HOST??'0.0.0.0',dataDir=process.env.ARENA_DATA??path.join(root,'data'),tunnelProvider}={}) {
+  const store=new RecordStore(path.join(dataDir,'records'));
+  const invites=new InternetInvites(makeGateway,tunnelProvider);
+  const rooms=new Rooms(store,[],invites);
   function reply(res,code,body,headers={}) {
     res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers});
     res.end(typeof body==='string' ? body : JSON.stringify(body));
   }
   const web=path.resolve(root,'web');
-  const server=http.createServer((req,res)=>{
+  function serve(req,res,sharedRoom=null) {
     try {
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
-      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:rooms.lan});
+      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.1.0',defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
       if(route.startsWith('/api/')) store.refresh();
-      if(route==='/api/records') return reply(res,200,{records:store.index});
-      if(route==='/api/leaderboard') return reply(res,200,{players:store.leaderboard()});
+      if(route==='/api/records' || route==='/api/leaderboard') {
+        const records=sharedRoom?store.index.filter(r=>sharedRoom.records.has(r.id)):store.index;
+        return reply(res,200,route==='/api/records'?{records}:{players:store.leaderboard(records)});
+      }
       if(route.startsWith('/api/replays/')) {
+        if(sharedRoom && !sharedRoom.records.has(route.slice(13))) return reply(res,404,{message:'未找到本房间的录像'});
         const tick=Number(url.searchParams.get('tick')??0),count=Number(url.searchParams.get('count')??1);
         if(!Number.isSafeInteger(tick)||tick<0||!Number.isInteger(count)||count<1||count>120) return reply(res,400,{message:'回放帧范围无效'});
         const payload=store.frames(route.slice(13),tick,count);
         return reply(res,payload?200:404,payload??{message:'未找到录像'});
       }
       if(route.startsWith('/api/records/')) {
+        if(sharedRoom && !sharedRoom.records.has(route.slice(13))) return reply(res,404,{message:'未找到本房间的记录'});
         const id=route.slice(13),entry=store.get(id);
         return reply(res,entry?200:404,entry?.rec??{message:'未找到对局'},{'Content-Disposition':'attachment; filename="arena-match.json"'});
       }
@@ -45,16 +53,36 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
       if(req.method==='HEAD') return res.end();
       fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
     } catch(err) {console.error('请求异常',err.message);if(!res.headersSent) reply(res,400,{message:'请求无法处理'});else res.end();}
-  });
+  }
+  const server=http.createServer((req,res)=>serve(req,res));
   const wss=new WebSocketServer({noServer:true,maxPayload:16*1024,perMessageDeflate:false});
-  server.on('upgrade',(req,socket,head)=>{
+  function upgrade(req,socket,head,sharedRoom=null,shareOrigin=null) {
     let ok=req.url==='/ws' && wss.clients.size<400;
     if(req.headers.origin) {
-      try {ok=ok && new URL(req.headers.origin).host===req.headers.host;} catch {ok=false;}
+      try {ok=ok && (new URL(req.headers.origin).host===req.headers.host || (sharedRoom && req.headers.origin===shareOrigin));} catch {ok=false;}
     }
     if(!ok) return socket.destroy();
-    wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws));
-  });
+    wss.handleUpgrade(req,socket,head,ws=>{
+      ws.sharedRoom=sharedRoom;
+      const addr=socket.remoteAddress?.replace(/^::ffff:/,'');
+      const local=addr==='127.0.0.1' || addr==='::1';
+      // 网页必须来自开服电脑的环回地址。公网房间的专用入口永远不能管理隧道。
+      ws.localOwner=!sharedRoom && local && /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i.test(req.headers.host??'')
+        && !req.headers.forwarded && !req.headers['x-forwarded-for'] && process.env.ARENA_PUBLIC!=='1';
+      wss.emit('connection',ws);
+    });
+  }
+  server.on('upgrade',(req,socket,head)=>upgrade(req,socket,head));
+  async function makeGateway(room,getOrigin) {
+    const gate=http.createServer((req,res)=>serve(req,res,room));
+    gate.on('upgrade',(req,socket,head)=>upgrade(req,socket,head,room,getOrigin()));
+    gate.listen(0,'127.0.0.1');
+    await once(gate,'listening');
+    return {port:gate.address().port,close(){
+      for(const ws of wss.clients) if(ws.sharedRoom===room) ws.terminate();
+      return new Promise(resolve=>{gate.close(resolve);gate.closeAllConnections();});
+    }};
+  }
   wss.on('connection',ws=>{
     let quota=180,last=Date.now();
     ws.alive=true;ws.on('pong',()=>{ws.alive=true;});
@@ -75,6 +103,6 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     rooms.lan=process.env.ARENA_PUBLIC==='1'?[]:addresses(server.address().port);
     console.log(new Date().toISOString(),'迷宫坦克竞技场已启动',server.address(),rooms.lan);
   });
-  return {server,rooms,store,close(){for(const s of wss.clients) s.terminate();wss.close();return new Promise(resolve=>server.close(resolve));}};
+  return {server,rooms,store,async close(){await invites.closeAll();for(const s of wss.clients) s.terminate();wss.close();return new Promise(resolve=>server.close(resolve));}};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href) startServer();

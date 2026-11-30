@@ -5,15 +5,17 @@ import {secret,requireValue as check,send,cleanSeats,cleanAction,metrics,decisio
 import {recording,advance} from './records.mjs';
 
 const GRACE=60000;
+const COUNTDOWN=90;
+const humanRound = r => r.seats.some(s=>s.type==='local' || s.type==='remote') ? COUNTDOWN : 0;
 function configFor(raw={}) {
   return normalizeConfig({seed:randomInt(0,0xffffffff),...raw});
 }
 export class Rooms {
-  constructor(store,lan) {
-    this.store=store; this.lan=lan; this.rooms=new Map(); this.clients=new Map();
+  constructor(store,lan,invites=null) {
+    this.store=store; this.lan=lan; this.invites=invites; this.rooms=new Map(); this.clients=new Map();
   }
   welcome(p) {
-    send(p.ws,{type:'welcome',code:p.room.code,token:p.token,role:p.role,seatIds:p.ids,lan:this.lan});
+    send(p.ws,{type:'welcome',code:p.room.code,token:p.token,role:p.role,seatIds:p.ids,lan:p.ws?.sharedRoom?[]:this.lan});
   }
   broadcast(r,msg) {
     for (const p of r.members) if(p.role!=='algorithm') send(p.ws,msg);
@@ -25,13 +27,14 @@ export class Rooms {
     });
     return {code:r.code,phase:r.phase,config:r.config,seats,hostReady:r.host.ready,
       spectators:[...r.members].filter(m=>m.role==='spectator' && m.ws).length,
-      ...(p===r.host?{algorithmKeys:Object.fromEntries(r.keys)}:{})};
+      ...(p===r.host?{algorithmKeys:Object.fromEntries(r.keys),internet:this.invites?.status(r,p.ws)}:{})};
   }
   roomInfo(r) {
     for(const p of r.members) if(p.role!=='algorithm') send(p.ws,{type:'room',room:this.view(r,p)});
   }
   state(r) {
     const state=snapshot(r.game);
+    state.countdownTicks=r.countdownTicks;
     state.tanks=state.tanks.map(t=>{
       const stats=r.stats[t.id];
       return {...t,algorithmStats:{...stats,avgDecisionMs:stats.totalMs/Math.max(1,stats.decisions-stats.offlineDecisions)}};
@@ -45,12 +48,16 @@ export class Rooms {
   }
   enter(ws,msg) {
     check(!this.clients.has(ws),'请先离开当前房间');
+    if(ws.sharedRoom) {
+      check(msg.type!=='create' && String(msg.code)===ws.sharedRoom.code && this.rooms.get(String(msg.code))===ws.sharedRoom,'这个邀请只允许加入房主分享的房间');
+      check(msg.type!=='resume' || msg.token!==ws.sharedRoom.host.token,'请从本机原地址恢复房主身份');
+    }
     if(msg.type==='create') {
       check(this.rooms.size<100,'房间已满，请稍后再试');
       const config=configFor(msg.config),seats=cleanSeats(msg.seats,config);
       let code;
       do {code=String(randomInt(100000,1000000));} while(this.rooms.has(code));
-      const r={code,config,seats,keys:new Map(),members:new Set(),phase:'lobby',generation:0,inputs:{},game:null};
+      const r={code,config,seats,keys:new Map(),members:new Set(),phase:'lobby',generation:0,inputs:{},game:null,records:new Set()};
       for (const s of seats.filter(s=>s.type==='algorithm')) r.keys.set(s.id,secret());
       this.rooms.set(code,r);
       r.host=this.attach(ws,r,'host',seats.filter(s=>s.type==='local').map(s=>s.id));
@@ -104,6 +111,12 @@ export class Rooms {
     }
     check(p===r.host,'只有房主可以更改房间和比赛');
     switch(msg.type) {
+      case 'internetOpen':
+      case 'internetClose':
+        check(ws.localOwner && this.invites,'请在开服电脑上打开本机游戏页面，使用房主身份邀请异地好友');
+        if(msg.type==='internetOpen') void this.invites.open(r);
+        else void this.invites.close(r);
+        return;
       case 'update': {
         check(r.phase==='lobby','仅大厅可以更改设置');
         const config=normalizeConfig({...r.config,...msg.config}),seats=cleanSeats(msg.seats??r.seats,config);
@@ -158,12 +171,19 @@ export class Rooms {
     r.game=game;r.peers=peers;r.host.ready=true;r.phase='playing';r.autoPaused=false;
     r.rec=recording(r.config,r.seats,r.config.seed);
     r.stats=Object.fromEntries(r.seats.map(s=>[s.id,metrics()]));
-    r.started=performance.now();r.due=r.started;
+    r.countdownTicks=humanRound(r);
+    r.started=performance.now();r.due=r.started+(r.countdownTicks?1000/30:0);
   }
   async tick(r) {
     const generation=r.generation,game=r.game;
     r.busy=true;
     try {
+      // 预备时间只属于真人房间。物理、道具、回合时限和录像的逻辑帧全部保持冻结。
+      if(r.countdownTicks>0) {
+        r.countdownTicks--;
+        if(r.countdownTicks%3===0) this.broadcast(r,this.state(r));
+        return;
+      }
       if (game.phase==='playing' && game.tick%STRIDE===0) {
         const chosen=await decisions(game,r.seats,r.peers,r.stats);
         if (r.generation!==generation) return;
@@ -171,11 +191,14 @@ export class Rooms {
       }
       const actions={...r.held,...r.inputs};
       for(const s of r.seats) if(s.type==='algorithm' && !r.peers.get(s.id)?.ws) actions[s.id]={};
+      const round=game.round;
       advance(game,r.rec,actions);
+      if(game.round!==round) {r.countdownTicks=humanRound(r);r.held={};}
       if (game.tick%2===0 || game.events?.length || game.phase==='finished') this.broadcast(r,this.state(r));
       if(game.phase==='finished') {
         r.phase='finished';
         this.store.save(r.rec,game,r.stats,r.code);
+        r.records.add(r.rec.id);
         this.broadcast(r,{type:'saved',id:r.rec.id});
         for(const m of r.members) if(m.role==='algorithm') send(m.ws,{type:'over',winners:game.winners,id:r.rec.id});
         this.roomInfo(r);
@@ -211,6 +234,7 @@ export class Rooms {
     const r=p.room;
     if(p.ws) this.disconnect(p.ws);
     if(p===r.host) {
+      void this.invites?.close(r);
       this.cancel(r);this.rooms.delete(r.code);
       for(const m of r.members) if(m.ws) {
         send(m.ws,{type:'error',message:'房主已离开，房间已关闭'});send(m.ws,{type:'left'});this.clients.delete(m.ws);

@@ -1,14 +1,16 @@
-import {DEFAULT_CONFIG, DIFFICULTIES, TICK_RATE, normalizeConfig, validSeed} from './config.mjs';
+import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
 import {BODY_RADIUS, SHOT_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
 import {circleTime, slide, travel, wrap} from './physics.mjs';
-export {DEFAULT_CONFIG, DIFFICULTIES, TICK_RATE, normalizeConfig, makeMaze};
+export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
 
 const colors=['#65dbb8','#ff9e6f','#77aaff','#ffcf69','#ef8ab8','#a792ec','#90d75c','#e87474'];
 const turretColors=['#c6fae6','#ffceab','#c1d8ff','#ffebaf'];
 const side = (g,t) => g.config.teams ? t.team : t.id;
-const copyTank = t => ({...t,stats:{...t.stats}});
+const ammoLimit = (g,t) => g.config.maxBullets + (t.rapid>0 ? WEAPON_RULES.rapidBonus : 0);
+const liveAmmo = (g,id) => g.bullets.reduce((n,b)=>n+Number(b.owner===id),0);
+const copyTank = (g,t) => ({...t,stats:{...t.stats},ammoLimit:ammoLimit(g,t),bulletsInFlight:liveAmmo(g,t.id)});
 const copyList = a => a.map(v=>({...v}));
 
 function prepareSeats(seats,c) {
@@ -76,7 +78,8 @@ function nextItemRandom(g) {
 
 function powerups(g) {
   if(!g.config.powerups) return;
-  if(g.roundTick%(g.config.powerupSeconds*TICK_RATE)===0 && g.items.length<4) {
+  const interval=g.config.powerupSeconds*TICK_RATE, firstTick=Math.min(2*TICK_RATE,interval);
+  if(g.roundTick>=firstTick && (g.roundTick-firstTick)%interval===0 && g.items.length<4) {
     const count=g.maze.cols*g.maze.rows, first=Math.floor(nextItemRandom(g)*count);
     for(let n=0;n<count;n++) {
       const k=(first+n)%count;
@@ -88,23 +91,40 @@ function powerups(g) {
     }
   }
   g.items=g.items.filter(item=>{
-    const owner=g.tanks.find(t=>t.alive && Math.hypot(t.x-item.x,t.y-item.y)<=BODY_RADIUS+8);
+    // 已有护盾的坦克不消耗第二个护盾。有多辆坦克同时接触时给离道具最近的可拾取者。
+    let owner=null,nearest=Infinity;
+    for(const t of g.tanks) {
+      if(!t.alive || (item.type==='shield' && t.shield)) continue;
+      const distance=(t.x-item.x)**2+(t.y-item.y)**2;
+      if(distance<nearest && distance<=(BODY_RADIUS+8)**2) {nearest=distance;owner=t;}
+    }
     if(!owner) return true;
+    const refreshed=item.type==='rapid' && owner.rapid>0;
     if(item.type==='shield') owner.shield=true;
-    else owner.rapid=6*TICK_RATE;
-    g.events.push({type:'pickup',id:owner.id,item:item.type});
+    else {
+      owner.rapid=WEAPON_RULES.rapidDuration;
+      owner.cooldown=Math.min(owner.cooldown,WEAPON_RULES.rapidCooldown);
+    }
+    g.events.push({type:'pickup',id:owner.id,item:item.type,itemId:item.id,refreshed,x:owner.x,y:owner.y});
     return false;
   });
 }
 
 function fire(g,t) {
-  if(t.cooldown || g.bullets.filter(b=>b.owner===t.id).length>=g.config.maxBullets) return;
+  if(t.cooldown || liveAmmo(g,t.id)>=ammoLimit(g,t)) return;
   const v=g.config.bulletSpeed;
   // 从车体中心扫过炮口，近墙射击也要经过碰撞检测，不能在墙背面凭空生成炮弹。
   g.bullets.push({id:g.nextObject++,owner:t.id,team:t.team,x:t.x,y:t.y,vx:Math.cos(t.angle)*v,
-    vy:Math.sin(t.angle)*v,life:g.config.bulletLife*TICK_RATE,bounces:0,fresh:true});
-  t.cooldown=t.rapid?5:13; t.stats.shots++;
-  g.events.push({type:'shot',id:t.id});
+    vy:Math.sin(t.angle)*v,life:g.config.bulletLife*TICK_RATE,bounces:0,rapid:t.rapid>0,fresh:true});
+  t.cooldown=t.rapid ? WEAPON_RULES.rapidCooldown : WEAPON_RULES.cooldown;
+  t.stats.shots++;
+  g.events.push({type:'shot',id:t.id,rapid:t.rapid>0});
+}
+
+function endEffect(g,t,item,reason) {
+  if(!t[item]) return;
+  t[item]=item==='shield'?false:0;
+  g.events.push({type:'powerupEnd',id:t.id,item,reason,x:t.x,y:t.y});
 }
 
 function advanceShots(g) {
@@ -135,7 +155,9 @@ function advanceShots(g) {
     shooter.stats.hits++;
     if(!victim.alive) continue;
     if(victim.shield) {
-      victim.shield=false; g.events.push({type:'shield',id:victim.id}); continue;
+      victim.shield=false;
+      g.events.push({type:'shield',id:victim.id,item:'shield',source:shooter.id,x:victim.x,y:victim.y});
+      continue;
     }
     victim.alive=false; victim.stats.deaths++;
     const suicide=shooter.id===victim.id, friendly=!suicide && g.config.teams && shooter.team===victim.team;
@@ -143,6 +165,7 @@ function advanceShots(g) {
     else if(friendly) shooter.stats.friendlyKills++;
     else shooter.stats.kills++;
     g.events.push({type:'kill',killer:shooter.id,victim:victim.id,suicide,friendly});
+    endEffect(g,victim,'rapid','destroyed');
   }
 }
 
@@ -151,6 +174,10 @@ function closeRound(g,surviving) {
   const victors=group===null?[]:g.tanks.filter(t=>side(g,t)===group);
   for(const t of victors) {t.score++;t.stats.roundWins++;}
   g.roundWinners=victors.map(t=>t.id);
+  for(const t of g.tanks) {
+    endEffect(g,t,'shield','roundEnd');
+    endEffect(g,t,'rapid','roundEnd');
+  }
   g.events.push({type:'roundEnd',winners:[...g.roundWinners]});
   if(victors.some(t=>t.score>=g.config.targetScore)) {
     g.winners=[...g.roundWinners]; g.reason='score';
@@ -178,7 +205,9 @@ export function step(g,actionsBySeatId={}) {
   for(let n=0;n<g.tanks.length;n++) {
     const t=g.tanks[(n+g.tick)%g.tanks.length];
     if(!t.alive) continue;
-    t.stats.aliveTicks++;t.cooldown=Math.max(0,t.cooldown-1);t.rapid=Math.max(0,t.rapid-1);
+    t.stats.aliveTicks++;t.cooldown=Math.max(0,t.cooldown-1);
+    if(t.rapid===1) endEffect(g,t,'rapid','expired');
+    else if(t.rapid>1) t.rapid--;
     const a=actionsBySeatId[t.id]??{};
     const turn=Number(a.right===true)-Number(a.left===true);
     const speed=Number(a.forward===true)-Number(a.back===true);
@@ -197,9 +226,9 @@ export function step(g,actionsBySeatId={}) {
 }
 
 export function snapshot(g) {
-  return {version:g.version,seed:g.seed,tick:g.tick,round:g.round,phase:g.phase,remainingTicks:g.remainingTicks,
+  return {version:g.version,engineVersion:ENGINE_VERSION,teams:g.config.teams,seed:g.seed,tick:g.tick,round:g.round,phase:g.phase,remainingTicks:g.remainingTicks,
     winners:[...g.winners],roundWinners:[...g.roundWinners],reason:g.reason,maze:g.maze,
-    tanks:g.tanks.map(copyTank),bullets:copyList(g.bullets),items:copyList(g.items),
+    tanks:g.tanks.map(t=>copyTank(g,t)),bullets:copyList(g.bullets),items:copyList(g.items),
     events:g.events.map(e=>e.winners?{...e,winners:[...e.winners]}:{...e})};
 }
 export function observe(g,id) {
@@ -208,9 +237,9 @@ export function observe(g,id) {
   const allies=[], enemies=[];
   for(const t of g.tanks) {
     if(t.id===id || !t.alive) continue;
-    (g.config.teams && t.team===me.team ? allies : enemies).push(copyTank(t));
+    (g.config.teams && t.team===me.team ? allies : enemies).push(copyTank(g,t));
   }
   return {version:1,tick:g.tick,round:g.round,remainingTicks:g.remainingTicks,phase:g.phase,
-    config:g.config,maze:g.maze,self:copyTank(me),allies,enemies,bullets:copyList(g.bullets),items:copyList(g.items),
+    config:g.config,maze:g.maze,self:copyTank(g,me),allies,enemies,bullets:copyList(g.bullets),items:copyList(g.items),
     scores:Object.fromEntries(g.tanks.map(t=>[t.id,t.score]))};
 }

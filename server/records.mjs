@@ -2,17 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
-import {createGame,step,snapshot} from '../engine/index.mjs';
+import * as currentEngine from '../engine/index.mjs';
+import * as originalEngine from '../engine/v1/index.mjs';
 import {mask,unmask,PROTOCOL} from './protocol.mjs';
 
 export function recording(config,seats,seed,spawnOffset=0) {
-  return {version:PROTOCOL,engineVersion:'1.0.0',id:randomUUID(),created:new Date().toISOString(),
+  return {version:PROTOCOL,engineVersion:currentEngine.ENGINE_VERSION,id:randomUUID(),created:new Date().toISOString(),
     config,seats,seed,spawnOffset,actionFormat:'每行对应一帧，按席位顺序，以低五位表示 forward/back/left/right/fire',actions:[],checkpoints:[]};
 }
 export function advance(game,rec,actions) {
   if (game.phase==='finished') return;
   rec.actions.push(rec.seats.map(s=>mask(actions[s.id])));
-  step(game,actions);
+  currentEngine.step(game,actions);
   // 每 30 秒保存一次完整物理状态，长录像拖动进度时至多补算 899 帧。
   if(game.tick%900===0) rec.checkpoints.push(structuredClone(game));
 }
@@ -66,6 +67,9 @@ export class RecordStore {
     const entry=this.get(id);
     if (!entry) return null;
     const {rec}=entry;
+    const engine=rec.engineVersion===currentEngine.ENGINE_VERSION?currentEngine:originalEngine;
+    if(rec.engineVersion && ![currentEngine.ENGINE_VERSION,'1.0.0'].includes(rec.engineVersion)) throw Error('当前播放器不支持这份录像的引擎版本');
+    const {createGame,step,snapshot}=engine;
     tick=Math.min(tick,rec.actions.length);
     const checkpoint=rec.checkpoints?.findLast(s=>s.tick<=tick);
     if (!entry.game || entry.game.tick>tick || (checkpoint && entry.game.tick<checkpoint.tick)) {
@@ -78,9 +82,9 @@ export class RecordStore {
     while (states.length<count && game.tick<rec.actions.length) {replayStep();states.push(snapshot(game));}
     return {id,totalTicks:rec.actions.length,state:states[0],states};
   }
-  leaderboard() {
+  leaderboard(records=this.index) {
     const entries=new Map();
-    for (const match of [...this.index].reverse()) {
+    for (const match of [...records].reverse()) {
       for (const p of match.participants) {
         const row=entries.get(p.name)??{name:p.name,played:0,wins:0,streak:0,bestStreak:0,kills:0,deaths:0};
         row.played++; row.kills+=p.kills; row.deaths+=p.deaths;
