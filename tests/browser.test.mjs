@@ -124,7 +124,7 @@ test('浏览器实机验收：本机同屏、双客户端联网、断线重连�
     await host.locator('.navbtn[data-go=home]').click();
     await configure(host,'local');
     await repeatedButton(host,'start',h);
-    await until(()=>h.states.at(-1)?.phase==='playing','开始本地双人局');
+    await until(()=>h.states.at(-1)?.phase==='playing' && h.states.at(-1)?.countdownTicks===0,'本地双人局倒数结束');
     let initial=h.states.at(-1);
     await hold(host,'e');
     await until(()=>Math.hypot(tank(h.states.at(-1),'p1').x-tank(initial,'p1').x,tank(h.states.at(-1),'p1').y-tank(initial,'p1').y)>1,'重绑后的玩家一移动');
@@ -162,7 +162,7 @@ test('浏览器实机验收：本机同屏、双客户端联网、断线重连�
     await click(guest,'ready');await until(()=>h.rooms.at(-1).seats.find(s=>s.id==='p2').ready,'再次准备');
     await screenshot(host,'05-联机房间');
     await click(host,'start');await guest.locator('#game-board').waitFor();await observer.locator('#game-board').waitFor();
-    await until(()=>g.states.length&&v.states.length,'三端都收到权威状态');
+    await until(()=>g.states.at(-1)?.countdownTicks===0 && v.states.at(-1)?.countdownTicks===0,'三端都收到发令状态');
     assert.equal(await action(observer,'pause').count(),0);
     await hold(observer,'Space',100);assert.equal(v.sentKeys.length,0);
     const turn0=tank(h.states.at(-1),'p2').angle;

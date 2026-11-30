@@ -1,6 +1,7 @@
 import {icon, hydrateIcons} from './icons.js';
 import {
   esc,
+  seatTitle,
   types,
   levels,
   actNames,
@@ -17,6 +18,7 @@ import {
 } from './settings.js';
 import {mountPreview} from './preview.js';
 import {drawBoard} from './board.js';
+import {tankRoles, scoreCards, itemGuide, itemNotice} from './perspective.js';
 
 const $ = (s) => document.querySelector(s),
   main = $('#main'),
@@ -70,6 +72,29 @@ let roomError = '',
   tapEnds = new Map(),
   lastInput = 0,
   displayedTick = -1;
+let effectFeed = [],
+  rapidShots = new Map(),
+  announceUntil = -1;
+function captureFeedback(next) {
+  if (!state || next.tick < state.tick || next.round !== state.round) {
+    effectFeed = [];
+    rapidShots.clear();
+    announceUntil = -1;
+  }
+  if (state?.countdownTicks > 0 && !next.countdownTicks && state.round === next.round)
+    announceUntil = next.tick + 33;
+  if (state?.tick === next.tick && state.round === next.round) return;
+  for (const event of next.events || []) {
+    const message = itemNotice(event, next);
+    if (!message) continue;
+    if (event.type === 'shot') {
+      if (next.tick - (rapidShots.get(event.id) ?? -10000) < 90) continue;
+      rapidShots.set(event.id, next.tick);
+    }
+    effectFeed.unshift({tick: next.tick, message});
+    effectFeed = effectFeed.slice(0, 4);
+  }
+}
 const phaseName = {lobby: '等待开局', playing: '对局进行中', paused: '已暂停', finished: '比赛结束'};
 function saveSession(value) {
   try {
@@ -136,12 +161,24 @@ function connect() {
     const session = getSession();
     resuming = !!session;
     if (session) send({type: 'resume', code: session.code, token: session.token});
+    else if (
+      !room &&
+      view === 'home' &&
+      !modal.open &&
+      /^\d{6}$/.test(new URL(location.href).searchParams.get('room') || '')
+    ) {
+      openJoin(new URL(location.href).searchParams.get('room'));
+    }
   });
   ws.addEventListener('message', (event) => {
     let m;
     try {
       m = JSON.parse(event.data);
     } catch {
+      return;
+    }
+    if (m.type === 'internet') {
+      window.dispatchEvent(new CustomEvent('arena:internet', {detail: m}));
       return;
     }
     if (m.type === 'welcome') {
@@ -174,6 +211,7 @@ function connect() {
       return;
     }
     if (m.type === 'state') {
+      captureFeedback(m.state);
       state = m.state;
       if (view === 'game') {
         drawLive();
@@ -218,6 +256,9 @@ function connect() {
   });
 }
 function clearRoom() {
+  effectFeed = [];
+  rapidShots.clear();
+  announceUntil = -1;
   room = null;
   state = null;
   player = null;
@@ -295,7 +336,7 @@ function home() {
     '</button>';
   const key = keys[0];
   main.innerHTML =
-    '<section class="hero"><div class="corner tl"></div><div class="corner br"></div><div class="hero-copy"><div class="hero-kicker">迷宫坦克算法竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>驾驶坦克穿越迷宫，用反弹炮弹击败对手。</p><div class="hero-buttons">' +
+    '<section class="hero"><div class="corner tl"></div><div class="corner br"></div><div class="hero-copy"><div class="hero-kicker">迷宫坦克算法竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>快速开战挑战首领，拾取护盾与速射，用反弹炮弹击败对手。</p><div class="hero-buttons">' +
     button('quick', '快速开战', 'play', 'primary') +
     button('join', '加入房间', 'enter', 'subtle') +
     '</div></div><div class="hero-stage"><canvas id="preview" aria-label="等距迷宫沙盘，三台坦克与反弹弹道"></canvas></div><div class="preview-label"><span>战场预览</span></div><button class="preview-toggle" data-act="preview" aria-label="暂停战场预览">' +
@@ -351,17 +392,18 @@ function openConfig(mode, edit = false) {
     : {local: '本地对战', online: '创建联机房间', algo: '算法竞技', quick: '快速开战'}[mode];
   showModal('config', title, 'MATCH SETUP', configForm(draft, edit));
 }
-function openJoin() {
+function openJoin(inviteCode = '') {
   showModal(
     'join',
     '加入房间',
     'JOIN ROOM',
     '<form id="join-form"><div class="fields">' +
       '<label class="field">房间码<input name="code" id="join-code" placeholder="输入房主分享的房间码" maxlength="12" autocomplete="off" autocapitalize="characters" required></label>' +
-      '<label class="field">进入方式<select name="role"><option value="player">参赛玩家</option><option value="spectator">旁观对局</option></select></label><label class="field">指定席位（可选）<input name="seatId" placeholder="自动分配，可填 p2 等" maxlength="3" pattern="[pP][1-9][0-9]?" autocomplete="off"></label></div><div id="join-error" class="error" role="alert"></div><div class="form-end"><button type="submit" class="btn primary">' +
+      '<label class="field">进入方式<select name="role"><option value="player">参赛玩家</option><option value="spectator">旁观对局</option></select></label><label class="field">指定席位（可选）<input name="seatId" placeholder="自动分配，可填席位数字" inputmode="numeric" maxlength="2" pattern="[1-9][0-9]?" autocomplete="off"></label></div><div id="join-error" class="error" role="alert"></div><div class="form-end"><button type="submit" class="btn primary">' +
       icon('enter') +
       ' 加入房间</button></div></form>'
   );
+  $('#join-code').value = inviteCode;
   $('#join-code').focus();
 }
 function roomRules(c) {
@@ -409,7 +451,7 @@ function showRoom() {
         '<div class="room-seat"><span class="seat-swatch" style="--seat:' +
         esc(s.color) +
         '"></span><span class="tiny-id">' +
-        esc(s.id.toUpperCase()) +
+        esc(seatTitle(s.id)) +
         '</span><div class="seat-name"><strong>' +
         esc(s.name) +
         '</strong><div class="hint">' +
@@ -436,7 +478,7 @@ function showRoom() {
               '<div class="rule-line"><div class="hint">' +
               esc(s.name) +
               ' · ' +
-              esc(s.id) +
+              esc(seatTitle(s.id)) +
               '</div>' +
               (address !== location.origin
                 ? '<label class="field">算法运行位置<select data-bot-address><option value="' +
@@ -445,7 +487,7 @@ function showRoom() {
                   esc(address) +
                   '">同一网络的其他电脑</option></select></label>'
                 : '') +
-              '<div class="copy-input"><input value="' +
+              '<div class="copy-input"><input type="password" value="' +
               esc(
                 JSON.stringify({
                   url: location.origin.replace(/^http/, 'ws') + '/ws',
@@ -495,11 +537,25 @@ function showRoom() {
     button('copy-prev', '复制', 'copy', 'tiny') +
     '</div>' +
     access +
-    '</section><section class="panel"><div class="panel-head"><div class="panel-title">' +
+    '</section>' +
+    (host ? '<div id="internet-invite"></div>' : '') +
+    '<section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('tune') +
     '<strong>比赛规则</strong></div></div>' +
     roomRules(room.config) +
     '</section></aside></div>';
+  if (host)
+    window.dispatchEvent(
+      new CustomEvent('arena:invite', {
+        detail: {
+          element: $('#internet-invite'),
+          code: room.code,
+          send,
+          info,
+          internet: room.internet,
+        },
+      })
+    );
 }
 function showGame() {
   if (!room) return;
@@ -512,8 +568,9 @@ function showGame() {
     esc(room.code) +
     '</div><h1>迷宫战场</h1></div><div class="row">' +
     button('stats', '对局统计', 'stats') +
+    button('items', '道具图鉴', 'layers') +
     button('leave', '离开房间', 'exit') +
-    '</div></div><div class="game-layout"><section><div class="game-meta" id="game-meta"></div><div class="board-wrap"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div class="toolbar game-actions">' +
+    '</div></div><div class="game-layout"><section><div class="game-meta" id="game-meta"></div><div class="field-callout" id="field-status" role="status" hidden></div><div class="board-wrap"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div id="supply-feed" class="supply-feed" aria-live="polite" hidden></div><div class="toolbar game-actions">' +
     (host
       ? button(
           'pause',
@@ -539,7 +596,9 @@ function showGame() {
     icon('trophy') +
     '<strong>实时比分</strong></div></div><div id="scores"></div></section><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('tune') +
-    '<strong>对局规则</strong></div></div>' +
+    '<strong>对局规则</strong></div>' +
+    button('rules', '详情', 'help', 'tiny') +
+    '</div>' +
     roomRules(room.config) +
     '</section></aside></div>';
   displayedTick = -1;
@@ -549,37 +608,20 @@ const clock = (t) => {
   const seconds = Math.ceil(Math.max(0, t || 0) / 30);
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 };
-function scores(s) {
-  return (s.tanks || [])
-    .map(
-      (t) =>
-        '<div class="score-row ' +
-        (t.alive ? '' : 'dead') +
-        '"><span class="seat-swatch" style="--seat:' +
-        esc(t.color) +
-        '"></span><strong>' +
-        esc(t.name) +
-        '<small class="hint" style="display:block">' +
-        esc(t.id.toUpperCase()) +
-        ' · ' +
-        (t.alive ? '存活' : '击毁') +
-        (room?.config?.teams ? ' · 队伍 ' + t.team : '') +
-        '</small></strong><b>' +
-        esc(t.score) +
-        '</b></div>'
-    )
-    .join('');
-}
 function winnerText(s, round = false) {
   const ids = round ? s.roundWinners : s.winners;
   return ids?.length
-    ? ids.map((id) => s.tanks.find((t) => t.id === id)?.name || id).join('、') + ' 获胜'
+    ? ids.map((id) => s.tanks.find((t) => t.id === id)?.name || seatTitle(id)).join('、') + ' 获胜'
     : '平局';
 }
 function drawLive(force = false) {
   const canvas = $('#game-board');
   if (!state || !canvas) return;
-  drawBoard(canvas, state, localOwners());
+  const teams = state.teams ?? room.config.teams,
+    roles = tankRoles(state.tanks, localOwners(), teams);
+  drawBoard(canvas, state, roles);
+  const seconds = Math.ceil((state.countdownTicks || 0) / 30);
+  const go = !seconds && state.tick <= announceUntil && room.phase === 'playing';
   const ended = state.phase === 'finished' || room.phase === 'finished',
     paused = room.phase === 'paused',
     between = state.phase === 'intermission';
@@ -589,7 +631,10 @@ function drawLive(force = false) {
     state.phase,
     room.phase,
     lastSaved,
-    ...state.tanks.flatMap((t) => [t.score, t.alive]),
+    seconds,
+    go,
+    effectFeed[0]?.tick,
+    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;
@@ -601,11 +646,40 @@ function drawLive(force = false) {
     ' ' +
     clock(state.remainingTicks) +
     '</span><span class="tag">' +
-    esc(phaseName[room.phase] || room.phase) +
+    esc(seconds&&!paused?'开局准备':phaseName[room.phase] || room.phase) +
     '</span>';
-  $('#scores').innerHTML = scores(state);
+  $('#scores').innerHTML = scoreCards({...state, teams, powerups:room.config.powerups}, roles, keys);
+  const callout = $('#field-status');
+  callout.hidden = !seconds && !go;
+  if (seconds || go) {
+    const instruction = seconds
+      ? localOwners().length
+        ? '找到金色「我」标记，准备开战'
+        : '观察参赛坦克，准备开战'
+      : '战斗开始';
+    const markup =
+      '<b>' +
+      (seconds || '开战') +
+      '</b><span><strong>' +
+      instruction +
+      '</strong><small>' +
+      (paused
+        ? '倒数已暂停'
+        : seconds
+          ? '倒数结束后开始移动与开火'
+          : localOwners().length
+            ? '现在可以移动与开火'
+            : '正在观战') +
+      '</small></span>';
+    if (callout.innerHTML !== markup) callout.innerHTML = markup;
+  }
+  const feed = $('#supply-feed'),
+    visible = effectFeed.filter((e) => state.tick - e.tick <= 150);
+  feed.hidden = !visible.length;
+  const log = visible.map((e) => '<div>' + icon('layers') + esc(e.message) + '</div>').join('');
+  if (feed.innerHTML !== log) feed.innerHTML = log;
   const overlay = $('#game-overlay');
-  if (ended || paused || between) {
+  if (ended || (paused && !seconds) || between) {
     overlay.hidden = false;
     overlay.innerHTML =
       '<div class="eyebrow">' +
@@ -644,7 +718,7 @@ function renderStats() {
       : String(st.kills || 0) + (st.kills ? ' / 0' : '');
     return [
       t.name,
-      t.id.toUpperCase(),
+      seatTitle(t.id, s.tanks.indexOf(t)),
       t.team,
       t.alive ? '存活' : '击毁',
       t.score,
@@ -773,7 +847,7 @@ function drawHistory() {
     .slice(0, historyPage * 15)
     .map((m) => {
       const participants = m.participants || [],
-        winners = (m.winners || []).map((id) => participants.find((p) => p.id === id)?.name || id);
+        winners = (m.winners || []).map((id) => participants.find((p) => p.id === id)?.name || seatTitle(id));
       return (
         '<article class="history-item"><div class="info"><strong>' +
         esc(winners.length ? winners.join('、') + ' 获胜' : '平局') +
@@ -869,16 +943,24 @@ async function startReplay(id) {
     button('stats', '统计', 'stats', 'tiny') +
     button('replay-download', '导出记录', 'download', 'tiny') +
     '</div></aside></div>';
-  if (!r.summary)
+  await displayFrame(r, 0);
+  if (r === replay && (!r.summary || r.state?.teams === undefined))
     json('/api/records/' + encodeURIComponent(id))
       .then((rec) => {
         if (r === replay) {
           r.summary = rec.result;
+          r.teams = rec.config?.teams;
+          if (r.state) paintReplay(r, r.state);
           if (modalKind === 'stats' && modal.open) renderStats();
         }
       })
       .catch(() => {});
-  await displayFrame(r, 0);
+}
+function paintReplay(r, frame) {
+  const teams = frame.teams ?? r.teams ?? false,
+    roles = tankRoles(frame.tanks, [], teams);
+  drawBoard($('#replay-board'), frame, roles);
+  $('#scores').innerHTML = scoreCards({...frame, teams}, roles);
 }
 async function displayFrame(r, target) {
   const gen = r.generation;
@@ -898,11 +980,10 @@ async function displayFrame(r, target) {
     }
     r.tick = frame.tick;
     r.state = frame;
-    drawBoard($('#replay-board'), frame);
+    paintReplay(r, frame);
     $('#replay-range').max = r.total;
     $('#replay-range').value = r.tick;
     $('#replay-frame').textContent = '帧 ' + r.tick + ' / ' + r.total;
-    $('#scores').innerHTML = scores(frame);
     return true;
   } catch (e) {
     if (r === replay && gen === r.generation) {
@@ -1046,7 +1127,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('resize', () => {
   if (view === 'game') drawLive(true);
-  if (view === 'replay' && replay?.state) drawBoard($('#replay-board'), replay.state);
+  if (view === 'replay' && replay?.state) paintReplay(replay, replay.state);
 });
 setInterval(sendInputs, 45);
 document.addEventListener('pointerdown', (e) => {
@@ -1160,12 +1241,17 @@ async function handle(action, e) {
     setPreviewButton(preview.toggle());
     return;
   }
+  if (action === 'items') {
+    showModal('items', '道具图鉴', 'FIELD SUPPLIES', itemGuide(room?.config));
+    return;
+  }
   if (action === 'rules') {
     showModal(
       'rules',
       '经典规则',
       'FIELD MANUAL',
-      '<h3>赢下回合</h3><p class="hint">每回合最后存活的坦克或队伍得 1 分。达到目标分数即赢下整场比赛。同时击毁可能产生平局。</p><h3 class="section-rule">炮弹与补给</h3><p class="hint">炮弹碰墙后会反弹，默认允许反弹自伤。注意炮弹寿命、反弹上限和每辆车的在场弹数。房主可开启护盾、速射以及友军伤害。</p>'
+      '<h3>赢下回合</h3><p class="hint">每回合最后存活的坦克或队伍得 1 分。达到目标分数即赢下整场比赛。同时击毁可能产生平局。炮弹碰墙后会反弹，默认允许反弹自伤。</p><h3 class="section-rule">道具图鉴</h3>' +
+        itemGuide(room?.config)
     );
     return;
   }
@@ -1344,7 +1430,7 @@ document.addEventListener('submit', (e) => {
       type: 'join',
       code,
       role: f.get('role'),
-      ...(seatId && f.get('role') === 'player' ? {seatId} : {}),
+      ...(seatId && f.get('role') === 'player' ? {seatId: 'p' + seatId} : {}),
     });
     return;
   }

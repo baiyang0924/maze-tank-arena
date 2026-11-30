@@ -1,0 +1,40 @@
+{
+  "started": "2026-11-30T03:33:13.840Z",
+  "isolatedBrowserContexts": 2,
+  "thirdPartyRequestHeadersAdded": false,
+  "status": [
+    [
+      "starting",
+      "正在为这个房间建立临时连接…"
+    ],
+    [
+      "starting",
+      "正在连接 Cloudflare"
+    ],
+    [
+      "starting",
+      "主线路未连通，正在连接备用线路 Localtunnel"
+    ],
+    [
+      "starting",
+      "正在从公网验证 Localtunnel 的网页和游戏连接"
+    ],
+    [
+      "open",
+      ""
+    ]
+  ],
+  "provider": "Localtunnel",
+  "visitorConsentSeen": true,
+  "visitorCodeAvailable": true,
+  "publicInfo": true,
+  "match": {
+    "sameState": true,
+    "kills": 1,
+    "score": 1,
+    "replayHttp": 200
+  },
+  "guestDisconnectedOnClose": true,
+  "success": true,
+  "finished": "2026-11-30T03:33:32.119Z"
+}

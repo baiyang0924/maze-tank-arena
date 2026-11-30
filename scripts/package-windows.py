@@ -9,7 +9,9 @@ required = ["启动游戏.bat","停止游戏.bat","开始算法比赛.bat","运�
             "README.md","package.json","package-lock.json","Dockerfile","compose.yaml",".dockerignore",
             "web","server","engine","bots","scripts","tests","deploy","runtime","docs",
             "node_modules/ws","node_modules/playwright-core"]
-for name in ("runtime/node.exe","runtime/NODE-LICENSE.txt","runtime/python/python.exe","runtime/python/LICENSE.txt"):
+for name in ("runtime/node.exe","runtime/NODE-LICENSE.txt","runtime/python/python.exe","runtime/python/LICENSE.txt",
+             "runtime/tunnel/cloudflared.exe","runtime/tunnel/CLOUDFLARED-LICENSE.txt",
+             "runtime/tunnel/lt/node_modules/localtunnel/package.json"):
     if not (root / name).is_file():
         raise SystemExit("缺少随附运行时文件 "+name)
 out = dest / "迷宫坦克竞技场-Win64.zip"
@@ -24,7 +26,7 @@ with ZipFile(temp,"w",ZIP_DEFLATED,compresslevel=5) as z:
             if not f.is_file():
                 continue
             rel = f.relative_to(root)
-            if "__pycache__" in rel.parts or f.name.startswith("failure-") or f.suffix==".pyc":
+            if "__pycache__" in rel.parts or f.name.startswith("failure-") or f.suffix==".pyc" or f.name=="便携包验收.json":
                 continue
             z.write(f, "TankTroubleArena/"+rel.as_posix())
 with ZipFile(temp) as z:

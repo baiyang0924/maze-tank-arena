@@ -182,9 +182,18 @@ export function mountPreview(canvas) {
     segment(project(x + 0.025, y + 0.025, 12.4), project(x + w - 0.015, y + 0.025, 12.4), '#c2c0a163', 1);
   }
   const tanks = [
-    {kind: 'tank', x: 3.45, y: 3.42, a: -0.25, body: '#e5a331', light: '#ffe29b', dark: '#936526', id: 'P1'},
-    {kind: 'tank', x: 7.98, y: 4.7, a: 3.35, body: '#6caa9f', light: '#b8ece0', dark: '#3e685f', id: 'AI'},
-    {kind: 'tank', x: 5.95, y: 1.04, a: 2.32, body: '#b16a4e', light: '#ffc7a7', dark: '#733f30', id: 'P3'},
+    {
+      kind: 'tank',
+      x: 3.45,
+      y: 3.42,
+      a: -0.25,
+      body: '#e5a331',
+      light: '#ffe29b',
+      dark: '#936526',
+      id: '黄蜂',
+    },
+    {kind: 'tank', x: 7.98, y: 4.7, a: 3.35, body: '#6caa9f', light: '#b8ece0', dark: '#3e685f', id: '苍鹭'},
+    {kind: 'tank', x: 5.95, y: 1.04, a: 2.32, body: '#b16a4e', light: '#ffc7a7', dark: '#733f30', id: '赤狐'},
   ];
   function draw() {
     if (!alive) return;

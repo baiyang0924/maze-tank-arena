@@ -10,7 +10,7 @@ fs.mkdirSync(temp,{recursive:true});
 const files=fs.readdirSync(path.join(root,'tests')).filter(n=>n.endsWith('.test.mjs')).sort().map(n=>'tests/'+n);
 if(!files.length) throw Error('未发现测试');
 const result=spawnSync(process.execPath,['--test','--test-concurrency=1',...files],{cwd:root,env:{...process.env,TEMP:temp,TMP:temp,TMPDIR:temp},encoding:'utf8',windowsHide:true,maxBuffer:20_000_000});
-const log=[new Date().toISOString(),process.version,files.join('\n'),result.stdout,result.stderr,result.error?.message??''].join('\n');
+const log=[new Date().toISOString(),process.version,files.join('\n'),result.stdout,result.stderr,result.error?.message??''].join('\n').trimEnd()+'\n';
 fs.writeFileSync(path.join(evidence,'测试结果.log'),log);
 console.log(log);
 process.exitCode=result.status??1;

@@ -34,7 +34,7 @@ async function roomTest(t,seats) {
     return {
       send:msg=>ws.send(JSON.stringify(msg)),
       async wait(check) {
-        const deadline=Date.now()+9000;
+        const deadline=Date.now()+12000;
         while (Date.now()<deadline) {
           const error=history.find(msg=>msg.type==='error');
           assert.equal(error,undefined,error?.message);

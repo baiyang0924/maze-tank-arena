@@ -46,7 +46,8 @@ try {
     $process=Get-ServiceProcess
     if($Action -eq 'stop') {
       if($process) {
-        Stop-Process -Id $process.Id
+        # 校验过运行路径和启动时间后，同时关闭该服务创建的临时公网通道。
+        & "$env:SystemRoot\System32\taskkill.exe" /PID $process.Id /T /F | Out-Null
         $null=$process.WaitForExit(5000)
         Remove-Item -LiteralPath $stateFile -ErrorAction SilentlyContinue
         Write-Host '游戏服务已停止。已结束的比赛和录像已保留。'

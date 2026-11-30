@@ -5,6 +5,7 @@ export const esc = (value) =>
     (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]
   );
 export const types = {local: '本地真人', remote: '远程真人', bot: '内置人机', algorithm: '自定义算法'};
+export const seatTitle = (id, index = 0) => '席位 ' + (/^p(\d+)$/.exec(id)?.[1] ?? index + 1);
 export const levels = {easy: '入门', normal: '标准', hard: '困难', laika: '类 Laika', boss: '首领'};
 const skins = {classic: '经典', heavy: '重装', scout: '侦察'};
 const colors = ['#ffc247', '#83c8bd', '#df896b', '#b39bdc', '#8baede', '#b6c972', '#eaa4bc', '#c0bdb6'];
@@ -77,9 +78,9 @@ export const defaults = {
   powerups: false,
   powerupSeconds: 8,
   powerupPool: ['shield', 'rapid'],
-  tankSpeed: 94,
-  turnSpeed: 3.4,
-  bulletSpeed: 234,
+  tankSpeed: 56,
+  turnSpeed: 2.4,
+  bulletSpeed: 120,
   maxBounces: 7,
   bulletLife: 6,
   maxBullets: 5,
@@ -114,7 +115,15 @@ export function preset(mode, defaultConfig = defaults) {
   }[mode] || ['local', 'bot'];
   const seats = pair.map((t, i) => newSeat(i, t));
   if (pair[1] === 'bot') seats[1].name = '竞技场首领';
-  return {config: {...defaults, ...defaultConfig, seed: Math.floor(Math.random() * 1000000)}, seats};
+  return {
+    config: {
+      ...defaults,
+      ...defaultConfig,
+      ...(mode === 'quick' ? {powerups: true} : {}),
+      seed: Math.floor(Math.random() * 1000000),
+    },
+    seats,
+  };
 }
 const select = (choices, value) =>
   Object.entries(choices)
@@ -167,7 +176,7 @@ export function configForm(draft, edit = false) {
           '"><summary><span class="seat-swatch" style="--seat:' +
           esc(s.color) +
           '"></span><span class="tiny-id">' +
-          esc(s.id.toUpperCase()) +
+          esc(seatTitle(s.id, i)) +
           '</span><span class="summary-name">' +
           esc(s.name) +
           '</span><span class="seat-info">' +

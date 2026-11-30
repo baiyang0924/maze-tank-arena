@@ -1,4 +1,5 @@
 const paths = {
+  rapid: '<path d="m4 5 7 7-7 7m9-14 7 7-7 7"/>',
   crosshair:
     '<circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/>',
   archive: '<path d="M4 8h16v12H4zM3 4h18v4H3zm6 8h6"/>',

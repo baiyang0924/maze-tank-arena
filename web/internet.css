@@ -1,0 +1,12 @@
+#internet-invite:not(:empty) {
+  display: grid;
+  gap: .75rem;
+  padding: 1.05rem;
+  border: 1px solid var(--line, #41463a);
+  border-radius: .5rem;
+  background: var(--panel, #1d211d);
+}
+#internet-invite:empty { display: none; }
+#internet-invite .rule-line { margin: 0; }
+#internet-invite .internet-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#internet-invite .copy-input input { width: 100%; min-width: 0; }

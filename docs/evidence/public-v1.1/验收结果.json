@@ -1,0 +1,33 @@
+{
+  "started": "2026-11-30T03:33:40.412Z",
+  "steps": [
+    "房主在本机房间点击生成异地邀请",
+    "隔离的访客浏览器从公开 HTTPS 地址加入并准备",
+    "访客用空格发射炮弹，双方记录同一击毁与终局比分",
+    "房主关闭分享，访客连接断开，房间恢复可重新邀请状态"
+  ],
+  "ordinaryBrowser": true,
+  "separateBrowserContexts": 2,
+  "publicProvider": "Cloudflare",
+  "visitorFormUsed": false,
+  "verified": true,
+  "browser": "160.0.8171.0",
+  "finalTick": 93,
+  "score": [
+    {
+      "id": "p1",
+      "score": 0,
+      "kills": 0,
+      "deaths": 1
+    },
+    {
+      "id": "p2",
+      "score": 1,
+      "kills": 1,
+      "deaths": 0
+    }
+  ],
+  "guestDisconnected": true,
+  "localServiceClosed": true,
+  "finished": "2026-11-30T03:34:25.283Z"
+}

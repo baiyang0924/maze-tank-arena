@@ -103,6 +103,7 @@ test('十六席真人按键、冲突恢复与切屏松键', {timeout: 90000}, as
     await page.waitForSelector('#game-board');
     await wait(() => !!latest('p16'), '初始按键');
     const liveRoom = [...service.rooms.rooms.values()][0];
+    await wait(() => liveRoom.countdownTicks === 0, '开场倒数结束');
     await page.keyboard.down('Backquote');
     await wait(() => latest('p16')?.forward && liveRoom.inputs.p16?.forward, '第16席前进');
     await page.keyboard.up('Backquote');
