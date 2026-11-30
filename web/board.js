@@ -1,4 +1,5 @@
-import {supplies} from './supplies.js';
+import {paintArena, tankSprite, textureReady, artworkReady} from './board-art.js';
+import {guidance, battleFlashes, drops, projectiles} from './board-fx.js';
 const TAU = Math.PI * 2;
 import {tankRoles} from './perspective.js';
 function shape(c, pts, fill, stroke) {
@@ -14,102 +15,26 @@ function shape(c, pts, fill, stroke) {
   }
 }
 function tank(c, t, role) {
-  const body = /^#[0-9a-f]{6}$/i.test(t.color) ? t.color : '#ffc247',
-    barrel = /^#[0-9a-f]{6}$/i.test(t.barrel) ? t.barrel : body;
   c.save();
-  c.translate(t.x, t.y);
+  c.translate(t.x,t.y);
   c.rotate(t.angle);
-  if (!t.alive) {
-    c.strokeStyle = '#948c7180';
-    c.lineWidth = 1.7;
-    c.beginPath();
-    c.moveTo(-5, -5);
-    c.lineTo(5, 5);
-    c.moveTo(-5, 5);
-    c.lineTo(5, -5);
-    c.stroke();
-    c.restore();
-    return;
+  if(!t.alive) {
+    c.fillStyle='#111a1e82';c.beginPath();c.ellipse(1.2,1.8,12,8.4,.2,0,TAU);c.fill();
+    shape(c,[[-8,-5],[1,-6],[5,-2],[2,5],[-6,4]],'#353c3c','#1c262a');
+    c.fillStyle='#595750';c.fillRect(-6,-3,4,1.1);c.fillRect(-4.5,1,3.5,1);
+    shape(c,[[4,-3],[7.3,-4],[9.5,-1],[6.7,1.3]],'#4d4c46','#242c2f');
+    c.restore();return;
   }
-  c.shadowColor = '#000a';
-  c.shadowBlur = 2;
-  c.shadowOffsetY = 1.7;
-  for (const sign of [-1, 1]) {
-    const y = sign === -1 ? -9 : 5.2;
-    c.fillStyle = '#111611';
-    c.fillRect(-10, y, 19.5, 4);
-    for (let i = 0; i < 7; i++) {
-      c.fillStyle = '#8a8e76';
-      c.fillRect(-9 + i * 2.7, y + 0.5, 1.25, 2.8);
-    }
-  }
-  c.shadowBlur = 0;
-  c.shadowOffsetY = 0;
-  const chassis =
-    t.skin === 'scout'
-      ? [
-          [-9, -5],
-          [4, -6.5],
-          [11, -2],
-          [11, 2],
-          [4, 6.5],
-          [-9, 5],
-        ]
-      : t.skin === 'heavy'
-        ? [
-            [-9, -7],
-            [6, -7],
-            [10, -4],
-            [10, 4],
-            [6, 7],
-            [-9, 7],
-          ]
-        : [
-            [-9, -6],
-            [6, -6],
-            [10, -3],
-            [10, 3],
-            [6, 6],
-            [-9, 6],
-          ];
-  shape(c, chassis, body, '#ece6c46b');
-  c.fillStyle = '#262d25';
-  for (let j = 0; j < 3; j++) c.fillRect(-7 + j * 1.7, -3.7, 0.9, 7.4);
-  shape(
-    c,
-    [
-      [-3.2, -4.7],
-      [3, -4.4],
-      [6, -2],
-      [6, 2],
-      [3, 4.4],
-      [-3.2, 4.7],
-      [-5.1, 1],
-      [-5.1, -1],
-    ],
-    body,
-    '#282e25'
-  );
-  c.fillStyle = barrel;
-  c.fillRect(3, -1.55, 11, 3.1);
-  c.fillStyle = '#293024';
-  c.fillRect(13.5, -1.2, 1.7, 2.4);
-  c.fillStyle = '#2e3529';
-  c.beginPath();
-  c.arc(-0.9, 0, 2.2, 0, TAU);
-  c.fill();
-  c.restore();
-  c.save();
-  // 阵营标记贴在车尾，金色小箭头指向炮口方向。炮口前方始终留给弹道。
-  c.translate(t.x, t.y);
-  c.rotate(t.angle);
-  c.lineJoin = 'round';
-  if (t.shield) {
-    c.strokeStyle = '#a6ded3';
-    c.lineWidth = 1.1;
-    c.beginPath();
-    c.arc(0, 0, 14, 0.48, TAU - 0.48);
-    c.stroke();
+  // 绘制接地阴影与缓存车体，再覆盖颜色不受光照影响的队色带。
+  c.fillStyle='#0b171aa8';c.beginPath();c.ellipse(1.25,2.3,12.8,9.6,0,0,TAU);c.fill();
+  c.drawImage(tankSprite(t),-20,-20,40,40);
+  c.lineJoin='round';
+  if(t.shield) {
+    const bubble=c.createRadialGradient(0,0,8.5,0,0,14.3);
+    bubble.addColorStop(0,'#70c9e600');bubble.addColorStop(.85,'#78d3e014');bubble.addColorStop(1,'#8ae6ef44');
+    c.fillStyle=bubble;c.beginPath();c.arc(0,0,14.3,0,TAU);c.fill();
+    c.strokeStyle='#b3f1fa';c.lineWidth=.85;
+    for(let i=0;i<5;i++){c.beginPath();c.arc(0,0,14.4,.45+i*1.19,1.35+i*1.19);c.stroke();}
   }
   const marker = role.kind;
   if (role.team) {
@@ -215,49 +140,23 @@ function nameplates(c, tanks, roles, maze, scale, bullets) {
   c.restore();
 }
 const backgrounds = new WeakMap();
+let waitingForArt=new Map();
+artworkReady.then(()=>{
+  const waiting=waitingForArt;waitingForArt=null;
+  for(const [canvas,args] of waiting)if(canvas.isConnected)drawBoard(canvas,...args);
+});
 function mazeBackground(canvas,maze,width,height,scale) {
-  const previous=backgrounds.get(canvas);
-  if(previous?.maze===maze && previous.width===width && previous.height===height) return previous.layer;
+  const previous=backgrounds.get(canvas), textured=textureReady();
+  if(previous?.maze===maze && previous.width===width && previous.height===height && previous.textured===textured) return previous.layer;
   const geometry=JSON.stringify([maze.cols,maze.rows,maze.cell,maze.width,maze.height,maze.walls]);
-  if(previous?.geometry===geometry && previous.width===width && previous.height===height) {
+  if(previous?.geometry===geometry && previous.width===width && previous.height===height && previous.textured===textured) {
     previous.maze=maze; return previous.layer;
   }
   // 墙和地板只在换图或缩放时重绘，运动帧只需贴背景和画活动物体。
   const layer=document.createElement('canvas');layer.width=width;layer.height=height;
   const c=layer.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.translate(12,12);
-  c.fillStyle = '#2b3329';
-  c.fillRect(0, 0, maze.width, maze.height);
-  for (let r = 0; r < maze.rows; r++)
-    for (let col = 0; col < maze.cols; col++) {
-      const x = col * maze.cell,
-        y = r * maze.cell;
-      c.fillStyle = ['#30382d', '#323a2f', '#2d362b', '#343b2f'][(r * 3 + col * 5) % 4];
-      c.fillRect(x + 1, y + 1, maze.cell - 2, maze.cell - 2);
-      c.fillStyle = '#8a93722e';
-      for (let i = 0; i < 5; i++)
-        c.fillRect(
-          x + 4 + ((col * 7 + r * 11 + i * 19) % (maze.cell - 8)),
-          y + 4 + ((r * 5 + col * 13 + i * 23) % (maze.cell - 8)),
-          1,
-          1
-        );
-    }
-  c.lineCap = 'square';
-  for (const [offset, thickness, color] of [
-    [2.1, 5.4, '#131b15'],
-    [0, 4.6, '#8a9077'],
-    [-0.7, 1.1, '#c0c3a5'],
-  ]) {
-    c.strokeStyle = color;
-    c.lineWidth = thickness;
-    c.beginPath();
-    for (const wall of maze.walls) {
-      c.moveTo(wall.x1, wall.y1 + offset);
-      c.lineTo(wall.x2, wall.y2 + offset);
-    }
-    c.stroke();
-  }
-  backgrounds.set(canvas,{maze,width,height,geometry,layer});
+  paintArena(c,maze);
+  backgrounds.set(canvas,{maze,width,height,geometry,layer,textured});
   return layer;
 }
 
@@ -269,6 +168,7 @@ export function drawBoard(
 ) {
   const maze = state?.maze;
   if (!canvas || !maze) return;
+  if(waitingForArt)waitingForArt.set(canvas,[state,roles,showNames]);
   const w = maze.width + 24,
     h = maze.height + 24,
     ratio = w / h,
@@ -295,99 +195,12 @@ export function drawBoard(
   c.drawImage(mazeBackground(canvas,maze,width,height,s),0,0);
   c.setTransform(s,0,0,s,0,0);
   c.translate(12,12);
-  for (const item of state.items || []) {
-    c.save();
-    c.translate(item.x, item.y);
-    const shield = item.type === 'shield';
-    const itemStyle = supplies[item.type] || supplies.rapid;
-    if (shield)
-      shape(
-        c,
-        [
-          [-7, -6],
-          [0, -8],
-          [7, -6],
-          [6, 2],
-          [0, 8],
-          [-6, 2],
-        ],
-        '#a1e1ec',
-        '#192720'
-      );
-    else
-      shape(
-        c,
-        [
-          [0, -9],
-          [9, 0],
-          [0, 9],
-          [-9, 0],
-        ],
-        itemStyle.color,
-        '#302616'
-      );
-    c.strokeStyle = '#1c2924';
-    c.lineWidth = 1.6;
-    if (shield) {
-      c.beginPath();
-      c.moveTo(-3, -2);
-      c.lineTo(-0.5, 1);
-      c.lineTo(4, -3);
-      c.stroke();
-    } else if(item.type !== 'rapid') {
-      c.fillStyle='#20261e';
-      c.font='bold 12px system-ui';
-      c.textBaseline='middle'; c.textAlign='center';
-      c.fillText(itemStyle.symbol,0,0);
-    } else
-      for (const x of [-3.6, 0.3]) {
-        c.beginPath();
-        c.moveTo(x - 1, -3.4);
-        c.lineTo(x + 2, 0);
-        c.lineTo(x - 1, 3.4);
-        c.stroke();
-      }
-    c.restore();
-  }
-  for (const beam of (state.bullets || []).filter(b=>b.kind==='rail')) {
-    c.save(); c.strokeStyle='#b4c6ef'; c.lineWidth=1; c.setLineDash([3,5]);
-    c.beginPath(); c.moveTo(beam.x,beam.y); c.lineTo(beam.endX,beam.endY); c.stroke(); c.restore();
-  }
-  for(const flash of state.flashes || []) {
-    c.save();
-    c.strokeStyle=flash.kind==='rail'?'#d7f4ff':'#ffbc73'; c.lineWidth=3;
-    c.beginPath();
-    if(flash.kind==='rail'){c.moveTo(flash.x,flash.y);c.lineTo(flash.endX,flash.endY);}
-    else c.arc(flash.x,flash.y,29,0,TAU);
-    c.stroke(); c.restore();
-  }
-  for (const t of state.tanks || []) tank(c, t, roles.get(t.id));
+  drops(c,state);
+  guidance(c,state,roles);
+  for (const t of state.tanks || []) if(!t.alive)tank(c,t,roles.get(t.id));
+  battleFlashes(c,state);
+  for (const t of state.tanks || []) if(t.alive)tank(c,t,roles.get(t.id));
   if (showNames) nameplates(c, state.tanks || [], roles, maze, cssWidth / w, state.bullets || []);
   // 最后绘制炮弹，避免出生的第一发被车身、友军标记或暂停文字覆盖。
-  for (const b of state.bullets || []) {
-    if(b.kind==='rail') continue;
-    if(b.kind==='missile') {
-      c.save(); c.translate(b.x,b.y); c.rotate(Math.atan2(b.vy,b.vx));
-      shape(c,[[-8,-2],[-4,-1.5],[-4,1.5],[-8,2],[-6,0]],'#ffbe6a');
-      shape(c,[[-4,-3],[2,-3],[6,0],[2,3],[-4,3]],supplies.missile.color,'#542d25');
-      c.restore(); continue;
-    }
-    if(b.kind==='mine') {
-      c.fillStyle=b.arm?'#657053':'#b7e38b'; c.strokeStyle='#1b271b'; c.lineWidth=2;
-      c.beginPath(); c.arc(b.x,b.y,6,0,TAU); c.fill(); c.stroke();
-      c.fillStyle=b.arm?'#e5e8c4':'#fc7653'; c.fillRect(b.x-1.5,b.y-1.5,3,3); continue;
-    }
-    const size = Math.hypot(b.vx, b.vy) || 1;
-    c.strokeStyle = b.rapid ? '#ff914f' : '#efd78f8a';
-    c.lineWidth = 2.2;
-    c.lineCap = 'round';
-    c.beginPath();
-    c.moveTo(b.x - (b.vx / size) * 8, b.y - (b.vy / size) * 8);
-    c.lineTo(b.x, b.y);
-    c.stroke();
-    c.fillStyle = supplies[b.kind]?.color || (b.rapid ? '#ffb76e' : '#ffe3a1');
-    c.beginPath();
-    c.arc(b.x, b.y, Math.min(5.5, Math.max(2.65, 2.1 / (cssWidth / w))), 0, TAU);
-    c.fill();
-  }
+  projectiles(c,state,cssWidth / w);
 }
