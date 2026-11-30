@@ -1,0 +1,8 @@
+node_modules/
+runtime/
+.cache/
+.data/
+data/
+__pycache__/
+*.pyc
+vendor-research/

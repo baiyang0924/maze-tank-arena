@@ -1,0 +1,18 @@
+{
+  "games": 100,
+  "split": "test",
+  "mapsPerSplit": 50,
+  "roundSeconds": 25,
+  "cols": 6,
+  "rows": 5,
+  "competitors": [
+    {
+      "name": "追击手",
+      "script": "bots/chase_bot.py"
+    },
+    {
+      "name": "闪避手",
+      "script": "bots/dodge_bot.py"
+    }
+  ]
+}
