@@ -150,7 +150,8 @@ test('浏览器实机验收：本机同屏、双客户端联网、断线重连�
 
     const {page:guest,stream:g}=await client('远程玩家',remoteOrigin);
     const {page:observer,stream:v}=await client('观众',remoteOrigin);
-    await configure(host,'online');
+    // 种子 607 的初始炮线穿过远端装甲中心，重开后由房主真实按键完成击毁。
+    await configure(host,'online',607);
     const code=(await host.locator('#room-code').innerText()).trim();
     await enter(guest,code);await enter(observer,code,'spectator');
     await until(()=>h.rooms.at(-1)?.spectators===1 && g.welcomes.at(-1)?.seatIds.includes('p2'),'远程玩家和观众加入');
