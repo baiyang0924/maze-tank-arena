@@ -106,10 +106,12 @@ function predictedThreats(o,horizon) {
   for(const b of o.bullets) {
     if(b.owner===self.id ? !config.selfDamage :
       config.teams && !config.friendlyFire && (b.team===self.team || o.allies.some(a=>a.id===b.owner))) continue;
-    if(b.kind==='rail') {
-      if(b.owner!==self.id) {
-        const start=Math.max(0,(b.charge-1)/TICK_RATE);
-        segments.push({x:b.x,y:b.y,vx:(b.endX-b.x)*TICK_RATE,vy:(b.endY-b.y)*TICK_RATE,start,end:start+1/TICK_RATE});
+    if(b.kind==='rail' || b.kind==='phase') {
+      const start=Math.max(0,(b.charge-1)/TICK_RATE), path=b.path;
+      for(let i=1;i<path.length;i++) {
+        if(b.owner===self.id && i===1)continue;
+        const a=path[i-1],z=path[i];
+        segments.push({x:a.x,y:a.y,vx:(z.x-a.x)*TICK_RATE,vy:(z.y-a.y)*TICK_RATE,start,end:start+1/TICK_RATE});
       }
       continue;
     }

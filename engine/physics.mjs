@@ -58,7 +58,7 @@ export function circleTime(x,y,dx,dy,cx,cy,r) {
 }
 
 // callback 在每段直线上可以报告首次坦克交点；同样的几何轨迹供人机预测使用。
-export function travel(maze,shot,seconds,maxBounces,onSegment) {
+export function travel(maze,shot,seconds,maxBounces,onSegment,onBounce) {
   let remaining=seconds;
   while(remaining>EPS) {
     const dx=shot.vx*remaining,dy=shot.vy*remaining;
@@ -71,6 +71,7 @@ export function travel(maze,shot,seconds,maxBounces,onSegment) {
     shot.bounces++;
     if(wall.nx) {shot.vx=-shot.vx;shot.x+=wall.nx*.0001;}
     if(wall.ny) {shot.vy=-shot.vy;shot.y+=wall.ny*.0001;}
+    onBounce?.(shot);
     remaining*=1-fraction;
   }
   return true;

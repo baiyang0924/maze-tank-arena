@@ -6,6 +6,49 @@ const canHit = (g, b, tank) => tank.alive && (tank.id === b.owner
   ? g.config.selfDamage && (b.bounces > 0 || (b.kind === 'mine' && b.ownerLeft))
   : !g.config.teams || g.config.friendlyFire || tank.team !== b.team);
 
+export const BEAM_CHARGE = Object.freeze({rail:17, phase:21});
+export const MINE_PACK = 5;
+
+export function addFlash(g,kind,duration,data) {
+  g.flashes.push({id:g.nextFlash++,kind,born:g.tick,until:g.tick+duration,...data});
+}
+
+// 地图内墙和外框使用相同的几何截点。穿墙光束只查询外框，折射光束逐段找最近的墙。
+// 每段从车体或上一折点出发，离墙的极小偏移只用于几何查询，不改变显示出的折点。
+export function beamPath(maze,pose,kind,maxBounces) {
+  const path=[{x:pose.x,y:pose.y}];
+  let x=pose.x,y=pose.y,vx=Math.cos(pose.angle),vy=Math.sin(pose.angle);
+  const limit=kind==='rail'?Math.min(3,maxBounces):0;
+  for(let n=0;n<=limit;n++) {
+    const toX=Math.abs(vx)<1e-10?Infinity:((vx>0?maze.width:0)-x)/vx;
+    const toY=Math.abs(vy)<1e-10?Infinity:((vy>0?maze.height:0)-y)/vy;
+    const distance=Math.min(toX,toY);
+    const dx=distance*vx,dy=distance*vy;
+    const hit=kind==='rail'?firstWall(maze,x,y,dx,dy):null;
+    const fraction=hit?.t??1;
+    x+=dx*fraction;y+=dy*fraction;
+    path.push({x,y});
+    if(n===limit)break;
+    const nx=hit?hit.nx:(toX<=toY+1e-8?-Math.sign(vx):0);
+    const ny=hit?hit.ny:(toY<=toX+1e-8?-Math.sign(vy):0);
+    if(nx) {vx=-vx;x+=nx*.0001;}
+    if(ny) {vy=-vy;y+=ny*.0001;}
+  }
+  return path;
+}
+
+export function beamImpact(g,b,path) {
+  for(let i=1;i<path.length;i++) {
+    const from=path[i-1],to=path[i],dx=to.x-from.x,dy=to.y-from.y;
+    const victim=firstVictim(g,{...b,bounces:i-1},from.x,from.y,dx,dy);
+    if(victim) {
+      const at=circleTime(from.x,from.y,dx,dy,victim.x,victim.y,BODY_RADIUS+SHOT_RADIUS);
+      return {victim,index:i,point:{x:from.x+at*dx,y:from.y+at*dy}};
+    }
+  }
+  return null;
+}
+
 export function spawnShots(g, t, freeSlots) {
   const kind = t.weapon || 'shell';
   const angles = kind === 'spread'
@@ -17,18 +60,23 @@ export function spawnShots(g, t, freeSlots) {
     const b = {id:g.nextObject++, owner:t.id, team:t.team, x:t.x, y:t.y,
       vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, life:g.config.bulletLife*TICK_RATE,
       bounces:0, rapid:t.rapid>0, fresh:true, kind};
-    if (kind === 'rail') {
-      // 锁定开火瞬间的线段。预警和实际射线共用墙面截点，角色仍可在蓄能期间离开。
-      const length = Math.hypot(g.maze.width, g.maze.height);
-      const dx = Math.cos(angle)*length, dy = Math.sin(angle)*length;
-      const fraction = firstWall(g.maze, t.x, t.y, dx, dy)?.t ?? 1;
-      Object.assign(b, {vx:0, vy:0, endX:t.x+dx*fraction, endY:t.y+dy*fraction, charge:17});
+    if (Object.hasOwn(BEAM_CHARGE,kind)) {
+      const path=beamPath(g.maze,t,kind,g.config.maxBounces),end=path.at(-1);
+      Object.assign(b,{vx:0,vy:0,path,endX:end.x,endY:end.y,charge:BEAM_CHARGE[kind]});
     } else if (kind === 'mine') {
       Object.assign(b, {vx:0, vy:0, arm:27, ownerLeft:false, life:12*TICK_RATE});
     }
     g.bullets.push(b);
   }
-  t.weapon = null;
+  if(t.weapon) {
+    t.weaponAmmo-=1;
+    if(t.weaponAmmo<=0) {t.weapon=null;t.weaponAmmo=0;}
+  }
+  if(kind!=='mine') {
+    const dx=14*Math.cos(t.angle),dy=14*Math.sin(t.angle);
+    const f=firstWall(g.maze,t.x,t.y,dx,dy)?.t??1;
+    addFlash(g,'muzzle',4,{x:t.x+f*dx,y:t.y+f*dy,angle:t.angle,weaponKind:kind,tankId:t.id});
+  }
   t.stats.shots += angles.length;
   g.events.push({type:'shot', id:t.id, kind, rapid:t.rapid>0});
 }
@@ -59,12 +107,14 @@ export function steerMissile(g, b) {
 
 // 特殊武器也把命中加入当前帧的同一结算队列。护盾、友伤和同时击毁均沿用房间规则。
 export function advanceStationary(g,b,shooter,pending) {
-  if (b.kind === 'rail') {
+  if (Object.hasOwn(BEAM_CHARGE,b.kind)) {
     if (--b.charge > 0) return true;
-    const target = firstVictim(g,b,b.x,b.y,b.endX-b.x,b.endY-b.y);
-    if (target) pending.push({shooter,victim:target});
-    g.flashes.push({kind:'rail',x:b.x,y:b.y,endX:b.endX,endY:b.endY,until:g.tick+5});
-    g.events.push({type:'discharge',id:b.owner});
+    const impact=beamImpact(g,b,b.path);
+    const path=impact?[...b.path.slice(0,impact.index),impact.point]:b.path;
+    if(impact)pending.push({shooter,victim:impact.victim});
+    const end=path.at(-1);
+    addFlash(g,b.kind,6,{x:b.x,y:b.y,endX:end.x,endY:end.y,path});
+    g.events.push({type:'discharge',id:b.owner,kind:b.kind});
     return false;
   }
   if (Math.hypot(shooter.x-b.x,shooter.y-b.y)>32) b.ownerLeft=true;
@@ -74,7 +124,7 @@ export function advanceStationary(g,b,shooter,pending) {
     !firstWall(g.maze,b.x,b.y,t.x-b.x,t.y-b.y,0));
   if (!nearby.length) return true;
   for (const victim of nearby) pending.push({shooter,victim});
-  g.flashes.push({kind:'mine',x:b.x,y:b.y,until:g.tick+5});
+  addFlash(g,'mine',7,{x:b.x,y:b.y});
   g.events.push({type:'detonate',id:b.owner});
   return false;
 }

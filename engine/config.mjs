@@ -1,9 +1,9 @@
 export const TICK_RATE = 30;
-export const ENGINE_VERSION = '1.3.0';
+export const ENGINE_VERSION = '1.4.0';
 export const WEAPON_RULES = Object.freeze({
   cooldown: 13, rapidCooldown: 5, rapidDuration: 8 * TICK_RATE, rapidBonus: 3
 });
-export const ITEM_TYPES = Object.freeze(['shield', 'rapid', 'missile', 'rail', 'spread', 'mine']);
+export const ITEM_TYPES = Object.freeze(['shield', 'rapid', 'missile', 'rail', 'spread', 'mine', 'phase']);
 export const DEFAULT_CONFIG = Object.freeze({
   maxSeats: 8, cols: 10, rows: 7, seed: 1, targetScore: 3, roundSeconds: 75,
   maxRounds: 18, teams: false, friendlyFire: false, selfDamage: true,

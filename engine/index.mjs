@@ -1,6 +1,6 @@
 import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
 import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
-import {spawnShots, firstVictim, steerMissile, advanceStationary} from './weapons.mjs';
+import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstVictim, steerMissile, advanceStationary} from './weapons.mjs';
 import {slide, travel, wrap} from './physics.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
@@ -10,9 +10,11 @@ const colors=['#65dbb8','#ff9e6f','#77aaff','#ffcf69','#ef8ab8','#a792ec','#90d7
 const turretColors=['#c6fae6','#ffceab','#c1d8ff','#ffebaf'];
 const side = (g,t) => g.config.teams ? t.team : t.id;
 const ammoLimit = (g,t) => g.config.maxBullets + (t.rapid>0 ? WEAPON_RULES.rapidBonus : 0);
-const liveAmmo = (g,id) => g.bullets.reduce((n,b)=>n+Number(b.owner===id),0);
-const copyTank = (g,t) => ({...t,stats:{...t.stats},ammoLimit:ammoLimit(g,t),bulletsInFlight:liveAmmo(g,t.id)});
-const copyList = a => a.map(v=>({...v}));
+const liveAmmo = (g,id,mines=false) => g.bullets.reduce((n,b)=>n+Number(b.owner===id && (b.kind==='mine')===mines),0);
+const copyTank = (g,t) => ({...t,stats:{...t.stats},ammoLimit:ammoLimit(g,t),bulletsInFlight:liveAmmo(g,t.id),
+  activeMines:liveAmmo(g,t.id,true),mineLimit:MINE_PACK,
+  ...(t.alive && Object.hasOwn(BEAM_CHARGE,t.weapon)?{aimPath:beamPath(g.maze,t,t.weapon,g.config.maxBounces)}:{})});
+const copyList = a => a.map(v=>v.path?{...v,path:v.path.map(p=>({...p}))}:{...v});
 
 function prepareSeats(seats,c) {
   if(!Array.isArray(seats)) throw Error('需要提供参赛席位');
@@ -51,7 +53,7 @@ function nextRound(g) {
   g.tanks.forEach((t,i)=>{
     const index=points[(i+g.spawnOffset)%points.length];
     const x=(index%cols+.5)*cell, y=(Math.floor(index/cols)+.5)*cell;
-    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,weapon:null});
+    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,weapon:null,weaponAmmo:0});
   });
   g.bullets=[]; g.flashes=[]; g.items=[]; g.itemBag=[]; g.phase='playing'; g.remainingTicks=g.config.roundSeconds*TICK_RATE;
   g.roundWinners=[]; g.events=[{type:'roundStart',round:g.round}];
@@ -67,7 +69,7 @@ export function createGame(config={},seats,seed,spawnOffset=0) {
   const tanks=prepareSeats(seats,c);
   const offset=((spawnOffset%tanks.length)+tanks.length)%tanks.length;
   const g={version:1,seed:chosenSeed,config:c,spawnOffset:offset,tick:0,round:0,tanks,
-    winners:[],roundWinners:[],reason:null,events:[],nextObject:1};
+    winners:[],roundWinners:[],reason:null,events:[],nextObject:1,nextFlash:1};
   nextRound(g);
   return g;
 }
@@ -114,14 +116,18 @@ function powerups(g) {
     else if(item.type==='rapid') {
       owner.rapid=WEAPON_RULES.rapidDuration;
       owner.cooldown=Math.min(owner.cooldown,WEAPON_RULES.rapidCooldown);
-    } else owner.weapon=item.type;
+    } else {
+      owner.weapon=item.type;
+      owner.weaponAmmo=item.type==='mine'?MINE_PACK:1;
+    }
+    addFlash(g,'pickup',10,{x:item.x,y:item.y,item:item.type,tankId:owner.id});
     g.events.push({type:'pickup',id:owner.id,item:item.type,itemId:item.id,refreshed,x:owner.x,y:owner.y});
     return false;
   });
 }
 
 function fire(g,t) {
-  const freeSlots=ammoLimit(g,t)-liveAmmo(g,t.id);
+  const freeSlots=t.weapon==='mine'?MINE_PACK-liveAmmo(g,t.id,true):ammoLimit(g,t)-liveAmmo(g,t.id);
   if(t.cooldown || freeSlots<=0) return;
   spawnShots(g,t,freeSlots);
   t.cooldown=t.rapid ? WEAPON_RULES.rapidCooldown : WEAPON_RULES.cooldown;
@@ -137,7 +143,7 @@ function advanceShots(g) {
   const pending=[], byId=new Map(g.tanks.map(t=>[t.id,t]));
   g.bullets=g.bullets.filter(b=>{
     const shooter=byId.get(b.owner);
-    if(b.kind==='mine' || b.kind==='rail') return advanceStationary(g,b,shooter,pending);
+    if(b.kind==='mine' || Object.hasOwn(BEAM_CHARGE,b.kind)) return advanceStationary(g,b,shooter,pending);
     if(b.kind==='missile' && !b.fresh) steerMissile(g,b);
     const duration=1/TICK_RATE+(b.fresh?14/Math.hypot(b.vx,b.vy):0);
     delete b.fresh;
@@ -147,7 +153,7 @@ function advanceShots(g) {
       if(!victim) return false;
       pending.push({victim,shooter});
       return true;
-    });
+    },shot=>addFlash(g,'bounce',5,{x:shot.x,y:shot.y,angle:Math.atan2(shot.vy,shot.vx)}));
     if(b.bounces>before) g.events.push({type:'bounce',id:b.owner});
     b.life--;
     return exists && b.life>0;
@@ -158,10 +164,12 @@ function advanceShots(g) {
     if(!victim.alive) continue;
     if(victim.shield) {
       victim.shield=false;
+      addFlash(g,'shield',9,{x:victim.x,y:victim.y,tankId:victim.id,color:victim.color});
       g.events.push({type:'shield',id:victim.id,item:'shield',source:shooter.id,x:victim.x,y:victim.y});
       continue;
     }
-    victim.weapon=null; victim.alive=false; victim.stats.deaths++;
+    addFlash(g,'kill',16,{x:victim.x,y:victim.y,tankId:victim.id,color:victim.color,angle:victim.angle});
+    victim.weapon=null;victim.weaponAmmo=0;victim.alive=false; victim.stats.deaths++;
     const suicide=shooter.id===victim.id, friendly=!suicide && g.config.teams && shooter.team===victim.team;
     if(suicide) shooter.stats.suicides++;
     else if(friendly) shooter.stats.friendlyKills++;
@@ -177,6 +185,7 @@ function closeRound(g,surviving) {
   for(const t of victors) {t.score++;t.stats.roundWins++;}
   g.roundWinners=victors.map(t=>t.id);
   for(const t of g.tanks) {
+    t.weapon=null;t.weaponAmmo=0;
     endEffect(g,t,'shield','roundEnd');
     endEffect(g,t,'rapid','roundEnd');
   }

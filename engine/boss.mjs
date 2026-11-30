@@ -1,4 +1,5 @@
-import {BODY_RADIUS, SHOT_RADIUS, mazeIndex} from './maze.mjs';
+import {BEAM_CHARGE, beamPath, beamImpact} from './weapons.mjs';
+import {BODY_RADIUS, SHOT_RADIUS, WALL_HALF, mazeIndex} from './maze.mjs';
 import {circleTime,firstWall,slide,travel,wrap} from './physics.mjs';
 import {TICK_RATE} from './config.mjs';
 
@@ -142,17 +143,45 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   const models=targets.map(t=>targetModel(o,t,speed.get(t.id),pursuit));
   const follow=bearing(self,waypoint), range=gap(self,nearby[0]);
   const bearings=[self.angle,follow];
+  const beam=Object.hasOwn(BEAM_CHARGE,self.weapon);
+  const releaseTime=beam?BEAM_CHARGE[self.weapon]/TICK_RATE:0;
+  const futureTargets=models.map(model=>({...model.tank,...targetAt(model,releaseTime)}));
+  const seen=new Set(models.map(m=>m.tank.id));
+  const allTargets=[...futureTargets,...nearby.filter(t=>!seen.has(t.id)),...o.allies];
+  // 只用公开观测推算放电时的位置。首个相交车体决定该折线路线是否安全、是否命中。
+  function beamQuality(pose,angle) {
+    const weapon=self.weapon;
+    const path=beamPath(o.maze,{...pose,angle},weapon,c.maxBounces);
+    const impact=beamImpact({config:c,tanks:[pose,...allTargets]},
+      {owner:self.id,team:self.team,kind:weapon},path);
+    if(!impact || !seen.has(impact.victim.id))return 0;
+    return 1-.06*(impact.index-1);
+  }
   for(const model of models) {
     let intercept=gap(self,model.tank)/c.bulletSpeed;
     if(model.moving) for(let i=0;i<4;i++)intercept=gap(self,targetAt(model,intercept))/c.bulletSpeed;
     bearings.push(bearing(self,model.tank),bearing(self,targetAt(model,intercept)),
       bearing(self,targetAt(model,intercept,model.approach)));
   }
+  if(beam) {
+    for(const t of futureTargets) {
+      bearings.push(bearing(self,t));
+      if(self.weapon!=='rail' || !c.maxBounces)continue;
+      // 枚举附近格线的镜像方向，实际墙段的截点仍由裁判几何验证。
+      for(const axis of ['x','y']) {
+        const cell=o.maze.cell,center=Math.floor(self[axis]/cell);
+        for(let k=Math.max(0,center-2);k<=center+3;k++) {
+          const wall=k*cell,face=wall+Math.sign(self[axis]-wall)*(WALL_HALF+SHOT_RADIUS);
+          bearings.push(bearing(self,{...t,[axis]:2*face-t[axis]}));
+        }
+      }
+    }
+  }
   // 扫描离散朝向只用于寻找值得追踪的反弹路线。开火前用真实转向后的位置重新验证一次。
   if(range<340)for(let i=0;i<24;i++)bearings.push(self.angle+i*Math.PI/12);
   let heading=follow,bestValue=.28;
   for(const a of bearings) {
-    const quality=lane(o,self,a,models),turn=Math.abs(wrap(a-self.angle));
+    const quality=beam?beamQuality(self,a):lane(o,self,a,models),turn=Math.abs(wrap(a-self.angle));
     const value=quality-.10*turn;
     if(value>bestValue){bestValue=value;heading=a;}
   }
@@ -162,10 +191,10 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
     if(item){heading=bearing(self,pursuit(o,item));aiming=false;}
   }
   let specialTarget;
-  if(self.weapon==='rail' || self.weapon==='missile') {
-    // 蓄能光束和追踪弹需要各自的直视机会，无须朝普通反弹弹的瞄点开火。
+  if(self.weapon==='missile') {
+    // 追踪弹优先在视线清晰时出膛。
     for(const model of models) {
-      const point=self.weapon==='rail'?targetAt(model,17/TICK_RATE):model.tank;
+      const point=model.tank;
       if(!firstWall(o.maze,self.x,self.y,point.x-self.x,point.y-self.y)) {
         specialTarget=point;heading=bearing(self,point);aiming=true;break;
       }
@@ -176,7 +205,12 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   const backing=aiming && range<175 && Math.abs(delta)<.65 && gunError<.8 && enemyGun.cooldown<7;
   const moving={...steer(delta,c),forward:!backing&&Math.abs(delta)<1.1,back:backing,fire:false};
   const plan=evade(o,moving,.97);
-  if(self.cooldown>3 || self.bulletsInFlight>=self.ammoLimit)return plan;
+  if(self.cooldown>3)return plan;
+  if(self.weapon==='mine') {
+    const clear=o.bullets.every(b=>b.kind!=='mine' || b.owner!==self.id || gap(b,self)>25);
+    return {...plan,fire:clear && self.activeMines<self.mineLimit && range<180 && (plan.forward||plan.back)};
+  }
+  if(self.bulletsInFlight>=self.ammoLimit)return plan;
   // 三帧共享一次动作。模拟第一帧真正可开火的位置，允许转弯、后退或躲弹时同时开火。
   const pose={...self};
   const steps=Math.max(1,self.cooldown),turn=Number(plan.right)-Number(plan.left);
@@ -185,15 +219,14 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
     pose.angle+=turn*c.turnSpeed/TICK_RATE;
     if(move)slide(o.maze,pose,Math.cos(pose.angle)*move/TICK_RATE,Math.sin(pose.angle)*move/TICK_RATE,[...nearby,...o.allies]);
   }
-  if(self.weapon==='mine')return {...plan,fire:range<180 && (plan.forward||plan.back)};
-  if(self.weapon==='rail' || self.weapon==='missile') {
+  if(beam)return {...plan,fire:beamQuality(pose,pose.angle)>0};
+  if(self.weapon==='missile') {
     if(!specialTarget)return plan;
-    const d=gap(pose,specialTarget), angle=bearing(pose,specialTarget);
+    const angle=bearing(pose,specialTarget);
     const clear=!firstWall(o.maze,pose.x,pose.y,specialTarget.x-pose.x,specialTarget.y-pose.y) &&
       !(c.friendlyFire && o.allies.some(t=>Number.isFinite(circleTime(pose.x,pose.y,
         specialTarget.x-pose.x,specialTarget.y-pose.y,t.x,t.y,hitRadius))));
-    return {...plan,fire:clear && Math.abs(wrap(pose.angle-angle))<
-      (self.weapon==='rail'?Math.atan2(hitRadius,d):.65)};
+    return {...plan,fire:clear && Math.abs(wrap(pose.angle-angle))<.65};
   }
   const score=lane(o,pose,pose.angle,models);
   return {...plan,fire:score>.43};
