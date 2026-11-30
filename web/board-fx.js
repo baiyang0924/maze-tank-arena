@@ -70,6 +70,83 @@ function sparkBurst(c,f,life,size,count,color) {
     stroke(c,f.x+Math.cos(a)*tail,f.y+Math.sin(a)*tail,f.x+Math.cos(a)*r,f.y+Math.sin(a)*r,color,.6+rand()*.8);
   }
 }
+// 同一段烟焰逐帧复用；用可平铺噪声扭曲热气边缘，避免重复的圆形粒子轮廓。
+const smokeNoise=new Float32Array(64*64),fireFrames=[];
+{
+  let seed=941839;
+  for(let i=0;i<smokeNoise.length;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    smokeNoise[i]=seed/4294967296;
+  }
+}
+function smokeAt(x,y){
+  const ix=Math.floor(x),iy=Math.floor(y);
+  const u=x-ix,v=y-iy,s=u*u*(3-2*u),t=v*v*(3-2*v);
+  const at=((iy&63)<<6),next=(((iy+1)&63)<<6);
+  const left=ix&63,right=(ix+1)&63;
+  const a=smokeNoise[at+left]*(1-s)+smokeNoise[at+right]*s;
+  const b=smokeNoise[next+left]*(1-s)+smokeNoise[next+right]*s;
+  return a*(1-t)+b*t;
+}
+const blastPalette=[[61,63,64],[119,117,107],[72,64,60],[109,54,37],
+  [203,79,34],[246,127,43],[255,174,67],[255,211,116],[255,240,177],[255,253,222]];
+function fireSprite(frame) {
+  if(fireFrames[frame])return fireFrames[frame];
+  const life=frame/18,size=128,sprite=document.createElement('canvas');
+  sprite.width=sprite.height=size;
+  const context=sprite.getContext('2d'),image=context.createImageData(size,size);
+  const growth=1-Math.pow(1-life,2.5),radius=.22+.53*growth;
+  for(let py=0;py<size;py++)for(let px=0;px<size;px++){
+    const x=(px-size/2)/(size/2),y=(py-size/2)/(size/2)+life*.11;
+    const warpX=smokeAt(x*3.6+7-life*.52,y*3.6+11)*.31-.155;
+    const warpY=smokeAt(x*3.6-13,y*3.6+19+life*.6)*.31-.155;
+    const u=x+warpX,v=y+warpY,d=Math.sqrt(u*u+v*v);
+    if(d>radius+.22)continue;
+    const low=smokeAt(u*6.2+4,v*6.2+life*.9);
+    const mid=smokeAt(u*12+low*1.45,v*12-low+life*1.5);
+    const fine=smokeAt(u*27+mid*1.5,v*27+life*2.2);
+    const knots=.54*low+.31*mid+.15*fine;
+    const depth=radius-d+(knots-.48)*.32;
+    const alpha=Math.min(1,Math.max(0,depth*8.5));
+    if(!alpha)continue;
+    const fuel=1.39-life*1.98-.88*d/radius+(knots-.55)*2.35;
+    const heat=Math.min(8.999,Math.max(0,fuel*6+1.3));
+    const band=Math.floor(heat),f=heat-band;
+    const shade=fuel<.16?.78+.38*knots:1;
+    const pos=(py*size+px)*4;
+    for(let j=0;j<3;j++)
+      image.data[pos+j]=(blastPalette[band][j]*(1-f)+blastPalette[band+1][j]*f)*shade;
+    image.data[pos+3]=255*alpha*(1-life*.22);
+  }
+  context.putImageData(image,0,0);fireFrames[frame]=sprite;
+  return sprite;
+}
+function rocketExplosion(c,f,life) {
+  const angle=f.angle||0,reach=1-Math.pow(1-life,2.8);
+  c.save();c.translate(f.x,f.y);
+  if(life<.42) {
+    c.save();c.scale(1,.85);
+    ring(c,0,1,5+reach*32,'rgba(255,214,153,'+(.40*(1-life/.42))+')',1.16);
+    c.restore();
+  }
+  const dx=Math.cos(angle),dy=Math.sin(angle);
+  for(let n=0;n<4;n++) {
+    const back=(4+n*3.6)*(1+reach*.77),jitter=Math.sin(n*1.9+f.id);
+    const x=-dx*back-dy*jitter,y=-dy*back+dx*jitter-life*3.1;
+    halo(c,x,y,2.4+reach*3.5+n*.7,life<.17?'#ffcb7e84':'#84877d76');
+  }
+  if(life<.54)halo(c,0,0,15+reach*17,'rgba(255,143,63,'+(.37*(1-life/.54))+')');
+  c.save();c.scale(f.id%2?-1:1,1);
+  c.drawImage(fireSprite(Math.round(life*18)),-29,-29,58,58);
+  c.restore();
+  if(life<.12)halo(c,0,-.4,10*(1-life/.14),'#fff9cdd9');
+  c.translate(-f.x,-f.y);
+  if(life<.78){
+    c.globalAlpha*=1-life/.78;
+    sparkBurst(c,f,reach,31,12,'#ffe1a0');
+  }
+  c.restore();
+}
 export function battleFlashes(c,state) {
   const tick=state.tick||0;
   for(const f of state.flashes||[]){
@@ -95,6 +172,8 @@ export function battleFlashes(c,state) {
       ring(c,f.x,f.y,11+life*10,col+'ab',.85);sparkBurst(c,f,life,18,5,col);
     } else if(f.kind==='bounce'){
       sparkBurst(c,f,life,7,5,'#f4ce89');halo(c,f.x,f.y,4,'#ffcd7e70');
+    } else if(f.kind==='missileBurst'){
+      rocketExplosion(c,f,life);
     } else if(f.kind==='kill' || f.kind==='mine') {
       const blast=f.kind==='mine',r=blast?29:26;
       const angle=(f.id||0)*2.39996;
@@ -182,11 +261,21 @@ export function projectiles(c,state,scale) {
       const direction=Math.atan2(b.vy,b.vx);
       c.rotate(direction);c.lineCap='round';
       if(b.kind==='missile'){
-        const len=7+2*Math.sin(state.tick*.9);
-        polygon(c,[[-5,-2.2],[-5-len,0],[-5,2.2]],'#ff8e45aa');
-        polygon(c,[[-4.5,-1.4],[-9,0],[-4.5,1.4]],'#ffe3a6');
-        polygon(c,[[-6,-3.6],[-2,-2.5],[2,-2.5],[6.6,0],[2,2.5],[-2,2.5],[-6,3.6],[-4.6,0]],'#ed9478','#47352e');
-        stroke(c,-2.5,-1.2,2.5,-1.2,'#ffe4b9',1.1);
+        const phase=state.tick*.83+b.id*1.7,len=8.3+2.1*Math.sin(phase);
+        const exhaust=c.createLinearGradient(-5-len,0,-4,0);
+        exhaust.addColorStop(0,'#f4844b00');exhaust.addColorStop(.48,'#ff8b43d9');exhaust.addColorStop(1,'#fff5c4');
+        halo(c,-6.5,0,5.6,'#ffac596e');
+        polygon(c,[[-4.5,-2.15],[-6.7,-1.7],[-5-len,.8*Math.sin(phase*1.3)],[-7,1.8],[-4.5,2.15]],exhaust);
+        polygon(c,[[-4.5,-1.3],[-9.2,0],[-4.5,1.3]],'#fff2c9');
+        polygon(c,[[-6.2,-4],[-3.5,-3.6],[-.9,-1.7],[-4.9,-1.6]],'#ab604a','#453b35',.48);
+        polygon(c,[[-6.2,4],[-3.5,3.6],[-.9,1.7],[-4.9,1.6]],'#843f34','#453b35',.48);
+        const metal=c.createLinearGradient(0,-2.2,0,2.2);
+        metal.addColorStop(0,'#aaa9a1');metal.addColorStop(.26,'#fff1c9');metal.addColorStop(.55,'#c5baa0');metal.addColorStop(1,'#6b665d');
+        polygon(c,[[-5,-2],[2.8,-2.15],[4.1,-1.5],[4.1,1.5],[2.8,2.15],[-5,2]],metal,'#423e37',.52);
+        polygon(c,[[2,-2.1],[4.2,-1.7],[7,0],[4.2,1.7],[2,2.1]],'#d96645','#623c31',.4);
+        stroke(c,2.6,-1.32,4.2,-.96,'#ffb987',.58);
+        stroke(c,-3.2,-1.9,-3.2,1.9,'#4f514b',.8);
+        stroke(c,-5.3,-1.7,-5.3,1.7,'#716556',.73);
       }else{
         const tint=supplies[b.kind]?.color || (b.rapid?'#ffb76e':'#ffe3a1');
         const radius=Math.min(5.5,Math.max(2.65,2.1/scale));

@@ -1,5 +1,5 @@
 export const TICK_RATE = 30;
-export const ENGINE_VERSION = '1.4.0';
+export const ENGINE_VERSION = '1.5.0';
 export const WEAPON_RULES = Object.freeze({
   cooldown: 13, rapidCooldown: 5, rapidDuration: 8 * TICK_RATE, rapidBonus: 3
 });

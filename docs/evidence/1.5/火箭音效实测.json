@@ -1,0 +1,69 @@
+{
+  "browser": "160.0.8171.0",
+  "rate": 48000,
+  "measurements": {
+    "launch": {
+      "leftRms": 0.11499918633422561,
+      "rightRms": 0.03788982722368852,
+      "peak": 0.4637935757637024
+    },
+    "motor": {
+      "leftRms": 0.048685790496055946,
+      "rightRms": 0.062312589845655256,
+      "peak": 0.22832711040973663
+    },
+    "burst": {
+      "leftRms": 0.03682234667027834,
+      "rightRms": 0.13622408757985982,
+      "peak": 0.5915403962135315
+    },
+    "tail": {
+      "leftRms": 0.004492280771724452,
+      "rightRms": 0.016619170334294477,
+      "peak": 0.11303401738405228
+    },
+    "ended": {
+      "leftRms": 0,
+      "rightRms": 0,
+      "peak": 0
+    },
+    "whole": {
+      "leftRms": 0.04626831771316951,
+      "rightRms": 0.053655489410121986,
+      "peak": 0.5915403962135315
+    }
+  },
+  "lifecycle": {
+    "reconnectedMotors": [
+      1,
+      999
+    ],
+    "reconnectedOneShots": 0,
+    "stillFlying": [
+      1
+    ],
+    "paused": 0,
+    "resumed": 2,
+    "muted": 0,
+    "whileMuted": 0,
+    "lostConnection": 0
+  },
+  "seconds": 2.2613333333333334,
+  "burstSeconds": 1.2613333333333334,
+  "visualPixels": {
+    "top": [
+      339,
+      1141,
+      2813,
+      1612,
+      0
+    ],
+    "chase": [
+      365,
+      1178,
+      3219,
+      1833,
+      0
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
-import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
+import {BODY_RADIUS, SHOT_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
 import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstVictim, steerMissile, advanceStationary} from './weapons.mjs';
-import {slide, travel, wrap} from './physics.mjs';
+import {circleTime, slide, travel, wrap} from './physics.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
@@ -139,6 +139,13 @@ function endEffect(g,t,item,reason) {
   g.events.push({type:'powerupEnd',id:t.id,item,reason,x:t.x,y:t.y});
 }
 
+// 尾爆只消耗弹体，实际伤害仍来自原有的碰撞队列。用同一权威事件驱动两端音画。
+function burstMissile(g,b,reason,x=b.x,y=b.y) {
+  const data={projectileId:b.id,owner:b.owner,x,y,angle:Math.atan2(b.vy,b.vx),reason};
+  addFlash(g,'missileBurst',18,data);
+  g.events.push({type:'missileBurst',...data});
+}
+
 function advanceShots(g) {
   const pending=[], byId=new Map(g.tanks.map(t=>[t.id,t]));
   g.bullets=g.bullets.filter(b=>{
@@ -148,15 +155,25 @@ function advanceShots(g) {
     const duration=1/TICK_RATE+(b.fresh?14/Math.hypot(b.vx,b.vy):0);
     delete b.fresh;
     const before=b.bounces;
+    let impact;
     const exists=travel(g.maze,b,duration,g.config.maxBounces,(segment,dx,dy)=>{
       const victim=firstVictim(g,b,segment.x,segment.y,dx,dy);
       if(!victim) return false;
+      if(b.kind==='missile') {
+        const at=circleTime(segment.x,segment.y,dx,dy,victim.x,victim.y,BODY_RADIUS+SHOT_RADIUS);
+        impact={x:segment.x+at*dx,y:segment.y+at*dy};
+      }
       pending.push({victim,shooter});
       return true;
     },shot=>addFlash(g,'bounce',5,{x:shot.x,y:shot.y,angle:Math.atan2(shot.vy,shot.vx)}));
     if(b.bounces>before) g.events.push({type:'bounce',id:b.owner});
     b.life--;
-    return exists && b.life>0;
+    if(exists && b.life>0) return true;
+    if(b.kind==='missile') {
+      if(impact) burstMissile(g,b,'hit',impact.x,impact.y);
+      else burstMissile(g,b,exists?'expired':'wall');
+    }
+    return false;
   });
   // 全部炮弹先独立求交，再结算伤亡，同一帧内阵亡的坦克也可能完成最后一击。
   for(const {victim,shooter} of pending) {
@@ -180,6 +197,12 @@ function advanceShots(g) {
 }
 
 function closeRound(g,surviving) {
+  // 回合结算会冻结在途弹体，在最后位置熄火自爆，间歇和下回合不再重复。
+  g.bullets=g.bullets.filter(b=>{
+    if(b.kind!=='missile')return true;
+    burstMissile(g,b,'roundEnd');
+    return false;
+  });
   const group=surviving.size===1?[...surviving][0]:null;
   const victors=group===null?[]:g.tanks.filter(t=>side(g,t)===group);
   for(const t of victors) {t.score++;t.stats.roundWins++;}
