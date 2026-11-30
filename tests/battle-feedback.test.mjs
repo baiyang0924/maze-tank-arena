@@ -12,13 +12,13 @@ async function until(check) {
   for(let i=0;i<180;i++) {if(await check())return;await delay(30);}
   throw Error('等待实战反馈超时');
 }
-test('浏览器实战逐件装填四款武器，音频混音器输出真实波形，静音跨刷新保留', {timeout:35000},async()=>{
+test('浏览器实战逐件试射五款武器、连续布完一包雷，音频混音器输出真实波形，静音跨刷新保留', {timeout:50000},async()=>{
   const bin=[process.env.ARENA_BROWSER,'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium']
     .find(p=>p && existsSync(p));
   const svc=startServer({port:0,host:'127.0.0.1',dataDir:'.cache/battle-feedback'});
   await once(svc.server,'listening');
-  let browser;const errors=[],fired=[],audio={};
+  let browser;const errors=[],fired=[],audio={},minePositions=[];
   try {
     browser=await chromium.launch({executablePath:bin,headless:true,args:['--no-proxy-server']});
     const page=await browser.newPage({viewport:{width:1280,height:800}});
@@ -55,12 +55,12 @@ test('浏览器实战逐件装填四款武器，音频混音器输出真实波�
     g.maze={cols:10,rows:7,width:640,height:448,cell:64,walls:[
       {x1:256,y1:0,x2:256,y2:448},{x1:0,y1:0,x2:640,y2:0},{x1:0,y1:448,x2:640,y2:448},
       {x1:0,y1:0,x2:0,y2:448},{x1:640,y1:0,x2:640,y2:448}]};
-    const evidence=path.join('docs','evidence','1.3');mkdirSync(evidence,{recursive:true});
+    const evidence=path.join('docs','evidence','1.4');mkdirSync(evidence,{recursive:true});
     await page.click('[data-act=items]');
-    assert.equal(await page.locator('.guide-items article').count(),6);
-    await page.screenshot({path:path.join(evidence,'六种补给图鉴.png')});
+    assert.equal(await page.locator('.guide-items article').count(),7);
+    await page.screenshot({path:path.join(evidence,'七种补给图鉴.png')});
     await page.click('#modal-close');
-    for(const kind of ['missile','rail','spread','mine']){
+    for(const kind of ['missile','rail','spread','phase','mine']){
       g.items.push({id:g.nextObject++,type:kind,x:me.x,y:me.y});
       await until(()=>page.locator('.score-row.self').first().innerText().then(t=>t.includes(supplies[kind].name)));
       await until(()=>!me.cooldown);await delay(320);
@@ -69,13 +69,32 @@ test('浏览器实战逐件装填四款武器，音频混音器输出真实波�
       await until(()=>fired.includes(kind));
       await until(()=>page.evaluate(()=>window.audioPeak>.001));
       audio[kind]=await page.evaluate(()=>window.audioPeak);
+      if(kind==='mine') {
+        const ammo=page.locator('.score-row.self .loadout-ammo').first();
+        await until(()=>ammo.innerText().then(text=>/4\s*\/\s*5/.test(text)));
+        // 持续前进，每次重新装填后用真实按键在新位置布雷。
+        await page.keyboard.down('w');
+        try {
+          for(let remaining=3;remaining>=0;remaining--) {
+            await until(()=>!me.cooldown);
+            await page.keyboard.press('Space');
+            await until(()=>fired.filter(k=>k==='mine').length===5-remaining);
+            if(remaining)await until(()=>ammo.innerText().then(text=>new RegExp(remaining+'\\s*/\\s*5').test(text)));
+          }
+        } finally {await page.keyboard.up('w');}
+        assert.equal(me.weapon,null);
+        minePositions.push(...g.bullets.filter(b=>b.owner===me.id && b.kind==='mine').map(({x,y})=>({x,y})));
+        assert.equal(minePositions.length,5);
+        for(let i=1;i<5;i++)assert.ok(Math.hypot(minePositions[i].x-minePositions[i-1].x,
+          minePositions[i].y-minePositions[i-1].y)>10);
+      }
     }
     const sound=page.locator('[data-act=sound]');
     assert.equal(await sound.getAttribute('aria-pressed'),'true');
     await sound.click();
     await delay(330);
     const before=await page.evaluate(()=>{window.audioPeak=0;return window.tones;});
-    await until(()=>!me.cooldown && g.bullets.filter(b=>b.owner===me.id).length<5);
+    await until(()=>!me.cooldown && g.bullets.filter(b=>b.owner===me.id && b.kind!=='mine').length<5);
     const count=me.stats.shots;await page.keyboard.press('Space');
     await until(()=>me.stats.shots>count);await delay(220);
     assert.equal(await page.evaluate(()=>window.tones),before);
@@ -83,6 +102,6 @@ test('浏览器实战逐件装填四款武器，音频混音器输出真实波�
     await page.reload();await page.waitForSelector('[data-act=sound]');
     assert.equal(await sound.getAttribute('aria-pressed'),'false');
     assert.deepEqual(errors,[]);
-    writeFileSync(path.join(evidence,'武器与音频实战.json'),JSON.stringify({browser:browser.version(),fired,audio,mutePersisted:true,errors},null,2)+'\n');
+    writeFileSync(path.join(evidence,'武器与音频实战.json'),JSON.stringify({browser:browser.version(),fired,audio,minePositions,mutePersisted:true,errors},null,2)+'\n');
   } finally {await browser?.close();await svc.close();}
 });
