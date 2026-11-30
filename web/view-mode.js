@@ -3,16 +3,18 @@ const storageKey='ricochet.camera.v1';
 let mode='top', preferred=null;
 try {if(localStorage.getItem(storageKey)==='chase')mode='chase';} catch {}
 
-export function viewSwitch() {
-  return '<div class="camera-switch" role="group" aria-label="战场视角">'+
+export function viewSwitch(shortcut) {
+  return '<div class="camera-switch" role="group" aria-label="战场视角" aria-keyshortcuts="'+shortcut+
+    '" title="按 '+shortcut+' 切换视角">'+
     [['top','2D 全图'],['chase','2.5D 跟车']].map(([key,text])=>
       '<button type="button" data-act="camera-'+key+'" aria-pressed="'+(mode===key)+'">'+text+'</button>').join('')+
-    '</div>';
+    '<kbd aria-hidden="true">'+shortcut+'</kbd></div>';
 }
 export const focusButton='<button type="button" class="camera-focus" data-act="camera-focus" hidden></button>';
 export function resetFocus(){preferred=null;}
 
 export function setCameraMode(next) {
+  if(next==='toggle')next=mode==='top'?'chase':'top';
   mode=next==='chase'?'chase':'top';
   try {localStorage.setItem(storageKey,mode);} catch {}
   for(const button of document.querySelectorAll('.camera-switch button'))

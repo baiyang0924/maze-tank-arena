@@ -582,6 +582,12 @@ function showRoom() {
       })
     );
 }
+function cameraShortcut() {
+  const bindings = view === 'game' ? keys.slice(0, localOwners().length) : [];
+  const inUse = code => bindings.some(row => Object.values(row).includes(code));
+  if (!inUse('KeyV')) return 'V';
+  return inUse('F8') ? 'Shift+F8' : 'F8';
+}
 function showGame() {
   if (!room) return;
   if(view==='game' && $('#game-board')){drawLive(true);return;}
@@ -592,7 +598,7 @@ function showGame() {
     (player?.role === 'spectator' ? 'SPECTATOR' : 'LIVE MATCH') +
     ' / ' +
     esc(room.code) +
-    '</div><h1>迷宫战场</h1></div><div class="row">' + viewSwitch() +
+    '</div><h1>迷宫战场</h1></div><div class="row">' + viewSwitch(cameraShortcut()) +
     '<button type="button" class="btn fullscreen-button" data-act="fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span> <span>全屏</span></button>'+
     button('stats', '对局统计', 'stats') +
     button('items', '道具图鉴', 'layers') +
@@ -885,6 +891,8 @@ function refreshKeys() {
   } else if (view === 'keys') $('#key-body').innerHTML = keyPanel(keys, keyCount);
 }
 function storeKeys() {
+  const control = document.querySelector('.camera-switch');
+  if (control) control.outerHTML = viewSwitch(cameraShortcut());
   try {
     localStorage.setItem('ricochet.keys.v1', JSON.stringify(keys));
   } catch {
@@ -1013,7 +1021,7 @@ async function startReplay(id) {
   });
   main.innerHTML =
     '<div class="page-heading"><div><div class="eyebrow">MATCH REPLAY</div><h1>比赛回放</h1></div><div class="row">' +
-    viewSwitch() + button('history', '战绩档案', 'archive') +
+    viewSwitch(cameraShortcut()) + button('history', '战绩档案', 'archive') +
     button('home', room ? '返回房间' : '返回大厅', 'enter') +
     '</div></div><div class="game-layout"><section><div class="board-wrap"><canvas id="replay-board" class="game-board" aria-label="比赛录像画面"></canvas></div><div class="replay-bar">' +
     button('replay-play', '播放', 'play', 'primary') +
@@ -1180,7 +1188,18 @@ function keyDown(e) {
       : '已保存';
     return;
   }
-  if (view !== 'game' || modal.open || !room || room.phase !== 'playing') return;
+  if (modal.open || e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
+      e.target.closest?.('textarea, select, input:not([type="range"])')) return;
+  if ((view === 'game' || view === 'replay') && (e.code === 'KeyV' || e.code === 'F8') &&
+      !e.ctrlKey && !e.altKey && !e.metaKey) {
+    const chord = (e.shiftKey ? 'Shift+' : '') + (e.code === 'KeyV' ? 'V' : 'F8');
+    if (chord === cameraShortcut()) {
+      e.preventDefault();
+      if (!e.repeat) void handle('camera-toggle');
+      return;
+    }
+  }
+  if (view !== 'game' || !room || room.phase !== 'playing') return;
   const matched = localOwners().some((_, i) => Object.values(keys[i] || {}).includes(e.code));
   if (!matched) return;
   e.preventDefault();
@@ -1259,11 +1278,11 @@ function go(target) {
   }
 }
 async function handle(action, e) {
-  if(action==='camera-top'||action==='camera-chase'||action==='camera-focus') {
+  if(action==='camera-top'||action==='camera-chase'||action==='camera-focus'||action==='camera-toggle') {
     const saved=view==='replay';
     const current=saved?replay?.state:state;
     if(action==='camera-focus')nextFocus(current,saved?[]:localOwners());
-    else setCameraMode(action==='camera-top'?'top':'chase');
+    else setCameraMode(action.slice('camera-'.length));
     if(saved && current)paintReplay(replay,current,true);
     else if(view==='game')drawLive(true);
     return;

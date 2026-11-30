@@ -31,7 +31,7 @@ function recordMatch(store) {
   store.save(rec,game,{p1:metrics(),p2:metrics()},'REPLAY');
   return rec.id;
 }
-test('两台浏览器独立切换视角、跟随本机驾驶员，全屏和回放均可切换', {timeout:85000}, async()=>{
+test('两台浏览器独立切换视角，快捷键兼容驾驶改键、全屏暂停及回放', {timeout:85000}, async()=>{
   mkdirSync(evidence,{recursive:true});
   const base=path.join(root,'.data','camera-ui');
   mkdirSync(base,{recursive:true});
@@ -66,13 +66,31 @@ test('两台浏览器独立切换视角、跟随本机驾驶员，全屏和回�
     const label=(page,id='game-board')=>page.locator('#'+id).getAttribute('aria-label');
     await until(async()=>/2D 全图/.test(await label(host)),'默认全图');
     await host.evaluate(()=>{window.firstBoard=document.querySelector('#game-board');});
-    await button(host,'camera-chase').click();
+    await host.keyboard.press('Shift+KeyV');
+    assert.match(await label(host),/2D 全图/);
+    await host.keyboard.down('KeyV');
+    await host.keyboard.down('KeyV'); // Chromium 为第二次 keydown 标记 repeat
+    await host.keyboard.up('KeyV');
     await until(async()=>/跟车 · 玩家一号/.test(await label(host)),'跟车应跟随房主');
     assert.match(await label(guest),/2D 全图/);
-    await button(guest,'camera-chase').click();
-    await until(async()=>/跟车 · 玩家二号/.test(await label(guest)),'远端应跟随自己的坦克');
+    await button(guest,'game-keys').click();
+    const forward=guest.locator('#modal [data-keyrow="0"][data-keyact="forward"]');
+    await forward.click();
+    await guest.keyboard.press('KeyV');
+    assert.equal(await forward.innerText(),'V');
+    assert.match(await label(guest),/2D 全图/,'改键时不应切换视角');
+    await guest.locator('#modal-close').click();
     assert.ok(await host.evaluate(()=>document.querySelector('#game-board')===window.firstBoard));
     await until(()=>room.game?.tick>1 && room.countdownTicks===0,'倒数结束');
+    await guest.keyboard.down('KeyV');
+    try {
+      await until(()=>room.rec.actions.some(row=>(row[1]&1)!==0),'V 仍能控制远端驾驶员前进');
+    } finally {
+      await guest.keyboard.up('KeyV');
+    }
+    assert.match(await label(guest),/2D 全图/);
+    await guest.keyboard.press('F8');
+    await until(async()=>/跟车 · 玩家二号/.test(await label(guest)),'V 已分配时，F8 应切到自己的跟车视角');
     await host.keyboard.down('KeyW');
     await host.keyboard.down('KeyD');
     await host.keyboard.down('Space');
@@ -88,7 +106,7 @@ test('两台浏览器独立切换视角、跟随本机驾驶员，全屏和回�
     await host.waitForSelector('html.arena-expanded',{state:'attached'});
     await host.screenshot({path:path.join(evidence,'跟车实战.png')});
     const sloped=await host.locator('#game-board').evaluate(el=>el.toDataURL());
-    await button(host,'camera-top').click();
+    await host.keyboard.press('KeyV');
     await until(async()=>/2D 全图/.test(await label(host)),'全屏切回平面图');
     assert.notEqual(await host.locator('#game-board').evaluate(el=>el.toDataURL()),sloped);
     assert.equal(room.game.tick,at);
@@ -126,14 +144,19 @@ test('两台浏览器独立切换视角、跟随本机驾驶员，全屏和回�
     await replay.locator('[data-replay="'+recId+'"]').click();
     const timeline=replay.locator('#replay-range');
     await until(async()=>Number(await timeline.getAttribute('max'))>10,'回放载入');
-    await button(replay,'camera-chase').click();
+    await replay.locator('#replay-speed').focus();
+    await replay.keyboard.press('KeyV');
+    assert.match(await label(replay,'replay-board'),/2D 全图/,'在播放速度选择框按键不切视角');
+    await replay.locator('#replay-speed').blur();
+    await replay.keyboard.press('KeyV');
     assert.match(await label(replay,'replay-board'),/跟车 · 一号/);
     await button(replay,'camera-focus').click();
     assert.match(await label(replay,'replay-board'),/跟车 · 二号/);
     await button(replay,'replay-step').click();
     await until(async()=>Number(await timeline.inputValue())===1,'逐帧前进');
-    await button(replay,'camera-top').click();
+    await replay.keyboard.press('KeyV');
     assert.equal(await timeline.inputValue(),'1');
+    assert.match(await label(replay,'replay-board'),/2D 全图/);
     assert.deepEqual(errors,[]);
   } finally {
     await browser?.close();
