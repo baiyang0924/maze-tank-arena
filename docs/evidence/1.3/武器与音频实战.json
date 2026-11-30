@@ -1,0 +1,18 @@
+{
+  "browser": "160.0.8171.0",
+  "fired": [
+    "missile",
+    "rail",
+    "spread",
+    "mine",
+    "shell"
+  ],
+  "audio": {
+    "missile": 0.029726075008511543,
+    "rail": 0.04449322447180748,
+    "spread": 0.047469425946474075,
+    "mine": 0.056743644177913666
+  },
+  "mutePersisted": true,
+  "errors": []
+}
