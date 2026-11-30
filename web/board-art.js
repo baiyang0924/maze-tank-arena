@@ -116,7 +116,7 @@ export const artworkReady=Promise.all([
   loadArt('armored-hull.webp').then(img=>{if(img)hull=paintMask(img);}),
 ]);
 export function textureReady(){return Boolean(texture);}
-export function paintArena(c,maze) {
+export function paintDeck(c,maze) {
   drawDeck(c,maze);
   if(textureReady()){
     // 材质覆盖在格间薄板上。坐标随世界单位缩放，不会随显示器尺寸改变纹理密度。
@@ -128,6 +128,9 @@ export function paintArena(c,maze) {
   glow(c,maze.width*.12,maze.height*.06,maze.width*.42,'#95c5cb21','#95c5cb00');
   glow(c,maze.width*.83,maze.height*.78,maze.width*.34,'#e0a35b21','#e0a35b00');
   c.restore();
+}
+export function paintArena(c,maze) {
+  paintDeck(c,maze);
   drawWalls(c,maze);
 }
 const sprites=new Map();

@@ -1,3 +1,5 @@
+import {drawChase} from './board-chase.js';
+import {forgetChase} from './chase-camera.js';
 import {paintArena, tankSprite, textureReady, artworkReady} from './board-art.js';
 import {guidance, battleFlashes, drops, projectiles} from './board-fx.js';
 const TAU = Math.PI * 2;
@@ -164,14 +166,15 @@ export function drawBoard(
   canvas,
   state,
   roles = tankRoles(state?.tanks || [], [], state?.teams),
-  showNames = false
+  showNames = false,
+  view = {}
 ) {
   const maze = state?.maze;
   if (!canvas || !maze) return;
-  if(waitingForArt)waitingForArt.set(canvas,[state,roles,showNames]);
+  if(waitingForArt)waitingForArt.set(canvas,[state,roles,showNames,view]);
   const w = maze.width + 24,
     h = maze.height + 24,
-    ratio = w / h,
+    ratio = view.mode==='chase' ? Math.max(1.12,Math.min(1.85,w/h)) : w/h,
     parent = canvas.parentElement;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   // 显示缩放只改变画布像素密度；全部坐标仍取自权威逻辑帧。
@@ -190,6 +193,11 @@ export function drawBoard(
   }
   const c = canvas.getContext('2d'),
     s = width / w;
+  if(view.mode==='chase') {
+    drawChase(canvas,c,state,roles,showNames,view,cssWidth,cssWidth/ratio);
+    return;
+  }
+  forgetChase(canvas);
   c.setTransform(1,0,0,1,0,0);
   c.clearRect(0,0,width,height);
   c.drawImage(mazeBackground(canvas,maze,width,height,s),0,0);
