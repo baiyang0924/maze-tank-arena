@@ -12,8 +12,8 @@
   "width": 754,
   "height": 574,
   "frames": 45,
-  "medianMs": 4.5,
-  "p90Ms": 5.3,
+  "medianMs": 6.8,
+  "p90Ms": 8.1,
   "loaded": {
     "seats": 16,
     "activeShells": 80,
@@ -22,8 +22,8 @@
     "width": 846,
     "height": 680,
     "frames": 40,
-    "medianMs": 7.8,
-    "p90Ms": 10.2
+    "medianMs": 9.8,
+    "p90Ms": 11.8
   },
   "reflectedAimSamples": [
     40,

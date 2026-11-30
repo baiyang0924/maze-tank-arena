@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30T14:48:28.4619913+08:00",
-  "release": "1.5.0",
-  "sha256": "3F21A20A7D8EA6EAB5E36C06E881F46F6AFB99A67DDE1CF46D03D2F32804FC91",
-  "bytes": 92561706,
+  "date": "2026-11-30T15:30:01.7740314+08:00",
+  "release": "1.6.0",
+  "sha256": "16839E14C467028638E5473507606AFFB5F23546D2877D0DF74DBDAB0B21CC4A",
+  "bytes": 101531044,
   "standalone": "PATH 中无系统 Node/Python",
   "repeatLaunchSamePID": true,
   "networkMatch": "两端正常完成击毁和记分",
-  "features": "V 及自定义键位冲突后的 F8 切换对局/回放视角、火箭发射与尾爆、首领及完整武器回归通过",
+  "features": "同速倒车、车身命中、反弹辅助线与高位跟车实战回归通过",
   "algorithmMatch": "真实 Python 程序两场换位",
   "stop": true
 }
