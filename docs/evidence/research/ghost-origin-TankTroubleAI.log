@@ -1,0 +1,89 @@
+
+$ git rev-parse HEAD
+49d14c94464d535347f7a30cdee964127eba6bcb
+exit=0
+HTTP 200 /src/tanktrouble/ b'<!DOCTYPE html>\n<html>\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=de'
+
+$ py -3.12 -m unittest discover -s test -v
+test_both_directions_blocked_stays_stopped (test_controller_startup.StartupControllerTests.test_both_directions_blocked_stays_stopped) ... ERROR
+test_normal_speed_uses_regular_steering (test_controller_startup.StartupControllerTests.test_normal_speed_uses_regular_steering) ... ok
+test_unsafe_forward_probe_uses_validated_reverse_escape (test_controller_startup.StartupControllerTests.test_unsafe_forward_probe_uses_validated_reverse_escape) ... ERROR
+test_zero_speed_large_error_accelerates_without_steering (test_controller_startup.StartupControllerTests.test_zero_speed_large_error_accelerates_without_steering) ... FAIL
+test_constant_velocity_forecast (test_kalman_path_predictor.KalmanPathPredictorTests.test_constant_velocity_forecast) ... ok
+test_forecast_path_includes_now_and_horizon (test_kalman_path_predictor.KalmanPathPredictorTests.test_forecast_path_includes_now_and_horizon) ... ok
+test_open_map_candidate_reachability_is_high (test_ooda_tactical_v1.OODATacticalV1Tests.test_open_map_candidate_reachability_is_high) ... ok
+test_rear_unreachable_falls_back_to_non_rear_candidate (test_ooda_tactical_v1.OODATacticalV1Tests.test_rear_unreachable_falls_back_to_non_rear_candidate) ... ok
+test_target_hysteresis_keeps_nearby_ooda_choice_stable (test_ooda_tactical_v1.OODATacticalV1Tests.test_target_hysteresis_keeps_nearby_ooda_choice_stable) ... ok
+test_fallback_tube_failure_does_not_return_raw_astar (test_p1e_safety_contract.P1ESafetyContractTests.test_fallback_tube_failure_does_not_return_raw_astar) ... ok
+test_plan_result_success_without_validation_fails_closed (test_p1e_safety_contract.P1ESafetyContractTests.test_plan_result_success_without_validation_fails_closed) ... ok
+test_validated_plan_sets_contract_fields (test_p1e_safety_contract.P1ESafetyContractTests.test_validated_plan_sets_contract_fields) ... ok
+test_exactly_passable_corridor_is_not_closed_by_coarse_astar (test_passability_no_double_inflation.NoDoubleInflationTests.test_exactly_passable_corridor_is_not_closed_by_coarse_astar) ... ok
+test_production_topology_padding_is_not_full_body_inflation (test_passability_no_double_inflation.NoDoubleInflationTests.test_production_topology_padding_is_not_full_body_inflation) ... FAIL
+test_topology_route_still_fails_when_exact_body_does_not_fit (test_passability_no_double_inflation.NoDoubleInflationTests.test_topology_route_still_fails_when_exact_body_does_not_fit) ... ok
+test_emergency_40px_window_can_stop_before_later_obstacle (test_receding_horizon.RecedingHorizonTests.test_emergency_40px_window_can_stop_before_later_obstacle) ... ok
+test_extract_prefix_interpolates_across_waypoints (test_receding_horizon.RecedingHorizonTests.test_extract_prefix_interpolates_across_waypoints) ... ok
+test_far_invalid_geometry_does_not_reject_current_window (test_receding_horizon.RecedingHorizonTests.test_far_invalid_geometry_does_not_reject_current_window) ... ok
+test_heading_discontinuity_rejects_window (test_receding_horizon.RecedingHorizonTests.test_heading_discontinuity_rejects_window) ... FAIL
+test_long_goal_returns_validated_local_window (test_receding_horizon.RecedingHorizonTests.test_long_goal_returns_validated_local_window) ... ok
+test_short_goal_keeps_full_validated_route (test_receding_horizon.RecedingHorizonTests.test_short_goal_keeps_full_validated_route) ... ok
+test_window_collision_fails_closed (test_receding_horizon.RecedingHorizonTests.test_window_collision_fails_closed) ... ok
+
+======================================================================
+ERROR: test_both_directions_blocked_stays_stopped (test_controller_startup.StartupControllerTests.test_both_directions_blocked_stays_stopped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\test\test_controller_startup.py", line 70, in test_both_directions_blocked_stays_stopped
+    action = bot.action(me)['keys']
+             ^^^^^^^^^^^^^^
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\python\navigation_bot.py", line 1437, in action
+    t_now = self.last_state_t or 0.0
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'Bot' object has no attribute 'last_state_t'
+
+======================================================================
+ERROR: test_unsafe_forward_probe_uses_validated_reverse_escape (test_controller_startup.StartupControllerTests.test_unsafe_forward_probe_uses_validated_reverse_escape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\test\test_controller_startup.py", line 60, in test_unsafe_forward_probe_uses_validated_reverse_escape
+    action = bot.action(me)['keys']
+             ^^^^^^^^^^^^^^
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\python\navigation_bot.py", line 1437, in action
+    t_now = self.last_state_t or 0.0
+            ^^^^^^^^^^^^^^^^^
+AttributeError: 'Bot' object has no attribute 'last_state_t'
+
+======================================================================
+FAIL: test_zero_speed_large_error_accelerates_without_steering (test_controller_startup.StartupControllerTests.test_zero_speed_large_error_accelerates_without_steering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\test\test_controller_startup.py", line 43, in test_zero_speed_large_error_accelerates_without_steering
+    self.assertEqual(action, {'up':1, 'down':0, 'left':0, 'right':0})
+AssertionError: {'up': 1, 'down': 0, 'left': 0, 'right': 1} != {'up': 1, 'down': 0, 'left': 0, 'right': 0}
+- {'down': 0, 'left': 0, 'right': 1, 'up': 1}
+?                                 ^
+
++ {'down': 0, 'left': 0, 'right': 0, 'up': 1}
+?                                 ^
+
+
+======================================================================
+FAIL: test_production_topology_padding_is_not_full_body_inflation (test_passability_no_double_inflation.NoDoubleInflationTests.test_production_topology_padding_is_not_full_body_inflation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\test\test_passability_no_double_inflation.py", line 39, in test_production_topology_padding_is_not_full_body_inflation
+    self.assertEqual(A_STAR_TOPOLOGY_RADIUS_PX, 6.0)
+AssertionError: 10.5 != 6.0
+
+======================================================================
+FAIL: test_heading_discontinuity_rejects_window (test_receding_horizon.RecedingHorizonTests.test_heading_discontinuity_rejects_window)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\ghost-origin-TankTroubleAI\test\test_receding_horizon.py", line 109, in test_heading_discontinuity_rejects_window
+    self.assertIsNone(
+AssertionError: ExecutionWindow(path=[(50.0, 50.0), (210.0, 50.0)], global_path_length=250.0, window_path_length=160.0, target_length=160.0, lookahead_length=170.0, goal_reached=False, validation_reason='tube_ok_heading_soft') is not None
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.641s
+
+FAILED (failures=3, errors=2)
+exit=1

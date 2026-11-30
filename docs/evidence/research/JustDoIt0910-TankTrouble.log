@@ -1,0 +1,177 @@
+
+$ git rev-parse HEAD
+19d6214e0358ff5d544f103904e632ebdc21c113
+exit=0
+
+$ git submodule update --init --recursive --depth 1
+Submodule 'ev' (https://github.com/JustDoIt0910/ev.git) registered for path 'ev'
+Cloning into 'F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/ev'...
+remote: 429 Too Many Requests: GitHub request failed with status 429.
+fatal: unable to access 'https://gh-proxy.com/https://github.com/JustDoIt0910/ev.git/': The requested URL returned error: 429
+fatal: clone of 'https://github.com/JustDoIt0910/ev.git' into submodule path 'F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/ev' failed
+Failed to clone 'ev'. Retry scheduled
+Cloning into 'F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/ev'...
+Submodule path 'ev': checked out 'a396440534535f03880ab123bc349f339ea1efa8'
+Submodule path 'ev': checked out 'a396440534535f03880ab123bc349f339ea1efa8'
+exit=0
+
+$ cmake -S . -B probe-build -G "Visual Studio 17 2022" -A x64
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.22631.
+-- The C compiler identification is MSVC 19.44.35214.0
+-- The CXX compiler identification is MSVC 19.44.35214.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+CMake Deprecation Warning at ev/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+-- Configuring done (3.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/probe-build
+exit=0
+
+$ cmake --build probe-build --config Debug -j 3
+适用于 .NET Framework MSBuild 版本 17.14.18+a338add32
+
+  1>Checking Build System
+  Building Custom Rule F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/ev/ev/net/CMakeLists.txt
+  Inet4Address.cc
+  Building Custom Rule F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/ev/ev/reactor/CMakeLists.txt
+  Socket.cc
+  EventLoop.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.cc(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/net/Inet4Address.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/Socket.cc”)
+  
+  Buffer.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EventLoop.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EventLoop.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EPoller.h(10,10): error C1083: 无法打开包括文件: “sys/epoll.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EventLoop.cc”)
+  
+  Channel.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\Channel.cc(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Endian.h(7,10): error C1083: 无法打开包括文件: “endian.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/Buffer.cc”)
+  
+  TcpConnection.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\TcpConnection.cc(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/Channel.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/Channel.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\Channel.h(9,10): error C1083: 无法打开包括文件: “sys/epoll.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/Channel.cc”)
+  
+  EPoller.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EPoller.cc(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/TcpConnection.cc”)
+  
+  Connector.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EPoller.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EPoller.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EPoller.h(10,10): error C1083: 无法打开包括文件: “sys/epoll.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/EPoller.cc”)
+  
+  Timer.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/Connector.cc”)
+  
+  Acceptor.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/Acceptor.cc”)
+  
+  TcpClient.cc
+  TimerQueue.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\TimerQueue.cc(1,1): warning C4819: 该文件包含不能在当前代码页(936)中表示的字符。请将该文件保存为 Unicode 格式以防止数据丢失 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/TcpClient.cc”)
+  
+  EventLoopThread.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/TimerQueue.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/TimerQueue.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\Channel.h(9,10): error C1083: 无法打开包括文件: “sys/epoll.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/reactor/TimerQueue.cc”)
+  
+  Event.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/EventLoopThread.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/EventLoopThread.cc”)
+  
+  EventLoopThreadPool.cc
+  CurrentThread.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\utils\CurrentThread.h(13,21): error C2144: 语法错误:“int”的前面应有“;” [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/utils/CurrentThread.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\utils\CurrentThread.h(13,12): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/utils/CurrentThread.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\utils\CurrentThread.h(18,12): error C3861: “__builtin_expect”: 找不到标识符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  (编译源文件“../../../../ev/ev/utils/CurrentThread.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\utils\CurrentThread.cc(7,10): error C1083: 无法打开包括文件: “unistd.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  Timestamp.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,9): error C4430: 缺少类型说明符 - 假定为 int。注意: C++ 不支持默认 int [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/EventLoopThreadPool.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\reactor\EventLoop.h(61,21): error C3646: “loopThread”: 未知重写说明符 [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/EventLoopThreadPool.cc”)
+  
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\utils\Timestamp.cc(5,10): error C1083: 无法打开包括文件: “sys/time.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\reactor\reactor.vcxproj]
+  正在生成代码...
+  TcpServer.cc
+F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\ev\ev\net\Inet4Address.h(9,10): error C1083: 无法打开包括文件: “netinet/in.h”: No such file or directory [F:\agent工具台\codex\TankTroubleArena\vendor-research\JustDoIt0910-TankTrouble\probe-build\ev\ev\net\net.vcxproj]
+  (编译源文件“../../../../ev/ev/net/TcpServer.cc”)
+  
+  CountDownLatch.cc
+  正在生成代码...
+exit=1
+
+$ ctest --test-dir probe-build -C Debug --output-on-failure
+Internal ctest changing into directory: F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/probe-build
+Test project F:/agent工具台/codex/TankTroubleArena/vendor-research/JustDoIt0910-TankTrouble/probe-build
+No tests were found!!!
+exit=0

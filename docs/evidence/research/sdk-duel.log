@@ -1,0 +1,10 @@
+✔ 两个独立 Python 进程通过 WebSocket 交换观测和动作，完成真实引擎对局 (293.5599ms)
+ℹ {"tick":46,"winners":["p2"],"participants":[{"id":"p1","decisions":16,"shots":3,"deaths":1},{"id":"p2","decisions":16,"shots":0,"deaths":0}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422.4238

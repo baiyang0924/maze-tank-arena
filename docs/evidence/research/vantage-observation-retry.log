@@ -1,0 +1,84 @@
+=== obs_golden_test · vantage_observe.js VERSION=v199 ===
+    源文件: F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\game_core\js\vantage_observe.js
+
+── 组一：字段名/顺序 vs 定稿字段表 ─────────────
+
+── 组二：storm 6 维 ───────────────────────────
+  ── nextDir 映射表（游戏 side ⟹ dir）──────────────
+     side=0(游戏右)  期望dir=0  实际dir=0  ✅
+     side=1(游戏下)  期望dir=3  实际dir=3  ✅
+     side=2(游戏左)  期望dir=1  实际dir=1  ✅
+     side=3(游戏上)  期望dir=2  实际dir=2  ✅
+
+── 组三：rootLag 1 维 ─────────────────────────
+
+── 组四：plan 3+2·K_fire ──────────────────────
+  ── 关键数值（Plan 组）────────────────────────
+     K_fire=4 ⟹ plan.dim=11  token=[37,1,2,12,3,40,0,-1,-1,-1,-1]
+     各段 dims={"node":0,"bullet":0,"rootLag":1,"plan":11,"global":38,"storm":6,"total":56}
+
+=== 逐条结果 ===
+[PASS] storm.STORM_DIM   
+[PASS] storm.STORM_FIELDS（与定稿 §3.4 逐字对拍）   
+[PASS] rootLag.ROOTLAG_DIM   
+[PASS] plan.planDim(4) = 3+2·4   
+[PASS] plan.planDim(0) = 3   
+[PASS] storm.token 是 6 维单 token（M=1）   
+[PASS] storm.token 全 6 位（顺序=STORM_FIELDS，值按真源形状解析）   
+[PASS] storm.active   
+[PASS] storm.edgeL(安全区左边=stormEndLeft)   
+[PASS] storm.edgeR(安全区右边=stormStartRight)   
+[PASS] storm.edgeT(安全区上边=stormEndTop)   
+[PASS] storm.edgeB(安全区下边=stormStartBottom)   
+[PASS] storm.nextDir(游戏 side 2=左 ⟹ 编码器声明口径的 1=左)   
+[PASS] storm 段带 raw 诊断（eL/eR/eT/eB）   
+[PASS] storm 无风暴退化值   
+[PASS] storm normalize=true 用的世界尺寸 = mapSizeOf(8×5 格 @10m)   
+[PASS] storm normalize=true（÷80/÷50）   
+[PASS] storm 真机日志向量（[1, stormEndLeft=0, stormStartRight=110, stormEndTop=0, stormStartBottom=50, 1=左]）   
+[PASS] storm 兜底①minX/maxX 形状仍可解析   
+[PASS] storm 兜底②{x,y} 点对象仍可解析（取 bbox）   
+[PASS] storm.nextDir 映射 side=0（游戏"右"⟹dir 0）   
+[PASS] storm.nextDir 映射 side=1（游戏"下"⟹dir 3）   
+[PASS] storm.nextDir 映射 side=2（游戏"左"⟹dir 1）   
+[PASS] storm.nextDir 映射 side=3（游戏"上"⟹dir 2）   
+[PASS] storm 拿不到 expansionSequence ⟹ nextDir=−1   
+[PASS] rootLag.dim   
+[PASS] rootLag.available   
+[PASS] rootLag.value = (30.5−28.0)/10 = 0.25   
+[PASS] rootLag.tNow 透出（必须等于构造值）   
+[PASS] rootLag.rootAbsT 透出（必须等于构造值）   
+[PASS] enc.dims.rootLag   
+[PASS] rootLag.value 第二样本 (31.25−28.0)/10 = 0.325   
+[PASS] rootLag 根=现在 ⟹ 0   
+[PASS] rootLag horizonSec=5 ⟹ 2.5/5 = 0.5   
+[PASS] rootLag 兜底(tree.dumpDiagnostics).value (40−37.5)/10   
+[PASS] rootLag 兜底路径.dim   
+[PASS] rootLag(tree=null) 退化分支.dim   
+[PASS] rootLag(tree=null) 退化分支.available   
+[PASS] plan.dim (K_fire=0) = 3+2·K   
+[PASS] enc.dims.plan (K_fire=0)   
+[PASS] plan.token 长度 == dim (K_fire=0)   
+[PASS] plan.dim (K_fire=1) = 3+2·K   
+[PASS] enc.dims.plan (K_fire=1)   
+[PASS] plan.token 长度 == dim (K_fire=1)   
+[PASS] plan.dim (K_fire=4) = 3+2·K   
+[PASS] enc.dims.plan (K_fire=4)   
+[PASS] plan.token 长度 == dim (K_fire=4)   
+[PASS] plan.dim (K_fire=8) = 3+2·K   
+[PASS] enc.dims.plan (K_fire=8)   
+[PASS] plan.token 长度 == dim (K_fire=8)   
+[PASS] plan 无计划退化值 token   
+[PASS] plan 给定 ctx.plan=K_fire 4 ⟹ 逐位等于期望   
+[PASS] plan 往返：leafId   
+[PASS] plan 往返：stale   
+[PASS] plan 往返：nFire   
+[PASS] plan 往返：fires   
+[PASS] plan 单射击点 + 空位补 −1   
+[PASS] plan 超限：dim 仍是 3+2·4   
+[PASS] plan 超限：truncated 计数 = 6−4   
+[PASS] plan 超限：nFire 报真实条数（不撒谎）   
+[PASS] enc.dims.total == 各段之和   
+[PASS] node 段行数×10 与 dims.node 一致   
+
+RESULT PASS  total=62 pass=62 fail=0

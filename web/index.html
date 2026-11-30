@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111412" />
+    <title>Ricochet Arena · 迷宫坦克竞技场</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <button class="brand" data-go="home" aria-label="Ricochet Arena 对战大厅">
+          <img src="/mark.svg" alt="" /><span>RICOCHET<small>ARENA</small></span>
+        </button>
+        <nav aria-label="主导航">
+          <button data-go="home" class="navbtn active"><i data-icon="crosshair"></i>对战大厅</button
+          ><button data-go="history" class="navbtn"><i data-icon="archive"></i>战绩档案</button
+          ><button data-go="keys" class="navbtn"><i data-icon="keys"></i>操控设置</button>
+        </nav>
+        <span id="service" class="service"><b></b><span>连接中</span></span>
+      </div>
+    </header>
+    <main id="main"></main>
+    <dialog id="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modal-kicker" class="eyebrow"></div>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="icon-btn" aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="modal-content"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

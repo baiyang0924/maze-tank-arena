@@ -1,0 +1,31 @@
+
+$ git rev-parse HEAD
+b693fb5058aba12d2524ee7c318fe1de5e2ec039
+exit=0
+HTTP 200 /index.html b'<!DOCTYPE HTML>\n<html>\n<head>\n<script>\n// ===== \xe6\x97\xa9\xe6\x9c\x9f\xe6\xb3\xa8\xe5\x85\xa5\xef\xbc\x9a\xe5\x85\xa8\xe5\xb1\x80\xe5\x8f\x98\xe9\x87\x8f + CSS\xef\xbc\x88\xe5\xbf\x85\xe9\xa1\xbb\xe5\x9c\xa8JS\xe6\x96\x87\xe4\xbb'
+
+$ node _tools/gates/obs_golden_test.js
+file:///F:/agent%E5%B7%A5%E5%85%B7%E5%8F%B0/codex/TankTroubleArena/vendor-research/L-Shy-P-TankTrouble-Local/_tools/gates/obs_golden_test.js:34
+var fs = require('fs');
+         ^
+
+ReferenceError: require is not defined in ES module scope, you can use import instead
+This file is being treated as an ES module because it has a '.js' file extension and '\\?\F:\agent工具台\codex\TankTroubleArena\package.json' contains "type": "module". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.
+    at file:///F:/agent%E5%B7%A5%E5%85%B7%E5%8F%B0/codex/TankTroubleArena/vendor-research/L-Shy-P-TankTrouble-Local/_tools/gates/obs_golden_test.js:34:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.21.0
+exit=1
+
+$ py -3.12 _tools/training/rewards_selftest.py
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\rewards_selftest.py", line 465, in <module>
+    main()
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\rewards_selftest.py", line 146, in main
+    import train_ppo_online as T
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\train_ppo_online.py", line 50, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+exit=1

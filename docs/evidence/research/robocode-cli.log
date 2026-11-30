@@ -1,0 +1,28 @@
+Usage: server-cli [<options>]
+
+  Runs a Robocode Tank Royale server
+
+Options:
+  -p, --port=<text>              Port number (default: 7654) or 'inherit' to
+                                 use socket activation (if supported by the
+                                 system)
+  -g, --games=<text>             Comma-separated list of game types (default:
+                                 classic,1v1,twinduel,melee,custom)
+  -c, --controller-secrets=<text>
+                                 Comma-separated list of controller secrets
+                                 used for access control
+  -b, --bot-secrets=<text>       Comma-separated list of bot secrets used for
+                                 access control
+  -i, --enable-initial-position  Enable initial position for bots (default:
+                                 false)
+  -t, --tps=<int>                Initial Turns Per Second (TPS) (default: 30)
+                                 in the range [-1..999], where -1 means maximum
+                                 TPS, and 0 means paused.
+  --debug-mode / --no-debug-mode
+                                 Enable/disable debug mode support (default:
+                                 enabled)
+  --breakpoint-mode / --no-breakpoint-mode
+                                 Enable/disable breakpoint mode support
+                                 (default: enabled)
+  -v, --version                  Show the version and exit
+  -h, --help                     Show this message and exit

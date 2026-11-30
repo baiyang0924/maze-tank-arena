@@ -1,0 +1,39 @@
+== 权重（真值来自 train_ppo_online.DEFAULTS；EXTRA 来自 rewards.EXTRA_DEFAULTS）==
+  w_result       = 1.0   【无出处、待主人拍】父文件 DEFAULTS；终局帧被 win/lose/draw 抑制（防重复计 D3/D4）
+  w_survive      = -0.05   【无出处、待主人拍】父文件 DEFAULTS；采集器每帧写 survive=0.01
+  w_legal_pen    = None   【无出处、待主人拍】父文件 DEFAULTS；每次被拒 -0.05（`_collect_tmp.js` legal 逐帧负计数）
+  w_legal        = None   🔴 已退役：与 w_legal_pen 双重乘同一字段（D1）⟹ 只保留 w_legal_pen
+  w_kill         = 3.0   【无出处、待主人拍】主人 10 条第 1 条（我方子弹击杀，TANK_KILLED killer/victim）
+  w_kill_storm   = None   【无出处、待主人拍】主人 10 条第 9 条；⚠️口径=【推断】(killer 缺失)
+  w_hit          = 0.0   【无出处、待主人拍】父代理裁定 (B)；⚠️口径已改「命中但未致死」= hit-kill（D2）
+[rewards] 速通奖励：帧里没有 `t_min`（子弹最短飞行帧数）⟹ 该项贡献 0（T_kill=2.0 已知；⛔ 不拿常数顶替）
+Traceback (most recent call last):
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\rewards_selftest.py", line 465, in <module>
+    main()
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\rewards_selftest.py", line 186, in main
+    tot.append(check("ep9001 t=%d" % i, parts, hand_main[i]))
+  File "F:\agent工具台\codex\TankTroubleArena\vendor-research\L-Shy-P-TankTrouble-Local\_tools\training\rewards_selftest.py", line 129, in check
+  w_selfkill     = None   【无出处、待主人拍】主人 10 条第 2 条（自己子弹打自己，强于 death）
+  w_death        = None   【无出处、待主人拍】主人 10 条第 3 条（被他人子弹打死，弱于 selfkill）
+  w_death_storm  = None   【无出处、待主人拍】主人 10 条第 8 条；⚠️口径=【推断】(killer 缺失)
+  w_win          = 10.0   【有出处（主人 2026-10-17 原话）】「胜利的奖励绝对需要最大」⟹ +3.0
+  w_lose         = -1.0   【无出处、待主人拍】主人 10 条第 5 条
+  w_draw         = -0.5   【无出处、待主人拍】主人 10 条第 6 条（1v1 平局扣分）
+  w_crate        = 0.05   【无出处、待主人拍】主人 10 条第 7 条（捡道具；可随轮次线性衰减到 0）
+  w_empty_fire   = -0.01   【有出处（主人 2026-10-17 原话）】没子弹仍扣扳机 = 纯错 ⟹ -0.10
+  w_spawn        = 0.0   【无出处、待主人拍】父代理裁定 (B) 真发射奖励
+  w_aim          = 0.0   【无出处、待主人拍】父代理裁定 (B-2) 瞄准奖励（桥侧算，离散）
+  w_speed        = 0.5   【无出处、待主人拍】主人 10 条第 10 条（速通）⟹ 值在 EXTRA_DEFAULTS
+  w_fast_death   = -0.5   【无出处、待主人拍】速通的对称项（父代理派单 ② 表）⟹ 值在 EXTRA_DEFAULTS
+  speed_delta_frames = 60.0   
+  w_progress     = 0.02   【无出处、待主人拍】父代理 2026-10-18 派单：靠近最近对手的稠密奖励 ⟹ 值在 EXTRA_DEFAULTS
+    raise AssertionError("手算与代码不一致：%s" % tag)
+  progress_clamp = 1.0   【无出处、待主人拍】单帧靠近量上界（米）；依据=实测 |Δdist| 分布（见 EXTRA_DEFAULTS 注释）
+AssertionError: 手算与代码不一致：ep9001 t=0
+  crate_decay_train_rounds = 0   
+
+== ① 手算样本（ep 9001，5 帧；权重见上）==
+   ❌ 项 survive        手算=1.0 (0x1.0000000000000p+0)  代码=-0.05 (-0x1.999999999999ap-5)
+   ❌ 项 spawn          手算=0.02 (0x1.47ae147ae147bp-6)  代码=0.0 (0x0.0p+0)
+   ❌ 总和 手算=1.02 (0x1.051eb851eb852p+0)  代码=-0.05 (-0x1.999999999999ap-5)
+  [FAIL] ep9001 t=0 逐位相等=False  手算总和=1.02  代码总和=-0.05  hex=-0x1.999999999999ap-5
