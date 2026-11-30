@@ -1,0 +1,5194 @@
+{
+  "split": "test",
+  "rules": "powerups",
+  "maps": 128,
+  "games": 256,
+  "decisionEveryTicks": 3,
+  "deadlineMs": 80,
+  "runtime": "v24.21.0",
+  "policySHA256": {
+    "boss": "2ee2466a0b6d0e79e6c34fd98098dd00c118182a7b69fe05ba746ff70bd00ea1",
+    "shared": "8db00040f1ad82eb2356d3794c4143bf4f515b7e3b39004dec1c1fed817ab8d5",
+    "baseline": "acf07f7f6f7e4544e4d7516b8a60fdaa30d8e32a06fe542c134aeb35798bfef1",
+    "baselineBoss": "129f203b943216effada24d3ee92e333d1c9ca8c9255d00e67b237af054ce31e"
+  },
+  "seedFamily": "arena-boss15-independent",
+  "roundSeconds": 45,
+  "secondsPerTick": 0.03333333333333333,
+  "summary": {
+    "wins": 128,
+    "losses": 75,
+    "draws": 53,
+    "newShots": 3673,
+    "oldShots": 4354,
+    "newSuicides": 22,
+    "oldSuicides": 55
+  },
+  "bySpawn": [
+    {
+      "spawnOffset": 0,
+      "wins": 64,
+      "losses": 42,
+      "draws": 22
+    },
+    {
+      "spawnOffset": 1,
+      "wins": 64,
+      "losses": 33,
+      "draws": 31
+    }
+  ],
+  "winRate95ByMap": [
+    0.44140625,
+    0.5625
+  ],
+  "scoreRate": 0.603515625,
+  "scoreRate95ByMap": [
+    0.552734375,
+    0.654296875
+  ],
+  "pickups": [
+    122,
+    89
+  ],
+  "timeouts": [
+    0,
+    0
+  ],
+  "latency": [
+    {
+      "decisions": 63995,
+      "meanMs": 0.44864533010392,
+      "p95Ms": 1.084500000000844,
+      "maxMs": 3.058
+    },
+    {
+      "decisions": 63995,
+      "meanMs": 0.2647520696929306,
+      "p95Ms": 0.6378999999997177,
+      "maxMs": 2.738099999995029
+    }
+  ],
+  "matches": [
+    {
+      "seed": "arena-boss15-independent/test/0",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 842,
+      "pickups": [
+        2,
+        1
+      ],
+      "shots": [
+        15,
+        20
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/0",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1090,
+      "pickups": [
+        2,
+        1
+      ],
+      "shots": [
+        24,
+        25
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/1",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        26,
+        32
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/1",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1246,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        29,
+        30
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/2",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 827,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        21
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/2",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        26,
+        32
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/3",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 201,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        1,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/3",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        33
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/4",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 547,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/4",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1225,
+      "pickups": [
+        0,
+        3
+      ],
+      "shots": [
+        25,
+        31
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/5",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 527,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/5",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 961,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        17,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/6",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 343,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        4,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/6",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 342,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/7",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 498,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/7",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        21,
+        28
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/8",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 953,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        24,
+        27
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/8",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 252,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/9",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1214,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        24,
+        28
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/9",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 284,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        5
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/10",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 590,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/10",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 654,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/11",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 402,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        4,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/11",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 456,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        3,
+        5
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/12",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 880,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        18,
+        22
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/12",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1015,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        18,
+        25
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/13",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 428,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        7,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/13",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 545,
+      "pickups": [
+        0,
+        2
+      ],
+      "shots": [
+        8,
+        15
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/14",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 956,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        20,
+        21
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/14",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 428,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/15",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 453,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/15",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 486,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/16",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 87,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        3
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/16",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1139,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        25,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/17",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 747,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        10,
+        19
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/17",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        27,
+        34
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/18",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 692,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        15,
+        13
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/18",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 434,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/19",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        26,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/19",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        26,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/20",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 820,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        8,
+        18
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/20",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 675,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/21",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1022,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        18
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/21",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 580,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        8
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/22",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 422,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/22",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 721,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        19
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/23",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        25,
+        25
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/23",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        25,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/24",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 164,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        4,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/24",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 242,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        4,
+        6
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/25",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 390,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/25",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        28,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/26",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        32,
+        34
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/26",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1189,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        26,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/27",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 149,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        0,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/27",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 165,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/28",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        2
+      ],
+      "shots": [
+        27,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/28",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 830,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        18,
+        22
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/29",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 735,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/29",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        23,
+        27
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/30",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 896,
+      "pickups": [
+        2,
+        2
+      ],
+      "shots": [
+        13,
+        21
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/30",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        29,
+        36
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/31",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        28,
+        27
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/31",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 189,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        0,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/32",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 506,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        12,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/32",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 607,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        15,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/33",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 376,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        3,
+        6
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/33",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 474,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        8,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/34",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 284,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/34",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1028,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        26,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/35",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 497,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/35",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 316,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/36",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 672,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        13,
+        18
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/36",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 566,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        15
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/37",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/37",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 554,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/38",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        23,
+        33
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/38",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        29,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/39",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 535,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        11
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/39",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1187,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        28,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/40",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 669,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        12,
+        15
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/40",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        2
+      ],
+      "shots": [
+        24,
+        33
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/41",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 947,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        27,
+        23
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/41",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1021,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        24,
+        25
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/42",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 584,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/42",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        27,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/43",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1320,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        25,
+        27
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/43",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1053,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        23
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/44",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 426,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        7,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/44",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 512,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        15
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/45",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 325,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        6
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/45",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 989,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        18,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/46",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        26,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/46",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 328,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/47",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1014,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        23
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/47",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 983,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        22
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/48",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 125,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        3
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/48",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 393,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/49",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 260,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/49",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        31,
+        35
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/50",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        26,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/50",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 515,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/51",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/51",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1136,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        25,
+        27
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/52",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        28,
+        34
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/52",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 612,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        12,
+        16
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/53",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 567,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/53",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 987,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        23,
+        26
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/54",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        26,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/54",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 294,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/55",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 105,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        1,
+        2
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/55",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        26,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/56",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 352,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/56",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 444,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        7,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/57",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 348,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/57",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 801,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        20,
+        18
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/58",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 722,
+      "pickups": [
+        0,
+        2
+      ],
+      "shots": [
+        14,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/58",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 498,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/59",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1010,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        25
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/59",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        19,
+        28
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/60",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 623,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        15
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/60",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 605,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        15
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/61",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1266,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/61",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 886,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        17
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/62",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 523,
+      "pickups": [
+        1,
+        2
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/62",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 573,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/63",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 993,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        23
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/63",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        19,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/64",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/64",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 24,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        0,
+        2
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/65",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        28,
+        32
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/65",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        30,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/66",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 769,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        16,
+        17
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/66",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 430,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        7,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/67",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 357,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/67",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        34
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/68",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 176,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        1,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/68",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 900,
+      "pickups": [
+        3,
+        1
+      ],
+      "shots": [
+        19,
+        18
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/69",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1103,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        24,
+        24
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/69",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 441,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        7
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/70",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1273,
+      "pickups": [
+        2,
+        2
+      ],
+      "shots": [
+        25,
+        36
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/70",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 105,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        3,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/71",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 883,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        20,
+        21
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/71",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        29,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/72",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 438,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/72",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        31,
+        36
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/73",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 243,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/73",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 469,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/74",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1304,
+      "pickups": [
+        3,
+        2
+      ],
+      "shots": [
+        19,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/74",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 359,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        8
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/75",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        30,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/75",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 224,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        0,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/76",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1115,
+      "pickups": [
+        2,
+        1
+      ],
+      "shots": [
+        24,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/76",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 928,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        21,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/77",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 726,
+      "pickups": [
+        0,
+        2
+      ],
+      "shots": [
+        13,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/77",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 198,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        2,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/78",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 199,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        3,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/78",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 213,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        2,
+        8
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/79",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 607,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/79",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 981,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        21,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/80",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 382,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/80",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 759,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        14,
+        19
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/81",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 770,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        16,
+        16
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/81",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        25,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/82",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        3,
+        0
+      ],
+      "shots": [
+        26,
+        28
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/82",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 160,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        1,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/83",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 714,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        15
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/83",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        24,
+        34
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/84",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 661,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        17,
+        18
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/84",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 174,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/85",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 754,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/85",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        24,
+        32
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/86",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 551,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/86",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 348,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        6
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/87",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 466,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/87",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        24,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/88",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 39,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        1,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/88",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 149,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/89",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 726,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        15
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/89",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 963,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        14,
+        27
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/90",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 405,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        7,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/90",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 412,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/91",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        21,
+        29
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/91",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1072,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        24,
+        22
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/92",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 348,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/92",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 154,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/93",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1232,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        22,
+        29
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/93",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        25,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/94",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 420,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/94",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 246,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        4,
+        3
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/95",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        28,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/95",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 627,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/96",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 222,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/96",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 558,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        13
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/97",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        33
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/97",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        29,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/98",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 711,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        17
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/98",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 316,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/99",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 243,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/99",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 301,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/100",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 382,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        10
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/100",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1070,
+      "pickups": [
+        3,
+        0
+      ],
+      "shots": [
+        18,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/101",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 130,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        0,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/101",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 416,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/102",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 561,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        15
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/102",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 92,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        1,
+        2
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/103",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 376,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        8
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/103",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        31,
+        33
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/104",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 487,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        12
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/104",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 612,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/105",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 503,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        7,
+        10
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/105",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1153,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        22,
+        27
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/106",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 558,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/106",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 363,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/107",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 510,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/107",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 442,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/108",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 374,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/108",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 288,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        11
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/109",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 313,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        7
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/109",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 267,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/110",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 429,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        13,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/110",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 286,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/111",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1222,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        19,
+        27
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/111",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 989,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        23,
+        20
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/112",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        28,
+        39
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/112",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        2,
+        1
+      ],
+      "shots": [
+        28,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/113",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 264,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/113",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 249,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        2,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/114",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 660,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        16
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/114",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 439,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/115",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 388,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/115",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 521,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        11,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/116",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 890,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        20,
+        26
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/116",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 182,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/117",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 486,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        10
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/117",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1022,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        2,
+        24
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/118",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        2,
+        2
+      ],
+      "shots": [
+        36,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/118",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 566,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/119",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 515,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        7,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/119",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 668,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/120",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 492,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        14
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/120",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        32,
+        36
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/121",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1195,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        26
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/121",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 295,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/122",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 649,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/122",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 472,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        8,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/123",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 526,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/123",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 316,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        1,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/124",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1167,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        23,
+        29
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/124",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 842,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        18
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/125",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 945,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        21
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/125",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1303,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        22,
+        30
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/126",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        25,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/126",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1061,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        21,
+        26
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/127",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 622,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "arena-boss15-independent/test/127",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        31
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    }
+  ]
+}

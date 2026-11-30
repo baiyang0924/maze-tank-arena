@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
-import {createGame,observe,step,botAction} from '../engine/index.mjs';
-import {botAction as previousBoss} from '../engine/v1/policy.mjs';
+import {createGame,observe,step} from '../engine/index.mjs';
+
 import {STRIDE,DEADLINE_MS,cleanAction} from '../server/protocol.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -16,12 +16,17 @@ if(!Number.isSafeInteger(count)||count<1||count>1000)throw Error('地图数应�
 const output=process.argv[4];
 const rules=process.argv[5]??'classic';
 if(!['classic','powerups'].includes(rules))throw Error('规则应为 classic 或 powerups');
+// 可选两个发行版的 engine/policy.mjs，从解压的完整 engine 目录加载其原始依赖。
+const currentFile=process.argv[6]??'engine/policy.mjs', baselineFile=process.argv[7]??'engine/v1/policy.mjs';
+const {botAction}=await import(pathToFileURL(path.resolve(root,currentFile)));
+const {botAction:previousBoss}=await import(pathToFileURL(path.resolve(root,baselineFile)));
+const family=process.argv[8]??'boss-duel-v2';
 const seats=[{id:'p1',name:'新版首领',type:'bot'},{id:'p2',name:'旧版首领',type:'bot'}];
 const terrain=[[6,5],[10,7],[8,6],[12,8]];
 const summary={wins:0,losses:0,draws:0,newShots:0,oldShots:0,newSuicides:0,oldSuicides:0};
 const timing=[[],[]],timeouts=[0,0],games=[];
 for(let i=0;i<count;i++) {
-  const seed='boss-duel-v2/'+split+'/'+i,[cols,rows]=terrain[i%terrain.length];
+  const seed=family+'/'+split+'/'+i,[cols,rows]=terrain[i%terrain.length];
   const config={cols,rows,seed,targetScore:1,maxRounds:1,roundSeconds:45,powerups:rules==='powerups'};
   for(const spawnOffset of [0,1]) {
     const g=createGame(config,seats,seed,spawnOffset);
@@ -62,20 +67,26 @@ assert.equal(summary.wins+summary.losses+summary.draws,count*2);
 // 同图换位并非两个独立样本，以地图为单位做确定性 bootstrap（固定次数与抽样种子）。
 let rng=0x923fc004;
 function nextRandom(){rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;}
-const rates=[];
+const rates=[],scoreRates=[];
 for(let b=0;b<5000;b++){
-  let wins=0;
+  let wins=0,points=0;
   for(let i=0;i<count;i++){
     const pos=2*Math.floor(nextRandom()*count);
-    wins+=Number(games[pos].result==='wins')+Number(games[pos+1].result==='wins');
+    for(const game of [games[pos],games[pos+1]]){
+      wins+=Number(game.result==='wins');
+      points+=game.result==='wins'?1:game.result==='draws'?.5:0;
+    }
   }
   rates.push(wins/(count*2));
+  scoreRates.push(points/(count*2));
 }
 rates.sort((a,b)=>a-b);
-function digest(file){return createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex');}
+scoreRates.sort((a,b)=>a-b);
+function digest(file){return createHash('sha256').update(fs.readFileSync(path.resolve(root,file),'utf8').replaceAll('\r\n','\n')).digest('hex');}
 const report={split,rules,maps:count,games:count*2,decisionEveryTicks:STRIDE,deadlineMs:DEADLINE_MS,
-  runtime:process.version,policySHA256:{boss:digest('engine/boss.mjs'),shared:digest('engine/policy.mjs'),baseline:digest('engine/v1/policy.mjs')},
+  runtime:process.version,policySHA256:{boss:digest(path.join(path.dirname(currentFile),'boss.mjs')),shared:digest(currentFile),baseline:digest(baselineFile),baselineBoss:fs.existsSync(path.resolve(root,path.dirname(baselineFile),'boss.mjs'))?digest(path.join(path.dirname(baselineFile),'boss.mjs')):null},seedFamily:family,
   roundSeconds:45,secondsPerTick:1/30,summary,bySpawn:splits,winRate95ByMap:[rates[124],rates[4874]],
+  scoreRate:(summary.wins+.5*summary.draws)/(count*2),scoreRate95ByMap:[scoreRates[124],scoreRates[4874]],
   pickups:[0,1].map(n=>games.reduce((total,g)=>total+g.pickups[n],0)),timeouts,latency:timing.map(latency)};
 console.log(JSON.stringify(report,null,2));
 if(output){

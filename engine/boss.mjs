@@ -30,12 +30,13 @@ function nearbySupply(o,target) {
   const direct=hops(maze,from,to);
   let best=null,least=Infinity;
   for(const item of o.items){
-    if(item.type==='shield' ? o.self.shield : item.type==='rapid' ? o.self.rapid>60 : o.self.weapon)continue;
+    const shield=item.type==='shield';
+    if(shield ? o.self.shield : item.type==='rapid' ? o.self.rapid>60 : o.self.weapon)continue;
     const via=cellOf(maze,item),a=hops(maze,from,via);
-    if(a<0 || a>3)continue;
+    if(a<0 || a>(shield?5:3))continue;
     const detour=a+hops(maze,via,to)-direct;
-    if(detour>2 || (a===3 && detour>0))continue;
-    const cost=a+.9*detour+gap(o.self,item)/maze.cell*.15-(item.type==='shield'?.5:0);
+    if(detour>(shield?4:2) || (!shield && a>=3 && detour>0))continue;
+    const cost=a+.9*detour+gap(o.self,item)/maze.cell*.15-(shield?2:0);
     if(cost<least){best=item;least=cost;}
   }
   return best;
@@ -185,7 +186,10 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
     const value=quality-.10*turn;
     if(value>bestValue){bestValue=value;heading=a;}
   }
-  let aiming=bestValue>.28;
+  // 远处只有擦边机会时沿通道接近目标，避免为了同一条低命中率的炮线原地打转。
+  const aimThreshold=range>120 ? .52 : .28;
+  let aiming=bestValue>aimThreshold;
+  if(!aiming)heading=follow;
   if(!aiming || (range>145 && bestValue<.55)) {
     const item=nearbySupply(o,nearby[0]);
     if(item){heading=bearing(self,pursuit(o,item));aiming=false;}
@@ -202,13 +206,17 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   }
   const delta=wrap(heading-self.angle);
   const enemyGun=nearby[0],gunError=Math.abs(wrap(bearing(enemyGun,self)-enemyGun.angle));
-  const backing=aiming && range<175 && Math.abs(delta)<.65 && gunError<.8 && enemyGun.cooldown<7;
-  const moving={...steer(delta,c),forward:!backing&&Math.abs(delta)<1.1,back:backing,fire:false};
-  const plan=evade(o,moving,.97);
+  const backing=aiming && !self.shield && range<175 && Math.abs(delta)<.65 && gunError<.8 && enemyGun.cooldown<7;
+  // 目标在车后方时，可以先倒车接近，炮塔继续转向。近距离留出车身间距。
+  const reverseToTurn=Math.abs(delta)>2.15 && range>52;
+  const moving={...steer(delta,c),forward:!backing&&Math.abs(delta)<1.1,back:backing||reverseToTurn,fire:false};
+  const plan=evade(o,moving,1.55);
   if(self.cooldown>3)return plan;
   if(self.weapon==='mine') {
     const clear=o.bullets.every(b=>b.kind!=='mine' || b.owner!==self.id || gap(b,self)>25);
-    return {...plan,fire:clear && self.activeMines<self.mineLimit && range<180 && (plan.forward||plan.back)};
+    // 移动中间隔布雷封住来路，最后一枚留给靠近的对手。
+    const deploy=range<180 || self.weaponAmmo>1;
+    return {...plan,fire:clear && self.activeMines<self.mineLimit && deploy && (plan.forward||plan.back)};
   }
   if(self.bulletsInFlight>=self.ammoLimit)return plan;
   // 三帧共享一次动作。模拟第一帧真正可开火的位置，允许转弯、后退或躲弹时同时开火。

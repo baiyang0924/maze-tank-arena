@@ -4,9 +4,9 @@ import {createGame,observe,step,botAction} from '../engine/index.mjs';
 import {botAction as previousBoss} from '../engine/v1/policy.mjs';
 import {firstWall} from '../engine/physics.mjs';
 
-function box(extra=[]) {
-  const width=768,height=384;
-  return {cols:12,rows:6,cell:64,width,height,walls:[
+function box(extra=[],width=768) {
+  const height=384;
+  return {cols:width/64,rows:6,cell:64,width,height,walls:[
     {x1:0,y1:0,x2:width,y2:0},{x1:0,y1:height,x2:width,y2:height},
     {x1:0,y1:0,x2:0,y2:height},{x1:width,y1:0,x2:width,y2:height},...extra]};
 }
@@ -99,4 +99,43 @@ test('顺路护盾有实际拾取，已持盾时同类补给留在地上',()=>{
   const withPickup=observe(g,'p1');withPickup.items=[{type:'shield',id:901,x:64,y:96}];
   const withoutPickup={...withPickup,items:[]};
   assert.deepEqual(botAction(withPickup,'boss'),botAction(withoutPickup,'boss'));
+});
+
+test('远处目标在背后时，转弯的同时倒车接近',()=>{
+  const g=arena({maxBounces:0});
+  const [p,q]=g.tanks;
+  place(p,480,192,0);place(q,160,192,Math.PI);
+  const command=act(g);
+  assert.ok(command.back && (command.left || command.right));
+  const before=Math.hypot(p.x-q.x,p.y-q.y);
+  for(let i=0;i<3;i++)step(g,{p1:command});
+  assert.ok(Math.hypot(p.x-q.x,p.y-q.y)<before-3);
+});
+
+test('首领行进中为来路布雷，远离敌人时保留最后一枚',()=>{
+  const g=arena({powerups:true});
+  const [p,q]=g.tanks;
+  place(p,130,192,0);place(q,550,192,0);
+  p.weapon='mine';p.weaponAmmo=5;
+  const command=act(g);
+  assert.ok(command.fire);step(g,{p1:command});
+  assert.equal(g.bullets[0].kind,'mine');
+  assert.equal(p.weaponAmmo,4);
+  g.bullets=[];p.cooldown=0;p.weaponAmmo=1;
+  assert.equal(act(g).fire,false);
+});
+
+test('背后追来的炮弹比坦克更快，首领连续避弹后仍存活',()=>{
+  const g=arena(),[p,q]=g.tanks;
+  g.maze=box([],512);
+  place(p,200,160,0);place(q,450,160,0);
+  // 只测走位。敌我相隔 250 单位，来弹从我方车尾 30 单位处同向追来。
+  g.bullets.push({id:600,owner:q.id,team:q.team,x:170,y:160,vx:90,vy:0,bounces:0,kind:'shell',life:160});
+  let command;
+  for(let i=0;i<75 && g.phase==='playing';i++){
+    if(i%3===0)command={...act(g),fire:false};
+    step(g,{p1:command});
+  }
+  assert.ok(p.alive);
+  assert.ok(g.bullets[0].x>p.x);
 });

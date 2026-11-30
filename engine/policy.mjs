@@ -182,15 +182,17 @@ function evade(o,plan,horizon) {
 function bossEvade(o,plan,horizon) {
   const segments=predictedThreats(o,horizon),c=o.config;
   const obstacles=[...o.enemies,...o.allies];
+  // 屏幕上已出现的弹体看完整预测窗口，尚未发射的炮口只计入近距离威胁。
+  const gunRange=c.bulletSpeed*Math.min(horizon,1.1)+35;
   for(const enemy of o.enemies) {
     const range=dist(enemy,o.self);
-    if(range>c.bulletSpeed*horizon+35 || enemy.bulletsInFlight>=enemy.ammoLimit)continue;
+    if(range>gunRange || enemy.bulletsInFlight>=enemy.ammoLimit)continue;
     const direct=angleTo(enemy,o.self), bearingError=wrap(direct-enemy.angle);
     const ready=Math.max(0,enemy.cooldown-1)/TICK_RATE;
     // 对已公开的炮口朝向作两个有界假设：立即发射，或在可行转向后对准当前我方位置。
     // 这些尚未存在的子弹权重较低，真正的来弹仍然优先。
-    const rays=[[enemy.angle,ready,.31]];
-    if(Math.abs(bearingError)<1.2)rays.push([direct,Math.max(ready,Math.abs(bearingError)/c.turnSpeed),.275]);
+    const rays=[[enemy.angle,ready,.19]];
+    if(Math.abs(bearingError)<1.2)rays.push([direct,Math.max(ready,Math.abs(bearingError)/c.turnSpeed),.15]);
     for(const [angle,delay,weight] of rays) {
       if(delay>=horizon)continue;
       const shot={x:enemy.x,y:enemy.y,vx:Math.cos(angle)*c.bulletSpeed,vy:Math.sin(angle)*c.bulletSpeed,bounces:0};
@@ -206,7 +208,7 @@ function bossEvade(o,plan,horizon) {
   if(bestRisk<1)return best;
   const candidates=[plan,...escapeOptions];
   for(const option of candidates) {
-    const pose={...o.self}, fork=.22;
+    const pose={...o.self}, fork=.35;
     const near=rollMotion(o,segments,option,0,fork,pose,obstacles);
     const deviation=Number(plan.forward!==option.forward)+Number(plan.back!==option.back)+
       Number(plan.left!==option.left)+Number(plan.right!==option.right);

@@ -1,0 +1,5461 @@
+{
+  "history-classic": {
+    "split": "test",
+    "rules": "classic",
+    "maps": 64,
+    "games": 128,
+    "decisionEveryTicks": 3,
+    "deadlineMs": 80,
+    "runtime": "v24.21.0",
+    "policySHA256": {
+      "boss": "652c2911d13a29dfd5b5a92ca2759dbbb555323c528342f964cb54463197fba6",
+      "shared": "26e85938a9388b47a7c8e93c48651df98d543a222f0c22c3866d49166f387c0c",
+      "baseline": "acf07f7f6f7e4544e4d7516b8a60fdaa30d8e32a06fe542c134aeb35798bfef1",
+      "baselineBoss": "129f203b943216effada24d3ee92e333d1c9ca8c9255d00e67b237af054ce31e"
+    },
+    "seedFamily": "boss15-audit",
+    "roundSeconds": 45,
+    "secondsPerTick": 0.03333333333333333,
+    "summary": {
+      "wins": 46,
+      "losses": 50,
+      "draws": 32,
+      "newShots": 2102,
+      "oldShots": 2258,
+      "newSuicides": 16,
+      "oldSuicides": 20
+    },
+    "bySpawn": [
+      {
+        "spawnOffset": 0,
+        "wins": 17,
+        "losses": 25,
+        "draws": 22
+      },
+      {
+        "spawnOffset": 1,
+        "wins": 29,
+        "losses": 25,
+        "draws": 10
+      }
+    ],
+    "winRate95ByMap": [
+      0.2890625,
+      0.4296875
+    ],
+    "pickups": [
+      0,
+      0
+    ],
+    "timeouts": [
+      0,
+      0
+    ],
+    "latency": [
+      {
+        "decisions": 34072,
+        "meanMs": 0.28510792733035745,
+        "p95Ms": 0.6257999999997992,
+        "maxMs": 3.4129000000000005
+      },
+      {
+        "decisions": 34072,
+        "meanMs": 0.2256458294200577,
+        "p95Ms": 0.5409999999992579,
+        "maxMs": 2.713099999999997
+      }
+    ],
+    "matches": [
+      {
+        "seed": "boss15-audit/test/0",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 150,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          1,
+          0
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/0",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1117,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          26,
+          25
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/1",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 362,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/1",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 240,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/2",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          32,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/2",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 824,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          22,
+          20
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/3",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 489,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/3",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1046,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          17
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/4",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 519,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/4",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 492,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/5",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/5",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 257,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/6",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1042,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          22,
+          23
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/6",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1196,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          26,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/7",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 601,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/7",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1187,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          26,
+          22
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/8",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 686,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          19
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/8",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1250,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          23,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/9",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          32,
+          35
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/9",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 214,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/10",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1194,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          23,
+          27
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/10",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 184,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          3
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/11",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 382,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          7,
+          8
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/11",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 389,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          7
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/12",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 90,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          0,
+          1
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/12",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 311,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          6,
+          7
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/13",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1185,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          23
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/13",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 775,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          11
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/14",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 237,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/14",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 212,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          2,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/15",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/15",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/16",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 475,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          11,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/16",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 138,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/17",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/17",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 795,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          18
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/18",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/18",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/19",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 704,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          12,
+          13
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/19",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 875,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/20",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 224,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          6,
+          7
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/20",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 374,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          10
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/21",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          23
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/21",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 682,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          12,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/22",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 633,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/22",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 276,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/23",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/23",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          27
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/24",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 372,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          8
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/24",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 466,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          9
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/25",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 106,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          2,
+          2
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/25",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 86,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          2,
+          3
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/26",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 631,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/26",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 270,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/27",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 731,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/27",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 643,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          11
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/28",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/28",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 967,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          20,
+          18
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/29",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/29",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 460,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          9
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/30",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          26,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/30",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 736,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          19,
+          17
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/31",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 778,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          9,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/31",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1017,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          13
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/32",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 674,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          17
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/32",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1300,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          32,
+          30
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/33",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 312,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          8
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/33",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          32,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/34",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/34",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 320,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          1,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/35",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1019,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          19,
+          25
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/35",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 883,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/36",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 367,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          9
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/36",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 802,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          19,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/37",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          33,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/37",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 707,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          18
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/38",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 73,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          0,
+          2
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/38",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1335,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          25,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/39",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/39",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/40",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1076,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          22,
+          28
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/40",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 144,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/41",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1241,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/41",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 761,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          17,
+          17
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/42",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/42",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/43",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/43",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1137,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          25,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/44",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 222,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          6
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/44",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 695,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          17,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/45",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          34,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/45",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/46",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 460,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          9,
+          9
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/46",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 526,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/47",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 869,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          18
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/47",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1041,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          17,
+          22
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/48",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 185,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          4
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/48",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 152,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          4
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/49",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/49",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          33,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/50",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 837,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          20,
+          20
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/50",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          23,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/51",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1324,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          24,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/51",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 314,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/52",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 241,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          6
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/52",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 302,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          7,
+          6
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/53",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 221,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/53",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 245,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/54",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          32,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/54",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 459,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          9,
+          9
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/55",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 465,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          11,
+          11
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/55",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1097,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/56",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          33,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/56",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 478,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          11,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/57",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 278,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/57",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 399,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          6,
+          7
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/58",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/58",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 784,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/59",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1135,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          25,
+          25
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/59",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/60",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1026,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          22,
+          25
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/60",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 803,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/61",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 969,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          21,
+          22
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/61",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 829,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          20
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/62",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 184,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/62",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 253,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          6
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/63",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/63",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 902,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "history-powerups": {
+    "split": "test",
+    "rules": "powerups",
+    "maps": 64,
+    "games": 128,
+    "decisionEveryTicks": 3,
+    "deadlineMs": 80,
+    "runtime": "v24.21.0",
+    "policySHA256": {
+      "boss": "652c2911d13a29dfd5b5a92ca2759dbbb555323c528342f964cb54463197fba6",
+      "shared": "26e85938a9388b47a7c8e93c48651df98d543a222f0c22c3866d49166f387c0c",
+      "baseline": "acf07f7f6f7e4544e4d7516b8a60fdaa30d8e32a06fe542c134aeb35798bfef1",
+      "baselineBoss": "129f203b943216effada24d3ee92e333d1c9ca8c9255d00e67b237af054ce31e"
+    },
+    "seedFamily": "boss15-audit",
+    "roundSeconds": 45,
+    "secondsPerTick": 0.03333333333333333,
+    "summary": {
+      "wins": 54,
+      "losses": 44,
+      "draws": 30,
+      "newShots": 1986,
+      "oldShots": 2148,
+      "newSuicides": 12,
+      "oldSuicides": 17
+    },
+    "bySpawn": [
+      {
+        "spawnOffset": 0,
+        "wins": 28,
+        "losses": 22,
+        "draws": 14
+      },
+      {
+        "spawnOffset": 1,
+        "wins": 26,
+        "losses": 22,
+        "draws": 16
+      }
+    ],
+    "winRate95ByMap": [
+      0.3515625,
+      0.5
+    ],
+    "pickups": [
+      50,
+      57
+    ],
+    "timeouts": [
+      0,
+      0
+    ],
+    "latency": [
+      {
+        "decisions": 32591,
+        "meanMs": 0.28174543585652795,
+        "p95Ms": 0.6156000000009954,
+        "maxMs": 3.428199999999997
+      },
+      {
+        "decisions": 32591,
+        "meanMs": 0.22097629713724584,
+        "p95Ms": 0.5223999999980151,
+        "maxMs": 2.6636999999999986
+      }
+    ],
+    "matches": [
+      {
+        "seed": "boss15-audit/test/0",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 150,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          1,
+          0
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/0",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 851,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          18,
+          20
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/1",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 362,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/1",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 240,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/2",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          2,
+          2
+        ],
+        "shots": [
+          27,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/2",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          28,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/3",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 489,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/3",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1046,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          18,
+          17
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/4",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 685,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          16,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/4",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1020,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          18,
+          21
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/5",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1059,
+        "pickups": [
+          0,
+          3
+        ],
+        "shots": [
+          17,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/5",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 257,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/6",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 408,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          7,
+          8
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/6",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          2
+        ],
+        "shots": [
+          31,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/7",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 601,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/7",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1187,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          26,
+          22
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/8",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 381,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          6,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/8",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 479,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          12,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/9",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1130,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          26,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/9",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          28,
+          36
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/10",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 836,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          15,
+          19
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/10",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 184,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          3
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/11",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 382,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          7,
+          8
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/11",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 389,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          7
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/12",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 90,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          0,
+          1
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/12",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 311,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          6,
+          7
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/13",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1088,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          20,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/13",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 603,
+        "pickups": [
+          1,
+          2
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/14",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 379,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          10,
+          10
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/14",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1059,
+        "pickups": [
+          2,
+          1
+        ],
+        "shots": [
+          25,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/15",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          31,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/15",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          27,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/16",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 475,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          11,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/16",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 138,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/17",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/17",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 795,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          18
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/18",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 763,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          17,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/18",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 179,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/19",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 704,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          12,
+          13
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/19",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 875,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          18,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/20",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 450,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          13,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/20",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 448,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          8,
+          11
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/21",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          28,
+          23
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/21",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          23,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/22",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 591,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/22",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 276,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/23",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/23",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          28,
+          27
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/24",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 666,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          12,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/24",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 890,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          20,
+          20
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/25",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 106,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          2,
+          2
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/25",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 86,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          2,
+          3
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/26",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 858,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          19,
+          20
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/26",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 270,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/27",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 731,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          14
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/27",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 643,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          8,
+          11
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/28",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1336,
+        "pickups": [
+          2,
+          4
+        ],
+        "shots": [
+          23,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/28",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 513,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          11,
+          7
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/29",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 308,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          7,
+          7
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/29",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          31,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/30",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 551,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          9,
+          13
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/30",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 645,
+        "pickups": [
+          0,
+          2
+        ],
+        "shots": [
+          15,
+          15
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/31",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1004,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          10,
+          15
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/31",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1095,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          17,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/32",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          2,
+          3
+        ],
+        "shots": [
+          31,
+          36
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/32",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 498,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          11,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/33",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 312,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          10,
+          8
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/33",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          30,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/34",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          29
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/34",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 320,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          1,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/35",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 456,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          9,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/35",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          26,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/36",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1170,
+        "pickups": [
+          1,
+          2
+        ],
+        "shots": [
+          25,
+          28
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/36",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 982,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          17,
+          22
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/37",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 254,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/37",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 256,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/38",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 73,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          0,
+          2
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/38",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 949,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          17,
+          20
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/39",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/39",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1097,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          22,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/40",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          32,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/40",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 144,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/41",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 980,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          21,
+          24
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/41",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 942,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          20,
+          22
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/42",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 1292,
+        "pickups": [
+          1,
+          2
+        ],
+        "shots": [
+          33,
+          37
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/42",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          35,
+          35
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/43",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          29,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/43",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 1137,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          25,
+          26
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/44",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          2,
+          0
+        ],
+        "shots": [
+          29,
+          34
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/44",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          2
+        ],
+        "shots": [
+          30,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/45",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          34,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/45",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          31,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/46",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 799,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          19,
+          19
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/46",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 526,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/47",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 869,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          15,
+          18
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/47",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 1041,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          17,
+          22
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/48",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 185,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          4
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/48",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 152,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          4
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/49",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          30,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/49",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          33,
+          33
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/50",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 876,
+        "pickups": [
+          0,
+          2
+        ],
+        "shots": [
+          17,
+          21
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/50",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 894,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          14,
+          21
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/51",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 1324,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          24,
+          30
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/51",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 314,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/52",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 241,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          6
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/52",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          31,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/53",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 221,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/53",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 245,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/54",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 432,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          10,
+          8
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/54",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 135,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          1,
+          1
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/55",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          33,
+          31
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/55",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 336,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          9,
+          7
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/56",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 424,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          8,
+          9
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/56",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 478,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          11,
+          10
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/57",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 278,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          5,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/57",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 399,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          6,
+          7
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/58",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 494,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          11,
+          12
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/58",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 264,
+        "pickups": [
+          1,
+          0
+        ],
+        "shots": [
+          4,
+          4
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/59",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 368,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          7,
+          6
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/59",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          34,
+          32
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/60",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 661,
+        "pickups": [
+          0,
+          1
+        ],
+        "shots": [
+          14,
+          16
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/60",
+        "cols": 6,
+        "rows": 5,
+        "spawnOffset": 1,
+        "result": "losses",
+        "ticks": 562,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          13
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/61",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 969,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          21,
+          22
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/61",
+        "cols": 10,
+        "rows": 7,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 829,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          14,
+          20
+        ],
+        "suicides": [
+          0,
+          1
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/62",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 0,
+        "result": "losses",
+        "ticks": 184,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          3,
+          5
+        ],
+        "suicides": [
+          1,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/62",
+        "cols": 8,
+        "rows": 6,
+        "spawnOffset": 1,
+        "result": "wins",
+        "ticks": 253,
+        "pickups": [
+          0,
+          0
+        ],
+        "shots": [
+          4,
+          6
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/63",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 0,
+        "result": "wins",
+        "ticks": 509,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          6,
+          5
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      },
+      {
+        "seed": "boss15-audit/test/63",
+        "cols": 12,
+        "rows": 8,
+        "spawnOffset": 1,
+        "result": "draws",
+        "ticks": 1350,
+        "pickups": [
+          1,
+          1
+        ],
+        "shots": [
+          29,
+          28
+        ],
+        "suicides": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "dev-O": {
+    "split": "train",
+    "rules": "classic",
+    "maps": 48,
+    "games": 96,
+    "decisionEveryTicks": 3,
+    "deadlineMs": 80,
+    "runtime": "v24.21.0",
+    "policySHA256": {
+      "boss": "fb7655ffb197292d645f79d8502d6b845a263715636e24e561bc0cf74d796861",
+      "shared": "128b609cce872908739ff8834c5acd2d7e414ee433c34c103fd261bfb7363626",
+      "baseline": "26e85938a9388b47a7c8e93c48651df98d543a222f0c22c3866d49166f387c0c",
+      "baselineBoss": "652c2911d13a29dfd5b5a92ca2759dbbb555323c528342f964cb54463197fba6"
+    },
+    "seedFamily": "arena-boss15",
+    "roundSeconds": 45,
+    "secondsPerTick": 0.03333333333333333,
+    "summary": {
+      "wins": 42,
+      "losses": 18,
+      "draws": 36,
+      "newShots": 1750,
+      "oldShots": 1937,
+      "newSuicides": 9,
+      "oldSuicides": 21
+    },
+    "bySpawn": [
+      {
+        "spawnOffset": 0,
+        "wins": 22,
+        "losses": 11,
+        "draws": 15
+      },
+      {
+        "spawnOffset": 1,
+        "wins": 20,
+        "losses": 7,
+        "draws": 21
+      }
+    ],
+    "winRate95ByMap": [
+      0.34375,
+      0.5416666666666666
+    ],
+    "pickups": [
+      0,
+      0
+    ],
+    "timeouts": [
+      0,
+      0
+    ],
+    "latency": [
+      {
+        "decisions": 29271,
+        "meanMs": 0.44249502579344957,
+        "p95Ms": 1.0650000000005093,
+        "maxMs": 4.255500000000211
+      },
+      {
+        "decisions": 29271,
+        "meanMs": 0.3347174678009025,
+        "p95Ms": 0.7384000000001834,
+        "maxMs": 6.142100000000937
+      }
+    ]
+  },
+  "validation-R-classic": {
+    "split": "train",
+    "rules": "classic",
+    "maps": 80,
+    "games": 160,
+    "decisionEveryTicks": 3,
+    "deadlineMs": 80,
+    "runtime": "v24.21.0",
+    "policySHA256": {
+      "boss": "fb7655ffb197292d645f79d8502d6b845a263715636e24e561bc0cf74d796861",
+      "shared": "30fdcb0ffc43ded3a9e3ae82f4570e354eb9d69d4f814f72d5b7464f8a650c1c",
+      "baseline": "26e85938a9388b47a7c8e93c48651df98d543a222f0c22c3866d49166f387c0c",
+      "baselineBoss": "652c2911d13a29dfd5b5a92ca2759dbbb555323c528342f964cb54463197fba6"
+    },
+    "seedFamily": "arena-boss15-confirm",
+    "roundSeconds": 45,
+    "secondsPerTick": 0.03333333333333333,
+    "summary": {
+      "wins": 65,
+      "losses": 42,
+      "draws": 53,
+      "newShots": 2835,
+      "oldShots": 3134,
+      "newSuicides": 18,
+      "oldSuicides": 25
+    },
+    "bySpawn": [
+      {
+        "spawnOffset": 0,
+        "wins": 34,
+        "losses": 20,
+        "draws": 26
+      },
+      {
+        "spawnOffset": 1,
+        "wins": 31,
+        "losses": 22,
+        "draws": 27
+      }
+    ],
+    "winRate95ByMap": [
+      0.33125,
+      0.4875
+    ],
+    "pickups": [
+      0,
+      0
+    ],
+    "timeouts": [
+      0,
+      0
+    ],
+    "latency": [
+      {
+        "decisions": 48368,
+        "meanMs": 0.45181071576248094,
+        "p95Ms": 1.1120999999984633,
+        "maxMs": 8.243099999999686
+      },
+      {
+        "decisions": 48368,
+        "meanMs": 0.3413881285147236,
+        "p95Ms": 0.7533000000003085,
+        "maxMs": 7.365700000000061
+      }
+    ]
+  },
+  "validation-T-powerups": {
+    "split": "train",
+    "rules": "powerups",
+    "maps": 80,
+    "games": 160,
+    "decisionEveryTicks": 3,
+    "deadlineMs": 80,
+    "runtime": "v24.21.0",
+    "policySHA256": {
+      "boss": "2e7076d20e764864c9f61d695645f119b9427e10c9aa1a764c62c32e4bf34459",
+      "shared": "30fdcb0ffc43ded3a9e3ae82f4570e354eb9d69d4f814f72d5b7464f8a650c1c",
+      "baseline": "26e85938a9388b47a7c8e93c48651df98d543a222f0c22c3866d49166f387c0c",
+      "baselineBoss": "652c2911d13a29dfd5b5a92ca2759dbbb555323c528342f964cb54463197fba6"
+    },
+    "seedFamily": "arena-boss15-confirm",
+    "roundSeconds": 45,
+    "secondsPerTick": 0.03333333333333333,
+    "summary": {
+      "wins": 73,
+      "losses": 41,
+      "draws": 46,
+      "newShots": 2738,
+      "oldShots": 3067,
+      "newSuicides": 11,
+      "oldSuicides": 25
+    },
+    "bySpawn": [
+      {
+        "spawnOffset": 0,
+        "wins": 35,
+        "losses": 20,
+        "draws": 25
+      },
+      {
+        "spawnOffset": 1,
+        "wins": 38,
+        "losses": 21,
+        "draws": 21
+      }
+    ],
+    "winRate95ByMap": [
+      0.3875,
+      0.53125
+    ],
+    "pickups": [
+      84,
+      62
+    ],
+    "timeouts": [
+      0,
+      0
+    ],
+    "latency": [
+      {
+        "decisions": 47437,
+        "meanMs": 0.46392445770178775,
+        "p95Ms": 1.1409000000021479,
+        "maxMs": 3.914200000000001
+      },
+      {
+        "decisions": 47437,
+        "meanMs": 0.3515455467251184,
+        "p95Ms": 0.7731999999959953,
+        "maxMs": 3.8888999999999996
+      }
+    ]
+  }
+}
