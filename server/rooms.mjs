@@ -7,6 +7,7 @@ import {recording,advance} from './records.mjs';
 const GRACE=60000;
 const COUNTDOWN=90;
 const humanRound = r => r.seats.some(s=>s.type==='local' || s.type==='remote') ? COUNTDOWN : 0;
+const opposite={forward:'back',back:'forward',left:'right',right:'left'};
 function configFor(raw={}) {
   return normalizeConfig({seed:randomInt(0,0xffffffff),...raw});
 }
@@ -102,7 +103,20 @@ export class Rooms {
       if (r.phase!=='playing') return;
       check(Number.isSafeInteger(msg.seq) && msg.seq>=0,'动作序号无效');
       if (msg.seq<=(p.seq.get(msg.seatId)??-1)) return;
-      r.inputs[msg.seatId]=cleanAction(msg.action);p.seq.set(msg.seatId,msg.seq);
+      const id=msg.seatId,keys=cleanAction(msg.action);
+      if(msg.reset===true) {
+        check(Object.keys(keys).length===0,'松开全部按键时动作应为空');
+        delete r.pendingPresses[id];
+      } else if(!r.countdownTicks && r.game.phase==='playing' && r.game.tanks.some(t=>t.id===id && t.alive)) {
+        // 两个相邻物理帧之间完成的点击保留一个采样；已经采到的长按在松键后立即停止。
+        const edges=r.pendingPresses[id]??={};
+        for(const key of Object.keys(keys)) {
+          if(!r.inputs[id]?.[key]) edges[key]=true;
+          if(opposite[key] && !keys[opposite[key]]) delete edges[opposite[key]];
+        }
+      }
+      r.inputs[id]=keys;p.seq.set(id,msg.seq);
+      r.inputChanged=true;
       return;
     }
     if (msg.type==='ready') {
@@ -157,7 +171,7 @@ export class Rooms {
     if (r.game) this.broadcast(r,this.state(r));
   }
   cancel(r) {
-    r.generation++;r.busy=false;r.inputs={};r.held={};
+    r.generation++;r.busy=false;r.inputs={};r.held={};r.pendingPresses={};r.inputChanged=false;
     for(const m of r.members) m.pending?.finish();
   }
   freeze(r) {this.cancel(r);r.phase='paused';}
@@ -190,11 +204,14 @@ export class Rooms {
         r.held=chosen;
       }
       const actions={...r.held,...r.inputs};
+      for(const [id,pressed] of Object.entries(r.pendingPresses)) actions[id]={...pressed,...r.inputs[id]};
+      r.pendingPresses={};
       for(const s of r.seats) if(s.type==='algorithm' && !r.peers.get(s.id)?.ws) actions[s.id]={};
       const round=game.round;
       advance(game,r.rec,actions);
       if(game.round!==round) {r.countdownTicks=humanRound(r);r.held={};}
-      if (game.tick%2===0 || game.events?.length || game.phase==='finished') this.broadcast(r,this.state(r));
+      if (r.inputChanged || game.tick%2===0 || game.events?.length || game.phase==='finished') this.broadcast(r,this.state(r));
+      r.inputChanged=false;
       if(game.phase==='finished') {
         r.phase='finished';
         this.store.save(r.rec,game,r.stats,r.code);
@@ -222,7 +239,11 @@ export class Rooms {
     if(!p) return;
     this.clients.delete(ws);p.ws=null;p.since=Date.now();
     const r=p.room;
-    for(const id of p.ids) {delete r.inputs[id];if(r.held) delete r.held[id];}
+    for(const id of p.ids) {
+      delete r.inputs[id];
+      if(r.held) delete r.held[id];
+      if(r.pendingPresses) delete r.pendingPresses[id];
+    }
     if(p.role==='algorithm') {
       if(r.phase==='playing' && r.stats) r.stats[p.ids[0]].disconnects++;
       p.pending?.finish();
