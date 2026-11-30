@@ -74,6 +74,9 @@ let roomError = '',
   lastActions = new Map(),
   displayedTick = -1;
 const sound = new BattleSound();
+const aimPreference = 'ricochet.aimAssist.v1';
+let aimAssist = false;
+try { aimAssist = localStorage.getItem(aimPreference) === 'on'; } catch {}
 for(const gesture of ['pointerdown','keydown','click']) document.addEventListener(gesture,()=>sound.unlock(),{capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.silence();});
 const motion = new LiveMotion(), changedSeats = new Set();
@@ -582,11 +585,22 @@ function showRoom() {
       })
     );
 }
-function cameraShortcut() {
+function displayShortcut(letter, fallback) {
   const bindings = view === 'game' ? keys.slice(0, localOwners().length) : [];
   const inUse = code => bindings.some(row => Object.values(row).includes(code));
-  if (!inUse('KeyV')) return 'V';
-  return inUse('F8') ? 'Shift+F8' : 'F8';
+  if (!inUse('Key' + letter)) return letter;
+  return inUse(fallback) ? 'Shift+' + fallback : fallback;
+}
+function updateAimButton() {
+  const control = document.querySelector('[data-act="aim-toggle"]');
+  if (!control) return;
+  control.hidden = !info.features?.shellGuides;
+  const shortcut = displayShortcut('G', 'F9');
+  control.setAttribute('aria-keyshortcuts', shortcut);
+  control.setAttribute('aria-pressed', String(aimAssist));
+  control.title = '按 ' + shortcut + ' 开关本机坦克的反弹瞄准线';
+  control.querySelector('span').textContent = '瞄准线' + (aimAssist ? '开' : '关');
+  control.querySelector('kbd').textContent = shortcut;
 }
 function showGame() {
   if (!room) return;
@@ -598,7 +612,7 @@ function showGame() {
     (player?.role === 'spectator' ? 'SPECTATOR' : 'LIVE MATCH') +
     ' / ' +
     esc(room.code) +
-    '</div><h1>迷宫战场</h1></div><div class="row">' + viewSwitch(cameraShortcut()) +
+    '</div><h1>迷宫战场</h1></div><div class="row">' + viewSwitch(displayShortcut('V', 'F8')) +
     '<button type="button" class="btn fullscreen-button" data-act="fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span> <span>全屏</span></button>'+
     button('stats', '对局统计', 'stats') +
     button('items', '道具图鉴', 'layers') +
@@ -614,6 +628,7 @@ function showGame() {
         button('lobby', '返回房间大厅', 'enter')
       : '') +
     '<button type="button" class="btn sound-toggle" data-act="sound" aria-pressed="'+!sound.muted+'">音效'+(sound.muted?'关':'开')+'</button>'+
+    (localOwners().length ? '<button type="button" class="btn aim-toggle" data-act="aim-toggle" aria-label="反弹瞄准线"><span></span><kbd aria-hidden="true"></kbd></button>' : '') +
     button('game-keys', '操控设置', 'keys') +
     '</div><div class="touch-pad">' +
     (localOwners().length
@@ -636,6 +651,7 @@ function showGame() {
     roomRules(room.config) +
     '</section></aside></div>';
   displayedTick = -1;
+  updateAimButton();
   drawLive(true);
 }
 const clock = (t) => {
@@ -657,6 +673,10 @@ function resetLiveMotion(keepSound = false) {
 }
 function paintBoard(canvas, frame, roles, names, owners, instant = false) {
   const camera = cameraSettings(frame, owners, instant);
+  if (aimAssist && info.features?.shellGuides && owners.length && view === 'game') {
+    camera.aimAssist = true;
+    camera.rules = room.config;
+  }
   const tank = camera.focusId && frame.tanks.find(t => t.id === camera.focusId);
   const perspective = camera.mode === 'chase' ? '2.5D 跟车' + (tank ? ' · ' + tank.name : '') : '2D 全图';
   const description = (canvas.id === 'game-board' ? '实时对局' : '比赛回放') + ' · ' + perspective;
@@ -892,7 +912,8 @@ function refreshKeys() {
 }
 function storeKeys() {
   const control = document.querySelector('.camera-switch');
-  if (control) control.outerHTML = viewSwitch(cameraShortcut());
+  if (control) control.outerHTML = viewSwitch(displayShortcut('V', 'F8'));
+  updateAimButton();
   try {
     localStorage.setItem('ricochet.keys.v1', JSON.stringify(keys));
   } catch {
@@ -1021,7 +1042,7 @@ async function startReplay(id) {
   });
   main.innerHTML =
     '<div class="page-heading"><div><div class="eyebrow">MATCH REPLAY</div><h1>比赛回放</h1></div><div class="row">' +
-    viewSwitch(cameraShortcut()) + button('history', '战绩档案', 'archive') +
+    viewSwitch(displayShortcut('V', 'F8')) + button('history', '战绩档案', 'archive') +
     button('home', room ? '返回房间' : '返回大厅', 'enter') +
     '</div></div><div class="game-layout"><section><div class="board-wrap"><canvas id="replay-board" class="game-board" aria-label="比赛录像画面"></canvas></div><div class="replay-bar">' +
     button('replay-play', '播放', 'play', 'primary') +
@@ -1190,12 +1211,15 @@ function keyDown(e) {
   }
   if (modal.open || e.defaultPrevented || e.isComposing || e.target.isContentEditable ||
       e.target.closest?.('textarea, select, input:not([type="range"])')) return;
-  if ((view === 'game' || view === 'replay') && (e.code === 'KeyV' || e.code === 'F8') &&
-      !e.ctrlKey && !e.altKey && !e.metaKey) {
-    const chord = (e.shiftKey ? 'Shift+' : '') + (e.code === 'KeyV' ? 'V' : 'F8');
-    if (chord === cameraShortcut()) {
+  if ((view === 'game' || view === 'replay') && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    const chord = (e.shiftKey ? 'Shift+' : '') + e.code.replace(/^Key/, '');
+    let action;
+    if ((e.code === 'KeyV' || e.code === 'F8') && chord === displayShortcut('V', 'F8')) action = 'camera-toggle';
+    if ((e.code === 'KeyG' || e.code === 'F9') && view === 'game' && info.features?.shellGuides && localOwners().length &&
+        chord === displayShortcut('G', 'F9')) action = 'aim-toggle';
+    if (action) {
       e.preventDefault();
-      if (!e.repeat) void handle('camera-toggle');
+      if (!e.repeat) void handle(action);
       return;
     }
   }
@@ -1278,6 +1302,13 @@ function go(target) {
   }
 }
 async function handle(action, e) {
+  if (action === 'aim-toggle' && view === 'game' && info.features?.shellGuides && localOwners().length) {
+    aimAssist = !aimAssist;
+    try { localStorage.setItem(aimPreference, aimAssist ? 'on' : 'off'); } catch {}
+    updateAimButton();
+    drawLive(true);
+    return;
+  }
   if(action==='camera-top'||action==='camera-chase'||action==='camera-focus'||action==='camera-toggle') {
     const saved=view==='replay';
     const current=saved?replay?.state:state;
@@ -1574,5 +1605,7 @@ connect();
 json('/api/info')
   .then((data) => {
     info = {...info, ...data};
+    updateAimButton();
+    if (view === 'game' && aimAssist) drawLive(true);
   })
   .catch(() => {});

@@ -21,7 +21,7 @@ async function client(){
 try{
   const [host,guest]=await Promise.all([client(),client()]);
   host.send({type:'create',seats:[{id:'p1',name:'甲',type:'local'},{id:'p2',name:'乙',type:'remote'}],
-    config:{seed:0,cols:4,rows:4,roundSeconds:15,maxRounds:1,targetScore:1,bulletSpeed:580,selfDamage:false}});
+    config:{seed:6,cols:4,rows:4,roundSeconds:15,maxRounds:1,targetScore:1,bulletSpeed:580,selfDamage:false}});
   const {code}=await host.take(m=>m.type==='welcome');
   guest.send({type:'join',code,role:'player'});await guest.take(m=>m.type==='welcome');
   guest.send({type:'ready',value:true});await host.take(m=>m.type==='room' && m.room.seats[1].ready);

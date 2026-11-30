@@ -11,6 +11,7 @@ import {RecordStore} from './records.mjs';
 import {DEFAULT_CONFIG} from '../engine/index.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
+const browserPhysics = new Set(['/engine/shot-path.mjs','/engine/physics.mjs','/engine/maze.mjs']);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'};
 function addresses(port) {
   return Object.entries(os.networkInterfaces()).sort(([a],[b])=>Number(/wlan|wi-fi/i.test(b))-Number(/wlan|wi-fi/i.test(a)))
@@ -29,7 +30,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     try {
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
-      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.5.0',defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
+      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.6.0',features:{shellGuides:true},defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
       if(route.startsWith('/api/')) store.refresh();
       if(route==='/api/records' || route==='/api/leaderboard') {
         const records=sharedRoom?store.index.filter(r=>sharedRoom.records.has(r.id)):store.index;
@@ -47,8 +48,9 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
         const id=route.slice(13),entry=store.get(id);
         return reply(res,entry?200:404,entry?.rec??{message:'未找到对局'},{'Content-Disposition':'attachment; filename="arena-match.json"'});
       }
-      const file=path.resolve(web,'.'+(route==='/'?'/index.html':route));
-      if(!file.startsWith(web+path.sep)||!mime[path.extname(file)]||!fs.existsSync(file)||!fs.statSync(file).isFile()) return reply(res,404,{message:'未找到页面'});
+      const base=browserPhysics.has(route)?path.resolve(root):web;
+      const file=path.resolve(base,'.'+(route==='/'?'/index.html':route));
+      if(!file.startsWith(base+path.sep)||!mime[path.extname(file)]||!fs.existsSync(file)||!fs.statSync(file).isFile()) return reply(res,404,{message:'未找到页面'});
       res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
       if(req.method==='HEAD') return res.end();
       fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
