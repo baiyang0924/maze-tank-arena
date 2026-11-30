@@ -1,3 +1,4 @@
+import {viewSwitch,focusButton,setCameraMode,cameraSettings,nextFocus,resetFocus,showFocus} from './view-mode.js';
 import {BattleSound} from './sound.js';
 import {icon, hydrateIcons} from './icons.js';
 import {
@@ -76,7 +77,7 @@ const sound = new BattleSound();
 for(const gesture of ['pointerdown','keydown','click']) document.addEventListener(gesture,()=>sound.unlock(),{capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.silence();});
 const motion = new LiveMotion(), changedSeats = new Set();
-let animation = 0, liveRoles;
+let animation = 0, liveRoles, finalEffectsAt = 0;
 let effectFeed = [],
   rapidShots = new Map(),
   announceUntil = -1;
@@ -195,7 +196,7 @@ function connect() {
       saveSession({code: m.code, token: m.token});
       roomError = '';
       if (modal.open) modal.close();
-      if (!same) lastSaved = null;
+      if (!same) {lastSaved=null;resetFocus();}
       return;
     }
     if (m.type === 'room') {
@@ -207,7 +208,7 @@ function connect() {
       if (oldPhase === 'finished' && room.phase !== 'finished') lastSaved = null;
       if (oldPhase !== room.phase || oldCode !== room.code) {
         clearInput();
-        resetLiveMotion();
+        resetLiveMotion(oldCode === room.code && room.phase === 'finished');
       }
       if (['home', 'room', 'game', ''].includes(view)) {
         if (room.phase === 'lobby') showRoom();
@@ -221,8 +222,9 @@ function connect() {
       return;
     }
     if (m.type === 'state') {
-      sound.update(state,m.state,view==='game' && room?.phase!=='paused');
+      sound.update(state,m.state,view==='game' && room?.phase!=='paused' && !document.hidden,cameraSettings(m.state,localOwners()));
       captureFeedback(m.state);
+      if (m.state.phase === 'finished' && state?.phase !== 'finished') finalEffectsAt = performance.now();
       state = m.state;
       if (view === 'game') {
         motion.accept(state, performance.now(), connected && room?.phase === 'playing' && !document.hidden, changedSeats);
@@ -286,6 +288,7 @@ function clearRoom() {
 }
 function setView(next) {
   if(view==='game' && next!=='game')void fullscreen.exit();
+  if(next!==view && (next==='game'||next==='replay'))resetFocus();
   if (view === 'game' && next !== 'game') {
     releaseInputs();
     resetLiveMotion();
@@ -589,7 +592,7 @@ function showGame() {
     (player?.role === 'spectator' ? 'SPECTATOR' : 'LIVE MATCH') +
     ' / ' +
     esc(room.code) +
-    '</div><h1>迷宫战场</h1></div><div class="row">' +
+    '</div><h1>迷宫战场</h1></div><div class="row">' + viewSwitch() +
     '<button type="button" class="btn fullscreen-button" data-act="fullscreen" aria-pressed="false"><span aria-hidden="true">⛶</span> <span>全屏</span></button>'+
     button('stats', '对局统计', 'stats') +
     button('items', '道具图鉴', 'layers') +
@@ -619,7 +622,7 @@ function showGame() {
     esc(roomError) +
     '</div></section><aside class="game-side"><div class="fullscreen-tools"></div><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('trophy') +
-    '<strong>实时比分</strong></div></div><div id="scores"></div></section><section class="panel"><div class="panel-head"><div class="panel-title">' +
+    '<strong>实时比分</strong></div>'+focusButton+'</div><div id="scores"></div></section><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('tune') +
     '<strong>对局规则</strong></div>' +
     button('rules', '详情', 'help', 'tiny') +
@@ -639,20 +642,38 @@ function winnerText(s, round = false) {
     ? ids.map((id) => s.tanks.find((t) => t.id === id)?.name || seatTitle(id)).join('、') + ' 获胜'
     : '平局';
 }
-function resetLiveMotion() {
+function resetLiveMotion(keepSound = false) {
+  if (!keepSound) sound.silence();
   cancelAnimationFrame(animation);
   animation = 0;
   motion.clear();
   changedSeats.clear();
+}
+function paintBoard(canvas, frame, roles, names, owners, instant = false) {
+  const camera = cameraSettings(frame, owners, instant);
+  const tank = camera.focusId && frame.tanks.find(t => t.id === camera.focusId);
+  const perspective = camera.mode === 'chase' ? '2.5D 跟车' + (tank ? ' · ' + tank.name : '') : '2D 全图';
+  const description = (canvas.id === 'game-board' ? '实时对局' : '比赛回放') + ' · ' + perspective;
+  if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description);
+  drawBoard(canvas, frame, roles, names, camera);
 }
 function paintLiveBoard() {
   animation = 0;
   if (!state || view !== 'game' || document.hidden) return;
   const canvas = $('#game-board');
   if (!canvas) return;
-  const frame = motion.sample(performance.now()) ?? state;
-  drawBoard(canvas, frame, liveRoles, room.phase === 'paused' || state.countdownTicks > 0);
-  if (motion.blend) animation = requestAnimationFrame(paintLiveBoard);
+  const now = performance.now();
+  let frame = motion.sample(now) ?? state;
+  let finishing = false;
+  if (state.phase === 'finished' && state.flashes?.length) {
+    // 裁判在终局停止计时，画面还需播完最后一次命中的火光。
+    const end = Math.max(...state.flashes.map(f => f.until));
+    const tick = Math.min(end, state.tick + (now - finalEffectsAt) * 30 / 1000);
+    frame = {...state, tick, flashes: state.flashes.filter(f => f.until > tick)};
+    finishing = tick < end;
+  }
+  paintBoard(canvas, frame, liveRoles, room.phase==='paused' || state.countdownTicks>0, localOwners());
+  if (finishing || motion.blend) animation = requestAnimationFrame(paintLiveBoard);
 }
 function drawLive(force = false) {
   const canvas = $('#game-board');
@@ -680,6 +701,7 @@ function drawLive(force = false) {
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;
+  showFocus(state,localOwners());
   // 暂停、继续和结算仅更新原控件，保留画布、键盘焦点与浏览器卷动位置。
   const pause=$('.game-actions [data-act=pause]'),restart=$('.game-actions [data-act=restart]');
   if(pause) {
@@ -972,6 +994,7 @@ function downloadRecord(id) {
 }
 async function startReplay(id) {
   if (!id) return;
+  resetFocus();
   setView('replay');
   if (replay) {
     replay.playing = false;
@@ -990,13 +1013,13 @@ async function startReplay(id) {
   });
   main.innerHTML =
     '<div class="page-heading"><div><div class="eyebrow">MATCH REPLAY</div><h1>比赛回放</h1></div><div class="row">' +
-    button('history', '战绩档案', 'archive') +
+    viewSwitch() + button('history', '战绩档案', 'archive') +
     button('home', room ? '返回房间' : '返回大厅', 'enter') +
     '</div></div><div class="game-layout"><section><div class="board-wrap"><canvas id="replay-board" class="game-board" aria-label="比赛录像画面"></canvas></div><div class="replay-bar">' +
     button('replay-play', '播放', 'play', 'primary') +
     button('replay-step', '逐帧', 'step') +
     '<label class="screen-reader" for="replay-speed">播放速度</label><select id="replay-speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><label class="screen-reader" for="replay-range">回放进度</label><input id="replay-range" type="range" min="0" max="0" value="0"><span id="replay-frame" class="mini"></span></div><div id="replay-error" class="error"></div></section><aside class="panel"><div class="panel-head">' +
-    sectionTitle('帧内比分', 'SCORE') +
+    sectionTitle('帧内比分', 'SCORE') + focusButton +
     '</div><div id="scores"></div><div class="row section-rule">' +
     button('stats', '统计', 'stats', 'tiny') +
     button('replay-download', '导出记录', 'download', 'tiny') +
@@ -1014,10 +1037,11 @@ async function startReplay(id) {
       })
       .catch(() => {});
 }
-function paintReplay(r, frame) {
+function paintReplay(r, frame, instant=false) {
   const teams = frame.teams ?? r.teams ?? false,
     roles = tankRoles(frame.tanks, [], teams);
-  drawBoard($('#replay-board'), frame, roles,!r.playing);
+  paintBoard($('#replay-board'), frame, roles, !r.playing, [], instant);
+  showFocus(frame,[]);
   $('#scores').innerHTML = scoreCards({...frame, teams}, roles);
 }
 async function displayFrame(r, target) {
@@ -1036,9 +1060,10 @@ async function displayFrame(r, target) {
       if (!frame) throw Error('未读取到这一帧');
       r.frames.set(frame.tick, frame);
     }
+    const jump=!r.state || Math.abs(frame.tick-r.tick)>1 || frame.tick<r.tick;
     r.tick = frame.tick;
     r.state = frame;
-    paintReplay(r, frame);
+    paintReplay(r, frame,jump);
     $('#replay-range').max = r.total;
     $('#replay-range').value = r.tick;
     $('#replay-frame').textContent = '帧 ' + r.tick + ' / ' + r.total;
@@ -1234,6 +1259,15 @@ function go(target) {
   }
 }
 async function handle(action, e) {
+  if(action==='camera-top'||action==='camera-chase'||action==='camera-focus') {
+    const saved=view==='replay';
+    const current=saved?replay?.state:state;
+    if(action==='camera-focus')nextFocus(current,saved?[]:localOwners());
+    else setCameraMode(action==='camera-top'?'top':'chase');
+    if(saved && current)paintReplay(replay,current,true);
+    else if(view==='game')drawLive(true);
+    return;
+  }
   if(action==='sound'){
     sound.toggle();
     const control=document.querySelector('[data-act="sound"]');

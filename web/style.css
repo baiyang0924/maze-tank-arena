@@ -1856,3 +1856,33 @@ html.arena-expanded {
 }
 
 .team-key::before { content: ''; display: inline-block; width: .48em; height: .85em; background: currentColor; }
+
+.camera-switch {
+  display:inline-flex;
+  flex:none;
+  padding:2px;
+  gap:2px;
+  border:1px solid #45535c;
+  border-radius:5px;
+  background:#11191f;
+}
+.camera-switch button, .camera-focus {
+  font:600 12px/1.2 var(--text);
+  color:#c4d1d8;
+  background:transparent;
+  border:0;
+  border-radius:3px;
+  padding:7px 9px;
+  cursor:pointer;
+}
+.fullscreen-tools .camera-switch {grid-column:1/-1;}
+.fullscreen-tools .camera-switch button {flex:1;white-space:nowrap;}
+.camera-switch button[aria-pressed="true"] {color:#fff1cb;background:#554329;box-shadow:inset 0 0 0 1px #9b7844;}
+.camera-switch button:hover, .camera-focus:hover {color:#fff;}
+.camera-switch button:focus-visible, .camera-focus:focus-visible {outline:2px solid #efbf67;outline-offset:1px;}
+.camera-focus {max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b4dbea;background:#223139;}
+.camera-focus:disabled {cursor:default;}
+.camera-focus[hidden] {display:none;}
+@media(max-width:760px) {
+  .camera-switch button {padding:6px 7px;font-size:11px;}
+}
