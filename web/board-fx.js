@@ -246,7 +246,7 @@ export function drops(c,state) {
     sign(c,item.type,tint);c.restore();
   }
 }
-export function projectiles(c,state,scale) {
+export function projectiles(c,state,scale,outlineShell=false) {
   for(const b of state.bullets||[]){
     if(beamColors[b.kind])continue;
     c.save();c.translate(b.x,b.y);
@@ -283,6 +283,10 @@ export function projectiles(c,state,scale) {
         stroke(c,-11,0,-1.1,0,trail,3.4);halo(c,0,0,radius+2.1,tint+'85');
         // 末层保留明亮实心弹芯，近炮口亦有足够可见像素。
         disc(c,0,0,radius,tint);
+        if(outlineShell) {
+          const rim=Math.min(radius*.38,1.35/scale);
+          ring(c,0,0,radius-rim/2,'#382f21',rim);
+        }
       }
     }
     c.restore();

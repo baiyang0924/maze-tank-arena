@@ -52,7 +52,7 @@ function scene() {
 
 test('真实浏览器绘制双视角、近墙弹芯、队色尾带、导轨折线、火箭尾爆和窄屏',
   {timeout:45000},async()=>{
-  const s=scene(),out='docs/evidence/1.5';
+  const s=scene(),out='docs/evidence/1.6';
   const svc=startServer({port:0,host:'127.0.0.1',dataDir:'.cache/camera-test'});
   await once(svc.server,'listening');
   let browser;

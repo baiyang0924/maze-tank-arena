@@ -1,0 +1,89 @@
+{
+  "browser": "160.0.8171.0",
+  "tiltDegrees": 57,
+  "eyeHeight": 213.86,
+  "shotVisibilityFromCenter": {
+    "front": 333,
+    "right": 198,
+    "rear": 109,
+    "left": 198
+  },
+  "coverage": [
+    {
+      "direction": "车头",
+      "width": 928,
+      "height": 660,
+      "frames": 30,
+      "visible": 30,
+      "rimPixels": 16,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "车头",
+      "width": 340,
+      "height": 242,
+      "frames": 30,
+      "visible": 30,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "右侧",
+      "width": 928,
+      "height": 660,
+      "frames": 30,
+      "visible": 30,
+      "rimPixels": 15,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "右侧",
+      "width": 340,
+      "height": 242,
+      "frames": 30,
+      "visible": 30,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "车尾",
+      "width": 928,
+      "height": 660,
+      "frames": 30,
+      "visible": 30,
+      "rimPixels": 17,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "车尾",
+      "width": 340,
+      "height": 242,
+      "frames": 30,
+      "visible": 30,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "左侧",
+      "width": 928,
+      "height": 660,
+      "frames": 30,
+      "visible": 30,
+      "rimPixels": 15,
+      "firstDistance": 99,
+      "lastDistance": 12
+    },
+    {
+      "direction": "左侧",
+      "width": 340,
+      "height": 242,
+      "frames": 30,
+      "visible": 30,
+      "firstDistance": 99,
+      "lastDistance": 12
+    }
+  ]
+}

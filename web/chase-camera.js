@@ -1,6 +1,6 @@
 // 世界坐标的 +x 朝右、+y 朝下、+z 向上。相机始终停在所跟随车辆的斜后方。
-const distance = 162;
-const tilt = Math.PI * .246;
+const distance = 255;
+const tilt = 57 * Math.PI / 180;
 const cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
 export const nearPlane = 24;
 export const wallHeight = 4.7;
@@ -34,8 +34,9 @@ export function chaseLens(pose, width, height, maze) {
   const cos = Math.cos(pose.angle), sin = Math.sin(pose.angle);
   const edge = Math.min(cos>0 ? (maze.width-pose.x)/cos : cos<0 ? -pose.x/cos : Infinity,
     sin>0 ? (maze.height-pose.y)/sin : sin<0 ? -pose.y/sin : Infinity);
+  // 车放在画面中线稍下，让车后也容得下超过一格的来弹；贴近外墙时再多留一点后视空间。
   return {x:pose.x,y:pose.y,cos,sin,cosTilt,sinTilt,distance,width,height,cx:width*.5,
-    cy:height*(.68-.15*Math.max(0,1-edge/94)),f:Math.min(height*1.08,width*1.18),
+    cy:height*(.59-.07*Math.max(0,1-edge/94)),f:Math.min(height*.89,width*1.18),
     eyeX:pose.x-cos*distance*cosTilt,eyeY:pose.y-sin*distance*cosTilt};
 }
 
