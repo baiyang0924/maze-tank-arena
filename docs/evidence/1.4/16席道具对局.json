@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-11-30T05:55:18.629Z",
+  "engine": "1.4.0",
+  "runtime": "v24.21.0",
+  "config": {
+    "maxSeats": 16,
+    "cols": 12,
+    "rows": 8,
+    "teams": true,
+    "targetScore": 1,
+    "maxRounds": 1,
+    "roundSeconds": 30,
+    "powerups": true,
+    "powerupSeconds": 1
+  },
+  "seats": 16,
+  "teams": 4,
+  "budgetPerSeatMs": 80,
+  "batch": {
+    "n": 1200,
+    "p95Ms": 12.502,
+    "maxMs": 20.906
+  },
+  "physics": {
+    "n": 3600,
+    "p95Ms": 0.121,
+    "maxMs": 0.784
+  },
+  "droppedKinds": [
+    "mine",
+    "missile",
+    "phase",
+    "rail",
+    "rapid",
+    "shield",
+    "spread"
+  ],
+  "pickup": {
+    "shield": 6,
+    "missile": 4,
+    "rail": 5,
+    "mine": 5,
+    "rapid": 6,
+    "spread": 3,
+    "phase": 3
+  },
+  "shot": {
+    "shell": 886,
+    "missile": 2,
+    "rail": 4,
+    "mine": 25,
+    "spread": 3,
+    "phase": 3
+  },
+  "rooms": [
+    {
+      "seed": "1.4-seven-supplies-room/0",
+      "ticks": 900,
+      "decisions": 3656,
+      "maxPerBotMs": 5.035,
+      "timeouts": 0,
+      "exceptions": 0
+    },
+    {
+      "seed": "1.4-seven-supplies-room/1",
+      "ticks": 900,
+      "decisions": 3722,
+      "maxPerBotMs": 2.083,
+      "timeouts": 0,
+      "exceptions": 0
+    },
+    {
+      "seed": "1.4-seven-supplies-room/2",
+      "ticks": 900,
+      "decisions": 3250,
+      "maxPerBotMs": 3.208,
+      "timeouts": 0,
+      "exceptions": 0
+    },
+    {
+      "seed": "1.4-seven-supplies-room/3",
+      "ticks": 900,
+      "decisions": 2442,
+      "maxPerBotMs": 2.479,
+      "timeouts": 0,
+      "exceptions": 0
+    }
+  ],
+  "all16RailStress": {
+    "description": "24 张独立地图，16 位首领各持一发电磁炮，同时决策",
+    "batch": {
+      "n": 24,
+      "p95Ms": 15.755,
+      "maxMs": 15.756
+    },
+    "decisions": 384,
+    "maxPerBotMs": 1.482,
+    "timeouts": 0,
+    "exceptions": 0
+  }
+}
