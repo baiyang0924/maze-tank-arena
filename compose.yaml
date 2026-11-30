@@ -1,0 +1,24 @@
+services:
+  arena:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - matches:/arena/data
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ARENA_DOMAIN: ${ARENA_DOMAIN:?Set a DNS name for this server}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - caddy_config:/config
+    depends_on:
+      - arena
+volumes:
+  matches:
+  certificates:
+  caddy_config:

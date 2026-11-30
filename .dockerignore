@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!package*.json
+!engine/
+!engine/**
+!server/
+!server/**
+!web/
+!web/**

@@ -32,8 +32,10 @@ export class Rooms {
   }
   state(r) {
     const state=snapshot(r.game);
-    state.tanks=state.tanks.map(t=>({...t,algorithm:r.stats[t.id],algo:r.stats[t.id]}));
-    state.algorithmStats=r.stats;
+    state.tanks=state.tanks.map(t=>{
+      const stats=r.stats[t.id];
+      return {...t,algorithmStats:{...stats,avgDecisionMs:stats.totalMs/Math.max(1,stats.decisions-stats.offlineDecisions)}};
+    });
     return {type:'state',state};
   }
   attach(ws,r,role,ids) {
@@ -66,6 +68,7 @@ export class Rooms {
       let p=[...r.members].find(m=>m.role==='algorithm' && m.ids[0]===msg.seatId);
       check(!p?.ws,'该算法席位已连接');
       if(p) {p.ws=ws;this.clients.set(ws,p);} else p=this.attach(ws,r,'algorithm',[msg.seatId]);
+      r.peers?.set(msg.seatId,p);
       this.welcome(p);
     } else {
       const spectator=msg.role==='spectator';
@@ -202,7 +205,6 @@ export class Rooms {
       p.pending?.finish();
     }
     if(p===r.host && r.phase==='playing') {this.freeze(r);r.autoPaused=true;}
-    if(p.role==='spectator') r.members.delete(p);
     this.roomInfo(r);
   }
   leave(p) {

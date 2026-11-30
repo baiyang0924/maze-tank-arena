@@ -26,6 +26,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
       if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:rooms.lan});
+      if(route.startsWith('/api/')) store.refresh();
       if(route==='/api/records') return reply(res,200,{records:store.index});
       if(route==='/api/leaderboard') return reply(res,200,{players:store.leaderboard()});
       if(route.startsWith('/api/replays/')) {
@@ -71,7 +72,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
   server.on('close',()=>{clearInterval(clock);clearInterval(heartbeat);});
   server.on('error',err=>{clearInterval(clock);clearInterval(heartbeat);console.error('启动失败：',err.message);});
   server.listen(port,host,()=>{
-    rooms.lan=addresses(server.address().port);
+    rooms.lan=process.env.ARENA_PUBLIC==='1'?[]:addresses(server.address().port);
     console.log(new Date().toISOString(),'迷宫坦克竞技场已启动',server.address(),rooms.lan);
   });
   return {server,rooms,store,close(){for(const s of wss.clients) s.terminate();wss.close();return new Promise(resolve=>server.close(resolve));}};

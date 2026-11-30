@@ -10,7 +10,7 @@ import {startServer} from '../server/main.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const bundled = join(root,'runtime','python','python.exe');
-const python = process.env.ARENA_PYTHON || (existsSync(bundled) ? bundled : 'python');
+const python = process.env.ARENA_PYTHON || (process.platform==='win32' ? (existsSync(bundled) ? bundled : 'python') : 'python3');
 
 async function roomTest(t,seats) {
   const home = join(root,'.data','sdk');

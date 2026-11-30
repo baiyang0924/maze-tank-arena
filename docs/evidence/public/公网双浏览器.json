@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-11-30T02:48:28.626Z",
+  "origin": "https://tasty-animals-relax.loca.lt",
+  "transport": "HTTPS + WSS",
+  "liveMatchPreviouslyVerified": {
+    "browserContexts": 2,
+    "keyboard": true,
+    "bothClientsAgree": true,
+    "kills": 1,
+    "score": 1
+  },
+  "responses": [
+    {
+      "path": "/api/info",
+      "status": 200,
+      "ms": 7162
+    },
+    {
+      "path": "/api/records",
+      "status": 200,
+      "ms": 9397
+    },
+    {
+      "path": "/api/leaderboard",
+      "status": 200,
+      "ms": 16605
+    },
+    {
+      "path": "/api/replays/262ef63f-025c-4b6e-b151-118afd5faa22",
+      "status": 200,
+      "ms": 17387
+    },
+    {
+      "path": "/api/replays/262ef63f-025c-4b6e-b151-118afd5faa22",
+      "status": 200,
+      "ms": 18360
+    }
+  ],
+  "pageErrors": [],
+  "browser": "160.0.8171.0",
+  "record": "262ef63f-025c-4b6e-b151-118afd5faa22",
+  "archiveSummary": "玩家一号 获胜\n玩家一号 1 / 玩家二号 0\n11/30 10:47 · 420612 · 种子 0\n回放",
+  "finalTick": 79,
+  "singleStep": true,
+  "finalFrameReached": true,
+  "scores": "玩家一号\nP1 · 存活\n1\n玩家二号\nP2 · 击毁\n0"
+}

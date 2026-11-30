@@ -1,0 +1,9 @@
+✔ 两个独立算法启动器各限一个逻辑核；超额内存和额外进程均被系统拒绝 (1138.543ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1227.7737

@@ -40,6 +40,7 @@ export function cleanSeats(input, config) {
     requireValue(['classic','heavy','scout'].includes(skin),'未知坦克外观');
     return {id,name:name.trim(),type:s.type,team,color,barrel,skin,difficulty};
   });
+  requireValue(new Set(result.map(s=>s.name)).size===result.length,'同一场的参赛者需要使用不同的名称');
   requireValue(!config.teams || new Set(result.map(s=>s.team)).size>=2,'组队对战需要至少两支队伍');
   return result;
 }

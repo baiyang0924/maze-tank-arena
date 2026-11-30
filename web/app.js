@@ -827,7 +827,7 @@ function drawHistory() {
     (historyPage * 15 < archiveRecords.length ? button('more-history', '显示更多比赛', 'plus') : '') +
     '</section><section class="panel"><div class="panel-head">' +
     sectionTitle('排行榜', 'RANKINGS') +
-    '</div>' +
+    '</div><p class="hint">同一昵称在不同房间的成绩会合并统计。</p>' +
     (ranking || '<p class="empty">第一场比赛结束后显示排名。</p>') +
     '</section></div>';
 }
@@ -1356,6 +1356,8 @@ document.addEventListener('submit', (e) => {
     if (seats.length < 2 || seats.length > cfg.maxSeats)
       error = '参赛席位数应在 2 到 ' + cfg.maxSeats + ' 之间。';
     else if (seats.some((s) => !s.name)) error = '请填写所有参赛者的名称。';
+    else if (new Set(seats.map((s) => s.name)).size !== seats.length)
+      error = '同一场比赛的参赛者需要使用不同的名称。';
     else if (cfg.teams && new Set(seats.map((s) => s.team)).size < 2)
       error = '组队对抗需要至少两个不同的队伍。';
     else if (cfg.powerups && !cfg.powerupPool.length) error = '开启道具后至少选择一种补给。';

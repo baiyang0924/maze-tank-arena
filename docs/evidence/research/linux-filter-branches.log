@@ -1,0 +1,2 @@
+x86_64 10/10 filter branch checks (instruction interpreter only, no Linux kernel)
+aarch64 10/10 filter branch checks (instruction interpreter only, no Linux kernel)

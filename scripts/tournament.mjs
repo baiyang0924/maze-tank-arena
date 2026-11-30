@@ -19,7 +19,8 @@ if(!Number.isInteger(requested)||requested<1||requested>100000||!['train','test'
 if(new Set(entries.map(e=>e.name)).size!==entries.length) throw Error('选手名称需要唯一');
 for(const e of entries) if(e.script && !fs.existsSync(path.resolve(root,e.script))) throw Error('没有找到算法文件 '+e.script);
 const baseConfig=normalizeConfig({targetScore:1,maxRounds:1,roundSeconds:settings.roundSeconds,cols:settings.cols,rows:settings.rows});
-const python=process.env.ARENA_PYTHON??(fs.existsSync(path.join(root,'runtime/python/python.exe'))?path.join(root,'runtime/python/python.exe'):'python');
+const bundledPython=path.join(root,'runtime/python/python.exe');
+const python=process.env.ARENA_PYTHON ?? (process.platform==='win32' ? (fs.existsSync(bundledPython) ? bundledPython : 'python') : 'python3');
 const dataDir=path.resolve(root,arg('--data',process.env.ARENA_DATA??'data'));
 const stamp=new Date().toISOString().replaceAll(':','-').replaceAll('.','-');
 const output=path.join(dataDir,'tournaments',stamp);
@@ -47,7 +48,7 @@ function launch(e,seat,peers,stat) {
   let connected,reject;
   const ready=new Promise((resolve,rej)=>{connected=resolve;reject=rej;});
   const key=secret(), peer={connected,key,ws:null,stat,inGame:false};peers.set(seat.id,peer);
-  const child=spawn(python,['-B',path.resolve(root,e.script),'--url',wsUrl,'--seat',seat.id,'--code','BATCH'],
+  const child=spawn(python,['-B',path.join(root,'scripts/limited-bot.py'),path.resolve(root,e.script),'--url',wsUrl,'--seat',seat.id,'--code','BATCH'],
     {cwd:root,env:{...process.env,ARENA_BOT_KEY:key,PYTHONIOENCODING:'utf-8'},stdio:['ignore','ignore','pipe'],windowsHide:true});
   let stderr='';child.stderr.on('data',data=>{stderr=(stderr+data).slice(-3000);});
   child.on('error',reject);child.once('exit',code=>reject(Error('算法提前退出 '+code+' '+stderr)));
@@ -111,7 +112,9 @@ for(const row of Object.values(totals)) {
   row.suicideRate=row.suicides/Math.max(1,row.deaths);
   row.timeoutRate=row.timeouts/Math.max(1,row.decisions);row.exceptionRate=row.exceptions/Math.max(1,row.decisions);
 }
-const report={version:1,split,requested,total,settings,mapCount,deadlineMs:DEADLINE_MS,decisionEveryTicks:STRIDE,totals,games};
+const resourceLimits={platform:process.platform,architecture:process.arch,refereeNode:process.version,
+  localPython:{logicalProcessors:1,memoryMiB:512,processes:1},allCompetitorsExternal:entries.every(e=>Boolean(e.script))};
+const report={version:1,split,requested,total,settings,mapCount,resourceLimits,deadlineMs:DEADLINE_MS,decisionEveryTicks:STRIDE,totals,games};
 fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(report,null,2));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=n=>(n*100).toFixed(1)+'%';
@@ -119,6 +122,7 @@ const table=(titles,rows)=>'<table><thead><tr>'+titles.map(x=>'<th>'+esc(x)+'</t
 const table1=table(['选手','场数','胜率（95% 区间）','负率','平局','未决','自杀/死亡','超时/决策','异常/决策'],Object.entries(totals).map(([n,s])=>[n,s.games,pct(s.winsRate)+'（'+s.wins95.map(pct).join(' – ')+'）',...[s.lossesRate,s.drawsRate,s.unresolvedRate,s.suicideRate,s.timeoutRate,s.exceptionRate].map(pct)]));
 const table2=table(['场次','地图','1号出生点选手','2号出生点选手','获胜者'],games.map(r=>[r.index,r.seed,r.competitors[r.spawnOffset],r.competitors[1-r.spawnOffset],r.winners.join('、')||(r.result==='draw'?'平局':'未决')]));
 fs.writeFileSync(path.join(output,'report.html'),'<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>竞技场 · 算法比赛报告</title><style>*{box-sizing:border-box}body{margin:4vw auto;max-width:1160px;background:#14191c;color:#f2eadc;font:16px/1.6 system-ui}h1{color:#ffbf55}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{text-align:left;padding:9px;border-bottom:1px solid #374044}th{color:#f7bd62}</style><h1>算法比赛报告</h1><p>'+total+' 场 · '+(split==='test'?'测试地图集':'训练地图集')+' · 每张图双方交换出生位置 · 每 '+STRIDE+' 帧决策一次</p>'+table1+'<p>胜负、平局与未决均以参赛场数为分母。无法开赛计为未决。胜率使用 Wilson 区间，同图换位的结果可能相关。</p><h2>逐图与出生点</h2>'+table2+'</html>');
+fs.writeFileSync(path.join(output,'environment.json'),JSON.stringify(resourceLimits,null,2));
 fs.writeFileSync(path.join(dataDir,'tournaments','latest.txt'),output);
 console.log('报告：',path.join(output,'report.html'));
 if(games.some(g=>g.result==='unresolved')) process.exitCode=2;

@@ -10,7 +10,7 @@ import {createGame, observe, step} from '../engine/index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const bundled = join(root,'runtime','python','python.exe');
-const python = process.env.ARENA_PYTHON || (existsSync(bundled) ? bundled : 'python');
+const python = process.env.ARENA_PYTHON || (process.platform==='win32' ? (existsSync(bundled) ? bundled : 'python') : 'python3');
 
 test('两个独立 Python 进程通过 WebSocket 交换观测和动作，完成真实引擎对局', {timeout: 30000}, async t => {
   const server = new WebSocketServer({port:0, host:'127.0.0.1'});

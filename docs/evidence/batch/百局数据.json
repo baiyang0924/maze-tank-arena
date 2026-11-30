@@ -1,0 +1,3869 @@
+{
+  "version": 1,
+  "split": "test",
+  "requested": 100,
+  "total": 100,
+  "settings": {
+    "games": 100,
+    "split": "test",
+    "mapsPerSplit": 50,
+    "roundSeconds": 25,
+    "cols": 6,
+    "rows": 5,
+    "competitors": [
+      {
+        "name": "追击手",
+        "script": "bots/chase_bot.py"
+      },
+      {
+        "name": "闪避手",
+        "script": "bots/dodge_bot.py"
+      }
+    ]
+  },
+  "mapCount": 50,
+  "deadlineMs": 80,
+  "decisionEveryTicks": 3,
+  "totals": {
+    "追击手": {
+      "games": 100,
+      "wins": 40,
+      "losses": 42,
+      "draws": 18,
+      "unresolved": 0,
+      "suicides": 0,
+      "deaths": 58,
+      "timeouts": 0,
+      "exceptions": 0,
+      "decisions": 3961,
+      "disconnects": 0,
+      "offlineDecisions": 0,
+      "winsRate": 0.4,
+      "wins95": [
+        0.30940128643246123,
+        0.49799741320893554
+      ],
+      "lossesRate": 0.42,
+      "losses95": [
+        0.3279838267435497,
+        0.5179351329695676
+      ],
+      "drawsRate": 0.18,
+      "draws95": [
+        0.11700225498946489,
+        0.26667358386300466
+      ],
+      "unresolvedRate": 0,
+      "unresolved95": [
+        0,
+        0.036993498206983715
+      ],
+      "suicideRate": 0,
+      "timeoutRate": 0,
+      "exceptionRate": 0
+    },
+    "闪避手": {
+      "games": 100,
+      "wins": 42,
+      "losses": 40,
+      "draws": 18,
+      "unresolved": 0,
+      "suicides": 0,
+      "deaths": 56,
+      "timeouts": 0,
+      "exceptions": 0,
+      "decisions": 3961,
+      "disconnects": 0,
+      "offlineDecisions": 0,
+      "winsRate": 0.42,
+      "wins95": [
+        0.3279838267435497,
+        0.5179351329695676
+      ],
+      "lossesRate": 0.4,
+      "losses95": [
+        0.30940128643246123,
+        0.49799741320893554
+      ],
+      "drawsRate": 0.18,
+      "draws95": [
+        0.11700225498946489,
+        0.26667358386300466
+      ],
+      "unresolvedRate": 0,
+      "unresolved95": [
+        0,
+        0.036993498206983715
+      ],
+      "suicideRate": 0,
+      "timeoutRate": 0,
+      "exceptionRate": 0
+    }
+  },
+  "games": [
+    {
+      "index": 1,
+      "seed": "arena-v1/test/0",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 41,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 35.46270000000004,
+          "maxMs": 1.2051000000001295,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 41,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 59.34189999999717,
+          "maxMs": 2.126499999999851,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "b0c9a137-dd79-4580-9864-28b1443e4447"
+    },
+    {
+      "index": 2,
+      "seed": "arena-v1/test/0",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 41,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.50690000000395,
+          "maxMs": 1.1005000000004657,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 41,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 54.95910000000276,
+          "maxMs": 2.4903000000003885,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "6da2b621-5a15-46f5-b18c-701e16ed1460"
+    },
+    {
+      "index": 3,
+      "seed": "arena-v1/test/1",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.381999999997788,
+          "maxMs": 0.9674999999997453,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 40.59050000000116,
+          "maxMs": 1.4846999999999753,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "df852e10-4d93-4025-9c7b-2c3400d0cce6"
+    },
+    {
+      "index": 4,
+      "seed": "arena-v1/test/1",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 29.10489999999845,
+          "maxMs": 1.4796999999998661,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 45.258899999997084,
+          "maxMs": 1.8947000000007392,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "aab60583-afa2-4774-8be5-3e9e7e804e3f"
+    },
+    {
+      "index": 5,
+      "seed": "arena-v1/test/2",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 250,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 239.3093999999819,
+          "maxMs": 49.342899999999645,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 250,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 314.3964999999971,
+          "maxMs": 2.215299999999843,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "b1a69bc5-bd22-4353-a05f-2f324f4099db"
+    },
+    {
+      "index": 6,
+      "seed": "arena-v1/test/2",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 250,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 257.90619999999944,
+          "maxMs": 59.14170000000013,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 250,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 325.9999999999982,
+          "maxMs": 2.4466999999986,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "8e7a62b1-127b-4733-b441-244714b817e9"
+    },
+    {
+      "index": 7,
+      "seed": "arena-v1/test/3",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 27.82169999999678,
+          "maxMs": 3.5371999999988475,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.102700000006735,
+          "maxMs": 4.018599999999424,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "7fa9b509-b995-4fc6-a73c-c06e4f790a5a"
+    },
+    {
+      "index": 8,
+      "seed": "arena-v1/test/3",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.607100000011997,
+          "maxMs": 1.0698999999985972,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 34.90889999999854,
+          "maxMs": 1.4707999999991443,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "c0d7478a-0de1-4573-bbea-9d42f1d6adb7"
+    },
+    {
+      "index": 9,
+      "seed": "arena-v1/test/4",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.108100000008562,
+          "maxMs": 0.8148000000001048,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.04160000000047,
+          "maxMs": 1.305500000002212,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "79ec3468-1cad-4f46-af7c-358443da5a45"
+    },
+    {
+      "index": 10,
+      "seed": "arena-v1/test/4",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.96379999999772,
+          "maxMs": 0.7710000000006403,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.16329999998197,
+          "maxMs": 1.4513999999981024,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "37895ad6-a65d-4312-a3f4-617a5a7f8719"
+    },
+    {
+      "index": 11,
+      "seed": "arena-v1/test/5",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.491000000001804,
+          "maxMs": 1.3502999999982421,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 42.98609999999826,
+          "maxMs": 2.118900000001304,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "78aa536a-b031-4257-8b33-9d953b26d291"
+    },
+    {
+      "index": 12,
+      "seed": "arena-v1/test/5",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 19.942799999997078,
+          "maxMs": 0.8747999999977765,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 34.753600000021834,
+          "maxMs": 1.485500000002503,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "1afbccce-7ce9-4473-b26d-0ef9ed179d83"
+    },
+    {
+      "index": 13,
+      "seed": "arena-v1/test/6",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 47,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.015800000008312,
+          "maxMs": 1.1846000000005006,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 47,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 53.29950000000099,
+          "maxMs": 1.6458999999995285,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "35adaa2b-0a25-48c8-b859-bccbed291188"
+    },
+    {
+      "index": 14,
+      "seed": "arena-v1/test/6",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 47,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.54889999999432,
+          "maxMs": 1.3995999999970081,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 47,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 54.05959999998595,
+          "maxMs": 1.8382999999994354,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "2e734e67-2ca9-4624-9e7f-03104ef08c6a"
+    },
+    {
+      "index": 15,
+      "seed": "arena-v1/test/7",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.77890000000116,
+          "maxMs": 1.1769999999996799,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 35.71059999999852,
+          "maxMs": 1.7243999999991502,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "d7afc9d8-982d-4930-b76f-3e084fdf768d"
+    },
+    {
+      "index": 16,
+      "seed": "arena-v1/test/7",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.17829999999958,
+          "maxMs": 1.3908999999985099,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 34.77119999999559,
+          "maxMs": 2.355199999998149,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "1c49f6fd-001d-4707-ab1f-ff88777f1afa"
+    },
+    {
+      "index": 17,
+      "seed": "arena-v1/test/8",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 23,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 16.944799999993847,
+          "maxMs": 1.2868000000016764,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 23,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 27.553500000001804,
+          "maxMs": 1.7942999999977474,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "faf722ee-2afe-46aa-bd9a-7db9072c6344"
+    },
+    {
+      "index": 18,
+      "seed": "arena-v1/test/8",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 23,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 13.779399999992165,
+          "maxMs": 0.797999999998865,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 23,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.59019999999873,
+          "maxMs": 1.2582000000002154,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "5ba4bb70-b3b8-480c-b663-e253287e9f8b"
+    },
+    {
+      "index": 19,
+      "seed": "arena-v1/test/9",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 30.424499999993714,
+          "maxMs": 1.3603000000002794,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 51.65849999998318,
+          "maxMs": 1.835400000003574,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "40a88767-330a-4e8f-a635-98a0766574d0"
+    },
+    {
+      "index": 20,
+      "seed": "arena-v1/test/9",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.339300000006915,
+          "maxMs": 1.3315999999977066,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.18579999998474,
+          "maxMs": 1.957799999996496,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "5eaf5e18-e6c3-4839-98cd-e08ccea70b92"
+    },
+    {
+      "index": 21,
+      "seed": "arena-v1/test/10",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.61500000000524,
+          "maxMs": 1.2666000000026543,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 42.252799999965646,
+          "maxMs": 1.809000000001106,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "87d46329-211a-4cc3-91d3-5cef96ad16da"
+    },
+    {
+      "index": 22,
+      "seed": "arena-v1/test/10",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 23.84630000001198,
+          "maxMs": 1.1296000000002095,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 41.30699999997887,
+          "maxMs": 1.9294999999983702,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "9f2b8153-518c-4eaf-8c21-4f0137bbfa8a"
+    },
+    {
+      "index": 23,
+      "seed": "arena-v1/test/11",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 23.849599999994098,
+          "maxMs": 1.3074999999953434,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 40.783400000000256,
+          "maxMs": 1.6884999999965657,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "47f8cf11-c5a5-4a55-897d-725ca3c3f07b"
+    },
+    {
+      "index": 24,
+      "seed": "arena-v1/test/11",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 25.74789999998029,
+          "maxMs": 1.3704999999972642,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 41.81130000000849,
+          "maxMs": 1.8883000000059837,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "c0f34b51-43e0-4785-a29f-a0026e6e6b56"
+    },
+    {
+      "index": 25,
+      "seed": "arena-v1/test/12",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 45,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 29.397100000023784,
+          "maxMs": 1.1125000000029104,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 45,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 50.38190000000759,
+          "maxMs": 1.6384000000034575,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "11ea7735-1a14-4237-b549-21671982cefe"
+    },
+    {
+      "index": 26,
+      "seed": "arena-v1/test/12",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 46,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 33.34250000002794,
+          "maxMs": 1.4205000000001746,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 46,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 55.31100000002334,
+          "maxMs": 1.8346999999994296,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "30c2b4be-7f43-4de2-a1f7-3c5f3e9e7019"
+    },
+    {
+      "index": 27,
+      "seed": "arena-v1/test/13",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 38,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.53820000000269,
+          "maxMs": 3.988100000002305,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 38,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 50.52319999998144,
+          "maxMs": 4.444199999998091,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "a6dc1850-97a5-43fa-86ab-06396deea89a"
+    },
+    {
+      "index": 28,
+      "seed": "arena-v1/test/13",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 38,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.328300000008312,
+          "maxMs": 1.3852000000042608,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 38,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.7079000000158,
+          "maxMs": 1.8666999999986729,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "456d1170-ab28-4c03-ab9b-b378a67d8908"
+    },
+    {
+      "index": 29,
+      "seed": "arena-v1/test/14",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 22.205600000052073,
+          "maxMs": 1.077900000003865,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 38.59060000001773,
+          "maxMs": 1.5160000000032596,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "2c77b4df-d123-4cfd-865f-0b1adafd001e"
+    },
+    {
+      "index": 30,
+      "seed": "arena-v1/test/14",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.759799999985262,
+          "maxMs": 1.4170999999987544,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 33,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 43.69750000001659,
+          "maxMs": 1.8777000000045518,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "1965add1-8e88-4074-87e0-601cc4fb05ce"
+    },
+    {
+      "index": 31,
+      "seed": "arena-v1/test/15",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 21,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 15.036699999982375,
+          "maxMs": 1.272400000001653,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 21,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 25.91419999999198,
+          "maxMs": 1.715700000000652,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "be0ba8ea-85ac-484d-ad81-2fc5ba0da35e"
+    },
+    {
+      "index": 32,
+      "seed": "arena-v1/test/15",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 21,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 16.798100000007253,
+          "maxMs": 1.3500000000058208,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 21,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 27.263799999993353,
+          "maxMs": 1.7840999999971245,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "13d8ccb7-c677-4f28-b5ce-741c01f820dd"
+    },
+    {
+      "index": 33,
+      "seed": "arena-v1/test/16",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.210199999972247,
+          "maxMs": 0.9874999999956344,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.01130000001285,
+          "maxMs": 1.8847999999998137,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "0bc88bc1-3a4f-4f04-a985-7a209bb186f9"
+    },
+    {
+      "index": 34,
+      "seed": "arena-v1/test/16",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.853599999994913,
+          "maxMs": 1.2451000000000931,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.97069999999076,
+          "maxMs": 1.7416999999986729,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "ebf77611-203a-4d7d-9d5f-f5b2c56d0736"
+    },
+    {
+      "index": 35,
+      "seed": "arena-v1/test/17",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.61679999998887,
+          "maxMs": 1.1621999999988475,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 58.92509999998583,
+          "maxMs": 2.1182999999946333,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "7e525c8c-88a2-4ef6-9833-db688d0e03e4"
+    },
+    {
+      "index": 36,
+      "seed": "arena-v1/test/17",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.096000000019558,
+          "maxMs": 0.8185000000012224,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 45.46070000001055,
+          "maxMs": 1.4475000000020373,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "368c4f21-40e4-4083-bbfd-d590000d61fc"
+    },
+    {
+      "index": 37,
+      "seed": "arena-v1/test/18",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.22249999998894,
+          "maxMs": 1.0489999999990687,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.47099999996135,
+          "maxMs": 1.710799999993469,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "bab2c211-64ac-47e6-9189-c7f2ebe6dc34"
+    },
+    {
+      "index": 38,
+      "seed": "arena-v1/test/18",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.738400000002002,
+          "maxMs": 1.2043000000048778,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.61750000001484,
+          "maxMs": 1.8787000000011176,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "934b0a8b-d75c-4207-970e-a2c32df06103"
+    },
+    {
+      "index": 39,
+      "seed": "arena-v1/test/19",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 22.449000000000524,
+          "maxMs": 1.5245999999970081,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.69749999999476,
+          "maxMs": 1.9642999999996391,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "bfddb8c9-9a2c-417b-9964-8aa14bf9c29d"
+    },
+    {
+      "index": 40,
+      "seed": "arena-v1/test/19",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 22.430600000021514,
+          "maxMs": 2.9585000000006403,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.612600000014936,
+          "maxMs": 3.4069000000017695,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "19515395-eeef-46bc-8b2c-8f282e95e712"
+    },
+    {
+      "index": 41,
+      "seed": "arena-v1/test/20",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.161599999999453,
+          "maxMs": 1.1445000000021537,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.400900000022375,
+          "maxMs": 1.6560000000026776,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "2e18477b-6984-445f-962b-8b1926cf2818"
+    },
+    {
+      "index": 42,
+      "seed": "arena-v1/test/20",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.252499999995052,
+          "maxMs": 1.2668999999950756,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.69250000001921,
+          "maxMs": 1.812899999997171,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "823e270e-8f7c-47bb-bbe1-72477a6a87e5"
+    },
+    {
+      "index": 43,
+      "seed": "arena-v1/test/21",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 29.10529999996652,
+          "maxMs": 1.4611000000004424,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 45.66120000000956,
+          "maxMs": 1.8977000000013504,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "905c596a-a7b6-4770-afa2-ad667be1ae6c"
+    },
+    {
+      "index": 44,
+      "seed": "arena-v1/test/21",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.082800000011048,
+          "maxMs": 1.6411000000007334,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 43.42740000001504,
+          "maxMs": 2.2807000000029802,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "31cc3c92-c95d-434d-8067-c229893b79ee"
+    },
+    {
+      "index": 45,
+      "seed": "arena-v1/test/22",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 35.071599999966566,
+          "maxMs": 1.7084999999933643,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 60.39330000001064,
+          "maxMs": 3.1432000000058906,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "5fff2339-52d3-4ae9-a2ca-c3cfb96a3b9b"
+    },
+    {
+      "index": 46,
+      "seed": "arena-v1/test/22",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 29.956000000049244,
+          "maxMs": 1.3644999999960419,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 37,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 50.77749999999651,
+          "maxMs": 2.0099999999947613,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "96f4c369-80f3-4674-a88a-30508568e9c1"
+    },
+    {
+      "index": 47,
+      "seed": "arena-v1/test/23",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 50,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 34.67409999998927,
+          "maxMs": 1.2197000000014668,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 50,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 59.08940000005532,
+          "maxMs": 1.7986999999993714,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "aedab05f-9c1b-4a79-acd8-da58d1d11160"
+    },
+    {
+      "index": 48,
+      "seed": "arena-v1/test/23",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 50,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.04149999994843,
+          "maxMs": 1.7811999999976251,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 50,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 80.87480000000505,
+          "maxMs": 2.442299999995157,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "d075d1ec-b5ea-4c93-a929-6826654b2d7f"
+    },
+    {
+      "index": 49,
+      "seed": "arena-v1/test/24",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 57,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 38.97969999999623,
+          "maxMs": 1.2516000000032363,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 57,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 66.60099999986414,
+          "maxMs": 1.700700000001234,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "ae9c6f2e-5d39-40cb-a570-aef72a8687ed"
+    },
+    {
+      "index": 50,
+      "seed": "arena-v1/test/24",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 57,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.24080000001413,
+          "maxMs": 1.3686999999918044,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 57,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 63.45550000004005,
+          "maxMs": 1.8604000000050291,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "14ffdf17-64fc-4416-95af-98645db4c5a8"
+    },
+    {
+      "index": 51,
+      "seed": "arena-v1/test/25",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 45,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.83280000006198,
+          "maxMs": 1.4769999999989523,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 45,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 52.454300000026706,
+          "maxMs": 2.0592000000033295,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "88564872-2d7c-4183-953e-8a68817f9bd7"
+    },
+    {
+      "index": 52,
+      "seed": "arena-v1/test/25",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 30.432800000024145,
+          "maxMs": 1.1619000000064261,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 54.606799999965006,
+          "maxMs": 1.779499999989639,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "b09fbfb8-8b35-4754-819d-4e4a91a4ce41"
+    },
+    {
+      "index": 53,
+      "seed": "arena-v1/test/26",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.26190000004135,
+          "maxMs": 1.3211000000010245,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.20340000007127,
+          "maxMs": 1.8096000000077765,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "ec82f627-bba0-40ed-b31a-dcd56ec41720"
+    },
+    {
+      "index": 54,
+      "seed": "arena-v1/test/26",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.41989999994985,
+          "maxMs": 1.4168999999965308,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 41.45739999997022,
+          "maxMs": 1.7550000000046566,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "4ca0c371-0167-49cf-be53-381c3602de5a"
+    },
+    {
+      "index": 55,
+      "seed": "arena-v1/test/27",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.761499999978696,
+          "maxMs": 1.3240999999979977,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.33619999997609,
+          "maxMs": 1.7479000000021188,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "1e9a6092-d1aa-47f3-8ba4-70c2ba781eee"
+    },
+    {
+      "index": 56,
+      "seed": "arena-v1/test/27",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.609800000063842,
+          "maxMs": 1.3060000000114087,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.338500000027125,
+          "maxMs": 1.9466000000102213,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "edcb40ac-536f-4b37-8c45-469e02f3f306"
+    },
+    {
+      "index": 57,
+      "seed": "arena-v1/test/28",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 28.212500000023283,
+          "maxMs": 1.3215999999956694,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 48.29060000003665,
+          "maxMs": 1.8853000000090105,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "c338493c-d504-4e47-88f5-d0d92c75e1fd"
+    },
+    {
+      "index": 58,
+      "seed": "arena-v1/test/28",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.52009999999427,
+          "maxMs": 1.204600000011851,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 40,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 58.30779999996594,
+          "maxMs": 1.9109999999927823,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "f41538b6-3c69-411d-84a3-7db31bbcfc0e"
+    },
+    {
+      "index": 59,
+      "seed": "arena-v1/test/29",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.395600000061677,
+          "maxMs": 1.238100000002305,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.62980000002426,
+          "maxMs": 1.686600000000908,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "ead8a3ab-6b1b-4f52-aad0-af5700ed0a1e"
+    },
+    {
+      "index": 60,
+      "seed": "arena-v1/test/29",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.77900000003865,
+          "maxMs": 1.3747000000003027,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 40.71150000001944,
+          "maxMs": 1.762300000002142,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "c1335df6-f2f4-491b-a1e2-10f8996c209b"
+    },
+    {
+      "index": 61,
+      "seed": "arena-v1/test/30",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 17,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 15.466199999966193,
+          "maxMs": 1.446700000000419,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 17,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 25.765299999999115,
+          "maxMs": 2.0648000000073807,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "e7d609ca-74c3-46eb-ba1d-69425aa4570d"
+    },
+    {
+      "index": 62,
+      "seed": "arena-v1/test/30",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 17,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 11.463400000007823,
+          "maxMs": 1.3522000000084518,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 17,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 19.773600000000442,
+          "maxMs": 1.8654999999998836,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "6f7de9d7-a5fd-4c45-93b4-6b251c957407"
+    },
+    {
+      "index": 63,
+      "seed": "arena-v1/test/31",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 23.42209999996703,
+          "maxMs": 1.6385000000009313,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.00469999999041,
+          "maxMs": 2.147899999996298,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "c6cd9ea2-0917-4f39-a840-9322f4189514"
+    },
+    {
+      "index": 64,
+      "seed": "arena-v1/test/31",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 22.94199999999546,
+          "maxMs": 1.3931000000011409,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 29,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.716500000009546,
+          "maxMs": 1.7857999999978347,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "8166ac73-5a65-4ba5-bf74-1ef6046b1e0c"
+    },
+    {
+      "index": 65,
+      "seed": "arena-v1/test/32",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 30.039699999979348,
+          "maxMs": 1.7526999999972759,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 52.49869999996736,
+          "maxMs": 2.658900000009453,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "c80204c0-f162-4ca0-81c3-4e3484d375fb"
+    },
+    {
+      "index": 66,
+      "seed": "arena-v1/test/32",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.89299999999639,
+          "maxMs": 6.128900000010617,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 34,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 49.333499999993364,
+          "maxMs": 6.71370000000752,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "05157123-d32a-41a5-b00b-d0e80d686cbb"
+    },
+    {
+      "index": 67,
+      "seed": "arena-v1/test/33",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 24,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 20.469299999982468,
+          "maxMs": 1.4853000000002794,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 24,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.631900000051246,
+          "maxMs": 2.1318000000028405,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "99f146a2-fbd7-47db-9843-9359607f00d0"
+    },
+    {
+      "index": 68,
+      "seed": "arena-v1/test/33",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 24,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 16.824900000021444,
+          "maxMs": 1.4060000000026776,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 24,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 27.84890000001178,
+          "maxMs": 1.8804000000091037,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "d3186bcb-892d-4a2c-8d22-fcbb379eee17"
+    },
+    {
+      "index": 69,
+      "seed": "arena-v1/test/34",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 19.186899999986053,
+          "maxMs": 1.4324000000051456,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.864599999942584,
+          "maxMs": 1.8315999999904307,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "be632f1f-414c-4336-adf6-ffad1463d79a"
+    },
+    {
+      "index": 70,
+      "seed": "arena-v1/test/34",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 19.595100000005914,
+          "maxMs": 1.2158999999955995,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.86320000002161,
+          "maxMs": 1.7633000000059837,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "8c813c05-e9c6-49a1-a2d0-505bf5182891"
+    },
+    {
+      "index": 71,
+      "seed": "arena-v1/test/35",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.80960000003688,
+          "maxMs": 1.2566999999980908,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.2281000000512,
+          "maxMs": 1.7076999999990221,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "34815c94-1164-4247-9d2a-55a8ec2cf622"
+    },
+    {
+      "index": 72,
+      "seed": "arena-v1/test/35",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 18.81109999999171,
+          "maxMs": 1.2335000000020955,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 28,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.330999999976484,
+          "maxMs": 1.69890000000305,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "4747d6ab-63b1-42ae-8bd8-04eb4417be5a"
+    },
+    {
+      "index": 73,
+      "seed": "arena-v1/test/36",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.879600000043865,
+          "maxMs": 1.2982000000047265,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 30,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.17119999998249,
+          "maxMs": 1.799299999998766,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "0e4b823c-7768-4697-85c1-c6220182b324"
+    },
+    {
+      "index": 74,
+      "seed": "arena-v1/test/36",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.21229999998468,
+          "maxMs": 1.451599999985774,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 31,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 35.90740000004007,
+          "maxMs": 1.9118999999918742,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "7b69cb10-e997-4f2f-bc79-7fc33f0ef4bc"
+    },
+    {
+      "index": 75,
+      "seed": "arena-v1/test/37",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 22,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 14.348299999983283,
+          "maxMs": 1.106499999994412,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 22,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.941800000015064,
+          "maxMs": 1.7611999999935506,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "28481065-0b4a-43f8-8771-9404387d2eac"
+    },
+    {
+      "index": 76,
+      "seed": "arena-v1/test/37",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 22,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 14.683999999964726,
+          "maxMs": 1.1125000000029104,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 22,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.837800000052084,
+          "maxMs": 1.57039999999688,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "8a8afefb-7b37-4d90-9854-6c43c8790a37"
+    },
+    {
+      "index": 77,
+      "seed": "arena-v1/test/38",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.22870000000694,
+          "maxMs": 1.3150000000023283,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 40.85240000001795,
+          "maxMs": 1.7163000000000466,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "fc35ba8e-37ec-4ae8-9cae-42b90eadab28"
+    },
+    {
+      "index": 78,
+      "seed": "arena-v1/test/38",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 25.173800000018673,
+          "maxMs": 1.3702999999950407,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 35,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 42.76030000002356,
+          "maxMs": 1.9735000000073342,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "e73115fe-e35a-49c8-9097-c849c3cf2b7f"
+    },
+    {
+      "index": 79,
+      "seed": "arena-v1/test/39",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 48,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 33.474700000020675,
+          "maxMs": 1.2265999999945052,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 48,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 55.623100000069826,
+          "maxMs": 1.7023000000044703,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "056e98fc-b027-4c6d-aa4d-80a18a16a9de"
+    },
+    {
+      "index": 80,
+      "seed": "arena-v1/test/39",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 48,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 33.01210000010906,
+          "maxMs": 1.3027000000001863,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 48,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 55.851800000076764,
+          "maxMs": 1.7251000000105705,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "20b1c5e3-7195-4511-b6cd-2036933e0f70"
+    },
+    {
+      "index": 81,
+      "seed": "arena-v1/test/40",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 23.670700000046054,
+          "maxMs": 1.1956000000063796,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 40.898400000005495,
+          "maxMs": 1.7753999999986263,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "9bc16ef2-8540-4deb-85e0-e2666e23a557"
+    },
+    {
+      "index": 82,
+      "seed": "arena-v1/test/40",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 24.79309999999532,
+          "maxMs": 1.284799999993993,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 36,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 42.57890000000771,
+          "maxMs": 1.7535999999963678,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "dd247923-d048-4b39-b928-ab8140090860"
+    },
+    {
+      "index": 83,
+      "seed": "arena-v1/test/41",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 30.674400000018068,
+          "maxMs": 1.379000000000815,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 51.72919999998703,
+          "maxMs": 1.7960000000020955,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "53cadbe6-e496-45b4-babf-ec81cdfe8b3b"
+    },
+    {
+      "index": 84,
+      "seed": "arena-v1/test/41",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.2491999999329,
+          "maxMs": 1.2679999999963911,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 55.426999999952386,
+          "maxMs": 1.82390000000305,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "e25edb98-47c5-486b-85c0-de50294b24d5"
+    },
+    {
+      "index": 85,
+      "seed": "arena-v1/test/42",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 29.78069999998843,
+          "maxMs": 1.3760000000038417,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 50.49799999994866,
+          "maxMs": 1.7730000000010477,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "24501e86-0150-4320-8bd3-ecae0f108713"
+    },
+    {
+      "index": 86,
+      "seed": "arena-v1/test/42",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.099300000001676,
+          "maxMs": 1.3286999999982072,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 51.677699999985634,
+          "maxMs": 1.7234000000025844,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "f88aa8de-ebc2-497f-8783-ccc93d26fc07"
+    },
+    {
+      "index": 87,
+      "seed": "arena-v1/test/43",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 39,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 26.555399999997462,
+          "maxMs": 1.2836999999999534,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 39,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 45.74900000001071,
+          "maxMs": 1.8928999999916414,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "5b7f8df8-a1ec-4f0b-b309-a43579a265bf"
+    },
+    {
+      "index": 88,
+      "seed": "arena-v1/test/43",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 39,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 27.733599999948638,
+          "maxMs": 1.1521999999968102,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 39,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 48.33050000001094,
+          "maxMs": 1.7543000000005122,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "95685cda-b83f-4031-a075-179c2ad57600"
+    },
+    {
+      "index": 89,
+      "seed": "arena-v1/test/44",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 44.373300000006566,
+          "maxMs": 2.167300000000978,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 81.1364000000467,
+          "maxMs": 2.7624999999970896,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "a948e7b4-f421-473a-b312-7496d8269580"
+    },
+    {
+      "index": 90,
+      "seed": "arena-v1/test/44",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 37.160100000037346,
+          "maxMs": 1.3654999999998836,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 62.39090000001306,
+          "maxMs": 2.380300000004354,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "211e0081-dff4-44c9-921c-14adc4021625"
+    },
+    {
+      "index": 91,
+      "seed": "arena-v1/test/45",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 39.45899999991525,
+          "maxMs": 1.532099999996717,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 66.83579999995709,
+          "maxMs": 2.1199999999953434,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "dc5603f7-1740-4686-a4c1-b4d713d485bd"
+    },
+    {
+      "index": 92,
+      "seed": "arena-v1/test/45",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 39.985999999931664,
+          "maxMs": 1.3973000000114553,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 51,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 65.51859999999579,
+          "maxMs": 2.202000000004773,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "4d7c581a-2d2b-4643-ad33-ddb2b34af608"
+    },
+    {
+      "index": 93,
+      "seed": "arena-v1/test/46",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 31.279300000009243,
+          "maxMs": 1.3163999999960652,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 51.72060000002966,
+          "maxMs": 1.8003000000026077,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "6dca56f0-180e-4398-beda-f927cb5987bf"
+    },
+    {
+      "index": 94,
+      "seed": "arena-v1/test/46",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.35529999998107,
+          "maxMs": 1.8367999999900348,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 44,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 52.16240000001562,
+          "maxMs": 1.7926000000006752,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "168f976d-6c99-40fb-abd1-3b7dfdebd8c1"
+    },
+    {
+      "index": 95,
+      "seed": "arena-v1/test/47",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 32,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 28.51589999999851,
+          "maxMs": 1.9614000000001397,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 32,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 46.993500000055064,
+          "maxMs": 2.7440000000060536,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "1f208ce5-afc6-4491-91eb-7b001b6d8cca"
+    },
+    {
+      "index": 96,
+      "seed": "arena-v1/test/47",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 32,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 21.136300000027404,
+          "maxMs": 1.0336999999999534,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 32,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 36.76279999999679,
+          "maxMs": 1.5691999999980908,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "55bedd67-7e40-468e-8d9a-3bf33d334c85"
+    },
+    {
+      "index": 97,
+      "seed": "arena-v1/test/48",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 19.33770000001823,
+          "maxMs": 1.13289999999688,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.620499999975436,
+          "maxMs": 1.7532999999966705,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "975a51a1-e3b1-4127-b4b4-f56ee9133e0d"
+    },
+    {
+      "index": 98,
+      "seed": "arena-v1/test/48",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "draw",
+      "winners": [],
+      "stats": {
+        "追击手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 22.92760000000999,
+          "maxMs": 1.0954000000056112,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 27,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 42.38539999998466,
+          "maxMs": 2.0117999999929452,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "003a1fc3-ea43-4043-b69e-8a4578693d5d"
+    },
+    {
+      "index": 99,
+      "seed": "arena-v1/test/49",
+      "spawnOffset": 0,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "追击手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 30.542199999908917,
+          "maxMs": 1.3117999999958556,
+          "suicides": 0,
+          "deaths": 0
+        },
+        "闪避手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 51.352200000110315,
+          "maxMs": 1.7333000000216998,
+          "suicides": 0,
+          "deaths": 1
+        }
+      },
+      "record": "3ff26877-9b15-4646-8ccb-0878e7e5926c"
+    },
+    {
+      "index": 100,
+      "seed": "arena-v1/test/49",
+      "spawnOffset": 1,
+      "competitors": [
+        "追击手",
+        "闪避手"
+      ],
+      "result": "win",
+      "winners": [
+        "闪避手"
+      ],
+      "stats": {
+        "追击手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 32.47729999985313,
+          "maxMs": 0.9826999999932013,
+          "suicides": 0,
+          "deaths": 1
+        },
+        "闪避手": {
+          "decisions": 43,
+          "timeouts": 0,
+          "exceptions": 0,
+          "disconnects": 0,
+          "offlineDecisions": 0,
+          "totalMs": 57.615400000009686,
+          "maxMs": 1.7118000000191387,
+          "suicides": 0,
+          "deaths": 0
+        }
+      },
+      "record": "378f2683-5cca-40ef-b0ad-5eb9061f97a7"
+    }
+  ]
+}

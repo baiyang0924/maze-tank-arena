@@ -7,12 +7,14 @@ import {mask,unmask,PROTOCOL} from './protocol.mjs';
 
 export function recording(config,seats,seed,spawnOffset=0) {
   return {version:PROTOCOL,engineVersion:'1.0.0',id:randomUUID(),created:new Date().toISOString(),
-    config,seats,seed,spawnOffset,actionFormat:'每行对应一帧，按席位顺序，以低五位表示 forward/back/left/right/fire',actions:[]};
+    config,seats,seed,spawnOffset,actionFormat:'每行对应一帧，按席位顺序，以低五位表示 forward/back/left/right/fire',actions:[],checkpoints:[]};
 }
 export function advance(game,rec,actions) {
   if (game.phase==='finished') return;
   rec.actions.push(rec.seats.map(s=>mask(actions[s.id])));
   step(game,actions);
+  // 每 30 秒保存一次完整物理状态，长录像拖动进度时至多补算 899 帧。
+  if(game.tick%900===0) rec.checkpoints.push(structuredClone(game));
 }
 export function summary(rec,game,stats,code) {
   return {id:rec.id,created:rec.created,code,seed:rec.seed,ticks:game.tick,winners:[...game.winners],
@@ -24,11 +26,21 @@ export class RecordStore {
     this.dir=directory;
     fs.mkdirSync(directory,{recursive:true});
     this.index=[];
-    for (const fn of fs.readdirSync(directory).filter(x=>x.endsWith('.meta.json'))) {
-      try {this.index.push(JSON.parse(fs.readFileSync(path.join(directory,fn),'utf8')));} catch (err) {console.error('比赛索引读取失败',fn,err.message);}
+    this.cache=new Map();
+    this.known=new Set();
+    this.refresh();
+  }
+  refresh() {
+    if(Date.now()-this.lastRead<1000) return;
+    this.lastRead=Date.now();
+    // 批量赛在独立进程写入，只有原子落盘的元数据才对大厅可见。
+    for (const fn of fs.readdirSync(this.dir).filter(x=>x.endsWith('.meta.json')&&!this.known.has(x))) {
+      try {
+        this.index.push(JSON.parse(fs.readFileSync(path.join(this.dir,fn),'utf8')));
+        this.known.add(fn);
+      } catch (err) {console.error('比赛索引读取失败',fn,err.message);}
     }
     this.index.sort((a,b)=>b.created.localeCompare(a.created));
-    this.cache=new Map();
   }
   save(rec,game,stats,code) {
     rec.result=summary(rec,game,stats,code);
@@ -37,6 +49,7 @@ export class RecordStore {
     fs.renameSync(base+'.gz.tmp',base+'.json.gz');
     fs.writeFileSync(base+'.meta.tmp',JSON.stringify(rec.result));
     fs.renameSync(base+'.meta.tmp',base+'.meta.json');
+    this.known.add(rec.id+'.meta.json');
     this.index.unshift(rec.result);
     return rec.result;
   }
@@ -54,7 +67,10 @@ export class RecordStore {
     if (!entry) return null;
     const {rec}=entry;
     tick=Math.min(tick,rec.actions.length);
-    if (!entry.game || entry.game.tick>tick) entry.game=createGame(rec.config,rec.seats,rec.seed,rec.spawnOffset);
+    const checkpoint=rec.checkpoints?.findLast(s=>s.tick<=tick);
+    if (!entry.game || entry.game.tick>tick || (checkpoint && entry.game.tick<checkpoint.tick)) {
+      entry.game=checkpoint?structuredClone(checkpoint):createGame(rec.config,rec.seats,rec.seed,rec.spawnOffset);
+    }
     const game=entry.game;
     const replayStep=()=>step(game,Object.fromEntries(rec.actions[game.tick].map((bits,i)=>[rec.seats[i].id,unmask(bits)])));
     while (game.tick<tick) replayStep();
