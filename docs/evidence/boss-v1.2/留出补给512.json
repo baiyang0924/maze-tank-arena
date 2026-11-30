@@ -1,0 +1,10307 @@
+{
+  "split": "test",
+  "rules": "powerups",
+  "maps": 256,
+  "games": 512,
+  "decisionEveryTicks": 3,
+  "deadlineMs": 80,
+  "runtime": "v24.21.0",
+  "policySHA256": {
+    "boss": "129f203b943216effada24d3ee92e333d1c9ca8c9255d00e67b237af054ce31e",
+    "shared": "acf07f7f6f7e4544e4d7516b8a60fdaa30d8e32a06fe542c134aeb35798bfef1",
+    "baseline": "ef86a403eed9c304563d92aebf20c8d9d13d6562506337c176f2e11cfd6ea414"
+  },
+  "roundSeconds": 45,
+  "secondsPerTick": 0.03333333333333333,
+  "summary": {
+    "wins": 314,
+    "losses": 192,
+    "draws": 6,
+    "newShots": 5444,
+    "oldShots": 2022,
+    "newSuicides": 34,
+    "oldSuicides": 18
+  },
+  "bySpawn": [
+    {
+      "spawnOffset": 0,
+      "wins": 171,
+      "losses": 81,
+      "draws": 4
+    },
+    {
+      "spawnOffset": 1,
+      "wins": 143,
+      "losses": 111,
+      "draws": 2
+    }
+  ],
+  "winRate95ByMap": [
+    0.5703125,
+    0.65625
+  ],
+  "pickups": [
+    104,
+    58
+  ],
+  "timeouts": [
+    0,
+    0
+  ],
+  "latency": [
+    {
+      "decisions": 82417,
+      "meanMs": 0.23611625756820878,
+      "p95Ms": 0.587599999998929,
+      "maxMs": 3.4221999999990658
+    },
+    {
+      "decisions": 82417,
+      "meanMs": 0.03828790540787463,
+      "p95Ms": 0.09379999999998745,
+      "maxMs": 1.089600000000246
+    }
+  ],
+  "matches": [
+    {
+      "seed": "boss-duel-v2/test/0",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 249,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/0",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 573,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/1",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 378,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/1",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 715,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/2",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 280,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/2",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 256,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/3",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 986,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        17,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/3",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 887,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        16,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/4",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 726,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        18,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/4",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 408,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/5",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 399,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/5",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 412,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/6",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 476,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/6",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 247,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/7",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 477,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/7",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 286,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/8",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 728,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/8",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 355,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/9",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 200,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/9",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 429,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/10",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 360,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/10",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 199,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/11",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 401,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/11",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 334,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/12",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 166,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/12",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 605,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/13",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 337,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/13",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 301,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/14",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 511,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/14",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 585,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/15",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 587,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/15",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 397,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/16",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 436,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        13,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/16",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 280,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/17",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 334,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/17",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 802,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        21,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/18",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 323,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/18",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 292,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/19",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 586,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/19",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 604,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/20",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 354,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/20",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 493,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/21",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 852,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/21",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 963,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/22",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 356,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/22",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 597,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/23",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/23",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 441,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        3,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/24",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 159,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/24",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 403,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/25",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 340,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/25",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 415,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/26",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 349,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/26",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 711,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/27",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 411,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        3
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/27",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 542,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/28",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 198,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/28",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 252,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/29",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 371,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/29",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 750,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        19,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/30",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 520,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/30",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 370,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/31",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 345,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/31",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 490,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/32",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 421,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/32",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 223,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/33",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 410,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/33",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 217,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/34",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 558,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/34",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 230,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/35",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 870,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/35",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 691,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/36",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 418,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/36",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 731,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        17,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/37",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 476,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/37",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1133,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        29,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/38",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 549,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/38",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 287,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/39",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 356,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/39",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 768,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/40",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 514,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        3
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/40",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 592,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/41",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 394,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/41",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 336,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/42",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1035,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        26,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/42",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 526,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/43",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 396,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/43",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 314,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/44",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 256,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/44",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 268,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/45",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 653,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/45",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 452,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/46",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 582,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        11
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/46",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 593,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/47",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 399,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/47",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 508,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/48",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 189,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/48",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 634,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/49",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 832,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/49",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 252,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/50",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 452,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/50",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/51",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 630,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/51",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 857,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/52",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 430,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/52",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 235,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/53",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 389,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/53",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 483,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/54",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 242,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/54",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 123,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/55",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 633,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/55",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 496,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/56",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 205,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/56",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 332,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/57",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 572,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/57",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 609,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/58",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 384,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        2
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/58",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 190,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/59",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 324,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/59",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 458,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/60",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 277,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        9,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/60",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 173,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/61",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/61",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 438,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/62",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1007,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        28,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/62",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 516,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/63",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 757,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/63",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1096,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        21,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/64",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 731,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/64",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 590,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/65",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 346,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/65",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 362,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/66",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 320,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/66",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 258,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/67",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 497,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/67",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 588,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        12,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/68",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 563,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/68",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 374,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/69",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 561,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/69",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 658,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/70",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 195,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/70",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 207,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/71",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 552,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/71",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1066,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        19,
+        16
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/72",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 267,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/72",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 345,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/73",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 404,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/73",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 446,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        9
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/74",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 224,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/74",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 299,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/75",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 622,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/75",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 496,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/76",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 277,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/76",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 151,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/77",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 551,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/77",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 668,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/78",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 225,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/78",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 379,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/79",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 414,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/79",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 949,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/80",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 158,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/80",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 361,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/81",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 601,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/81",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 839,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/82",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 207,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/82",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 272,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/83",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 470,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/83",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 529,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/84",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1000,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        26,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/84",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 450,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/85",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 809,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/85",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 575,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/86",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/86",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 389,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/87",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 512,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/87",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 458,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/88",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 281,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/88",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 210,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/89",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 700,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/89",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 684,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/90",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 492,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/90",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 218,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/91",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 356,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/91",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 120,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/92",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 267,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/92",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 932,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        22,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/93",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 308,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/93",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 190,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/94",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 968,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        22,
+        10
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/94",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 508,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/95",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1134,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        23,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/95",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 486,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/96",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 131,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/96",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 301,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/97",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 511,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/97",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 529,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/98",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 309,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/98",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 257,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/99",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 554,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/99",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 568,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        14,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/100",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 733,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        19,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/100",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 278,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/101",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 743,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        16,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/101",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 327,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/102",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 464,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/102",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 437,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/103",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 344,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/103",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/104",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 412,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/104",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 292,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/105",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 235,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/105",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 412,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        8
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/106",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 307,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        9,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/106",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 405,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/107",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 452,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/107",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 667,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/108",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 363,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/108",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 242,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        4
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/109",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 464,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/109",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 328,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/110",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 276,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/110",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 351,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        7,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/111",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 388,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/111",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 338,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/112",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 484,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        8
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/112",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 234,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/113",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 727,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/113",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 460,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/114",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 468,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/114",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 326,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/115",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 518,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/115",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 604,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/116",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 400,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/116",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 444,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/117",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 310,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/117",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 208,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/118",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 241,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/118",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/119",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 960,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        6
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/119",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 395,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/120",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 244,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/120",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 533,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/121",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 455,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/121",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 173,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/122",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 866,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        31,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/122",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 343,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/123",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 889,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        8
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/123",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 347,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/124",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 377,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/124",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 424,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        9,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/125",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 408,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/125",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 772,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        17,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/126",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 383,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/126",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 404,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/127",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 724,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/127",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 369,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/128",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 381,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/128",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 323,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/129",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 400,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/129",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 666,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/130",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 323,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/130",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 274,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/131",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 449,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/131",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 491,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/132",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 358,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/132",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 435,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/133",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 279,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/133",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 283,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/134",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 254,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/134",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 671,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/135",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 440,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/135",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 515,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/136",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 509,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/136",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 259,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/137",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 445,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/137",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 381,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/138",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 302,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/138",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 387,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/139",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 675,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/139",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 380,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/140",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 228,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/140",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1190,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        27,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/141",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 632,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        14,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/141",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 640,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/142",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 379,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/142",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 303,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/143",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 698,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/143",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 408,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/144",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 196,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/144",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 824,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        21,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/145",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 360,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/145",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 356,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/146",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 320,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/146",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/147",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 293,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/147",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 704,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        15,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/148",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 271,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/148",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 301,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/149",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 615,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/149",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 616,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/150",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        2,
+        1
+      ],
+      "shots": [
+        34,
+        20
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/150",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 328,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/151",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 499,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/151",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 766,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/152",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 837,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        27,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/152",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 111,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/153",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 860,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/153",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 496,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/154",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 506,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/154",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 276,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/155",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 805,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        22,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/155",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 963,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        20,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/156",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 261,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/156",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 331,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/157",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 375,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/157",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 278,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/158",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 290,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/158",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 241,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/159",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 332,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/159",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1134,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        26,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/160",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 667,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/160",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 812,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        12
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/161",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 411,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        9,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/161",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 637,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        14,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/162",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 587,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/162",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 483,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/163",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 375,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/163",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 497,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        8,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/164",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 889,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        21,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/164",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 234,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/165",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 629,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/165",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1168,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        30,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/166",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 886,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/166",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 118,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/167",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 605,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/167",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 405,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/168",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 784,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        19,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/168",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 499,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/169",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 555,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/169",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 527,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/170",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 232,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/170",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 259,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/171",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 542,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        9,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/171",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        28,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/172",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 353,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        4
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/172",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 606,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        17,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/173",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 655,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/173",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 326,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/174",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 610,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/174",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/175",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 503,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/175",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 678,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        6
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/176",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 473,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        15,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/176",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 312,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/177",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 460,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/177",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 377,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/178",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1002,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        27,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/178",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 254,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/179",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 334,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/179",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 925,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        21,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/180",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 578,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        15,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/180",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 415,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/181",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 1015,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        30,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/181",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 645,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/182",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 421,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        12,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/182",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 293,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/183",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 395,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        5
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/183",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 619,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        16,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/184",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 886,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        25,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/184",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 644,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        17,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/185",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 547,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/185",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 211,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        2
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/186",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 523,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/186",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 784,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/187",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 362,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/187",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 449,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/188",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 307,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/188",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 212,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/189",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 258,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/189",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 499,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/190",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 792,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/190",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1164,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        23,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/191",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 686,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/191",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 910,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/192",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 215,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/192",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 259,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/193",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 836,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        18,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/193",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 348,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/194",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 337,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/194",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 492,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        13,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/195",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 499,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/195",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 441,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/196",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 281,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/196",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 239,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/197",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 373,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/197",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 589,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/198",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 611,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/198",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 690,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/199",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 839,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        20,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/199",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 495,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/200",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 227,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/200",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 151,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/201",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 370,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/201",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 398,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/202",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 564,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/202",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 234,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/203",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 508,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/203",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1215,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        8
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/204",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 145,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/204",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 439,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        12,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/205",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 456,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/205",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 302,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/206",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 208,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/206",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 527,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/207",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 355,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/207",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 229,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/208",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 288,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/208",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 292,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/209",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 657,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/209",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 352,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/210",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 329,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/210",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 332,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        8,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/211",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 877,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        17,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/211",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 502,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/212",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 151,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/212",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 729,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        16,
+        11
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/213",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 311,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/213",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 257,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/214",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 441,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/214",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 376,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/215",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 667,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        14,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/215",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 461,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/216",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 259,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/216",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 155,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/217",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        35,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/217",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 211,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/218",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 84,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        2,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/218",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 692,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/219",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 264,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/219",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "draws",
+      "ticks": 1350,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        33,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/220",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 314,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/220",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 487,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        13,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/221",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 684,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        19,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/221",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 455,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/222",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 232,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/222",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 452,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        8
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/223",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 313,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        3,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/223",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 458,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/224",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 214,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/224",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 136,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/225",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 279,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/225",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 141,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        1,
+        0
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/226",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 377,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/226",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 1124,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        27,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/227",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 607,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        1
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/227",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 632,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/228",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 440,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/228",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 444,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/229",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 659,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/229",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 518,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/230",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 190,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/230",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 212,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/231",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1163,
+      "pickups": [
+        2,
+        0
+      ],
+      "shots": [
+        28,
+        7
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/231",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 445,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/232",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 150,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/232",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1236,
+      "pickups": [
+        0,
+        2
+      ],
+      "shots": [
+        39,
+        13
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/233",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 709,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/233",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 1338,
+      "pickups": [
+        1,
+        1
+      ],
+      "shots": [
+        23,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/234",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 375,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        6,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/234",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 287,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        8,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/235",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 820,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/235",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 390,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        6,
+        3
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/236",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 213,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/236",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 363,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/237",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 1281,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        32,
+        14
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/237",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 600,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        2
+      ],
+      "suicides": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/238",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 248,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/238",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 486,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        9,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/239",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 522,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/239",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 408,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/240",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 730,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        20,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/240",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 168,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/241",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 749,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        10
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/241",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 462,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        10,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/242",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 179,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/242",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 211,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        4,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/243",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 380,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/243",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 386,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/244",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 376,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/244",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 173,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/245",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 391,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        5,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/245",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 691,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/246",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 478,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        9,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/246",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 319,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/247",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 643,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        16,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/247",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 315,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/248",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 334,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/248",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 447,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/249",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 827,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        20,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/249",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 239,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        5,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/250",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "losses",
+      "ticks": 296,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        7,
+        4
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/250",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 736,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        17,
+        9
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/251",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 715,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        3
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/251",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 728,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/252",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 478,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/252",
+      "cols": 6,
+      "rows": 5,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 301,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        11,
+        0
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/253",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 399,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        10,
+        1
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/253",
+      "cols": 10,
+      "rows": 7,
+      "spawnOffset": 1,
+      "result": "losses",
+      "ticks": 699,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        14,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/254",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 379,
+      "pickups": [
+        0,
+        1
+      ],
+      "shots": [
+        10,
+        5
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/254",
+      "cols": 8,
+      "rows": 6,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 985,
+      "pickups": [
+        1,
+        0
+      ],
+      "shots": [
+        29,
+        15
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/255",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 0,
+      "result": "wins",
+      "ticks": 448,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        11,
+        2
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": "boss-duel-v2/test/255",
+      "cols": 12,
+      "rows": 8,
+      "spawnOffset": 1,
+      "result": "wins",
+      "ticks": 573,
+      "pickups": [
+        0,
+        0
+      ],
+      "shots": [
+        15,
+        6
+      ],
+      "suicides": [
+        0,
+        0
+      ]
+    }
+  ]
+}

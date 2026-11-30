@@ -1,0 +1,166 @@
+import {BODY_RADIUS, SHOT_RADIUS, mazeIndex} from './maze.mjs';
+import {circleTime,firstWall,slide,travel,wrap} from './physics.mjs';
+import {TICK_RATE} from './config.mjs';
+
+const history=new WeakMap();
+const routeDistances=new WeakMap();
+const gap=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const bearing=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const hitRadius=BODY_RADIUS+SHOT_RADIUS;
+
+function cellOf(maze,p){return Math.floor(p.y/maze.cell)*maze.cols+Math.floor(p.x/maze.cell);}
+function hops(maze,from,to) {
+  let cached=routeDistances.get(maze);
+  if(!cached){cached=new Map();routeDistances.set(maze,cached);}
+  if(!cached.has(from)){
+    const {edges}=mazeIndex(maze), distances=new Int16Array(edges.length).fill(-1),queue=[from];
+    distances[from]=0;
+    for(let i=0;i<queue.length;i++) for(const next of edges[queue[i]])if(distances[next]<0){
+      distances[next]=distances[queue[i]]+1;queue.push(next);
+    }
+    cached.set(from,distances);
+  }
+  return cached.get(from)[to];
+}
+
+function nearbySupply(o,target) {
+  if(!o.config.powerups || !o.items.length)return null;
+  const maze=o.maze,from=cellOf(maze,o.self),to=cellOf(maze,target);
+  const direct=hops(maze,from,to);
+  let best=null,least=Infinity;
+  for(const item of o.items){
+    if(item.type==='shield'?o.self.shield:o.self.rapid>60)continue;
+    const via=cellOf(maze,item),a=hops(maze,from,via);
+    if(a<0 || a>3)continue;
+    const detour=a+hops(maze,via,to)-direct;
+    if(detour>2 || (a===3 && detour>0))continue;
+    const cost=a+.9*detour+gap(o.self,item)/maze.cell*.15-(item.type==='shield'?.5:0);
+    if(cost<least){best=item;least=cost;}
+  }
+  return best;
+}
+
+// 只从同一席位前一次公开观测估算位移。新地图、回合或不连续的观测不沿用速度。
+function velocities(o) {
+  let players=history.get(o.maze);
+  if(!players){players=new Map();history.set(o.maze,players);}
+  const last=players.get(o.self.id);
+  if(last?.tick===o.tick) return last.velocity;
+  const dt=last?(o.tick-last.tick)/TICK_RATE:0;
+  const positions=new Map(),velocity=new Map();
+  for(const tank of o.enemies) {
+    positions.set(tank.id,{x:tank.x,y:tank.y,angle:tank.angle});
+    const old=last?.positions.get(tank.id);
+    if(old && dt>0 && dt<=.3) {
+      const vx=(tank.x-old.x)/dt,vy=(tank.y-old.y)/dt;
+      if(Math.hypot(vx,vy)<=o.config.tankSpeed+1)
+        velocity.set(tank.id,{vx,vy,turn:wrap(tank.angle-old.angle)/dt});
+    }
+  }
+  players.set(o.self.id,{tick:o.tick,positions,velocity});
+  return velocity;
+}
+
+function targetModel(o,tank,velocity,pursuit) {
+  const vx=velocity?.vx??0, vy=velocity?.vy??0;
+  const points=[tank],approach=[tank],m={...tank},chaser={...tank},speed=Math.hypot(vx,vy);
+  // 除保持当前位置外，预测当前运动趋势，以及沿通路接近我方的可能位置。
+  // 两条轨迹都受车体、墙角和实际转向速度限制，不读取对手输入。
+  for(let i=0;i<6;i++){
+    if(speed) {
+      const a=Math.atan2(vy,vx)+(velocity?.turn??0)*Math.min(.35,(i+.5)*.25);
+      slide(o.maze,m,Math.cos(a)*speed*.25,Math.sin(a)*speed*.25);
+    }
+    points.push({x:m.x,y:m.y});
+    const waypoint=pursuit({maze:o.maze,self:chaser},o.self), delta=wrap(bearing(chaser,waypoint)-chaser.angle);
+    chaser.angle+=Math.min(o.config.turnSpeed*.25,Math.max(-o.config.turnSpeed*.25,delta));
+    if(Math.abs(delta)<1.05)slide(o.maze,chaser,Math.cos(chaser.angle)*o.config.tankSpeed*.25,Math.sin(chaser.angle)*o.config.tankSpeed*.25);
+    approach.push({x:chaser.x,y:chaser.y});
+  }
+  return {tank,points,approach,moving:speed>5};
+}
+
+function targetAt(model,time,points=model.points) {
+  const t=Math.max(0,Math.min(points.length-1,time*4)), i=Math.min(points.length-2,Math.floor(t)), part=t-i;
+  const a=points[i],b=points[i+1];
+  return {x:a.x+(b.x-a.x)*part,y:a.y+(b.y-a.y)*part};
+}
+
+function lane(o,origin,angle,models) {
+  const {config:c}=o,v=c.bulletSpeed, shot={x:origin.x,y:origin.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,bounces:0};
+  let time=-14/v,best=0,blocked=false;
+  const duration=Math.min(c.bulletLife+14/v,Math.max(3.8,Math.min(6,gap(origin,models[0].tank)/v+1.4)));
+  travel(o.maze,shot,duration,Math.min(c.maxBounces,4),(s,dx,dy,dt)=>{
+    let blocker=Infinity;
+    if(c.friendlyFire) for(const a of o.allies)
+      blocker=Math.min(blocker,circleTime(s.x,s.y,dx,dy,a.x,a.y,hitRadius));
+    if(c.selfDamage && s.bounces && time<1.6) {
+      blocker=Math.min(blocker,circleTime(s.x,s.y,dx,dy,origin.x,origin.y,hitRadius+1));
+    }
+    const part=Math.min(1,blocker),len2=dx*dx+dy*dy;
+    if(len2>.00001)for(const model of models) {
+      const candidates=[{p:model.tank,weight:model.moving?.66:1}];
+      const approx=Math.max(0,Math.min(part,((model.tank.x-s.x)*dx+(model.tank.y-s.y)*dy)/len2));
+      const at=time+dt*approx;
+      if(model.moving)candidates.push({p:targetAt(model,at),weight:1});
+      if(at>.18)candidates.push({p:targetAt(model,at,model.approach),weight:.49});
+      for(const {p,weight} of candidates) {
+        const k=Math.max(0,Math.min(part,((p.x-s.x)*dx+(p.y-s.y)*dy)/len2));
+        const distance=Math.hypot(s.x+dx*k-p.x,s.y+dy*k-p.y),flight=Math.max(0,time+dt*k);
+        const quality=Math.max(0,1-Math.max(0,distance-4)/29);
+        const score=weight*quality/(1+.17*flight+.045*s.bounces);
+        best=Math.max(best,score);
+      }
+    }
+    if(Number.isFinite(blocker)){blocked=true;return true;}
+    time+=dt;return false;
+  });
+  // 穿越己方车体前仍然可能击中敌人；不以不确定的擦边机会冒自伤或友伤风险。
+  return blocked && best<.80?0:best;
+}
+
+export function bossPlan(o,waypoint,steer,evade,pursuit) {
+  const {self,config:c}=o;
+  const nearby=[...o.enemies].sort((a,b)=>gap(self,a)-gap(self,b));
+  const speed=velocities(o);
+  // 近处几个对手都在隔墙后时，仍保留一名可直射的对手，限制混战中的搜索成本。
+  const visible=nearby.length>3?nearby.find(t=>!firstWall(o.maze,self.x,self.y,t.x-self.x,t.y-self.y)):null;
+  const targets=[...new Set([nearby[0],...(visible?[visible]:[]),...nearby])].slice(0,3);
+  const models=targets.map(t=>targetModel(o,t,speed.get(t.id),pursuit));
+  const follow=bearing(self,waypoint), range=gap(self,nearby[0]);
+  const bearings=[self.angle,follow];
+  for(const model of models) {
+    const intercept=gap(self,model.tank)/c.bulletSpeed;
+    bearings.push(bearing(self,model.tank),bearing(self,targetAt(model,intercept)),
+      bearing(self,targetAt(model,intercept,model.approach)));
+  }
+  // 扫描离散朝向只用于寻找值得追踪的反弹路线。开火前用真实转向后的位置重新验证一次。
+  if(range<340)for(let i=0;i<24;i++)bearings.push(self.angle+i*Math.PI/12);
+  let heading=follow,bestValue=.28;
+  for(const a of bearings) {
+    const quality=lane(o,self,a,models),turn=Math.abs(wrap(a-self.angle));
+    const value=quality-.10*turn;
+    if(value>bestValue){bestValue=value;heading=a;}
+  }
+  let aiming=bestValue>.28;
+  if(!aiming || (range>145 && bestValue<.55)) {
+    const item=nearbySupply(o,nearby[0]);
+    if(item){heading=bearing(self,pursuit(o,item));aiming=false;}
+  }
+  const delta=wrap(heading-self.angle);
+  const enemyGun=nearby[0],gunError=Math.abs(wrap(bearing(enemyGun,self)-enemyGun.angle));
+  const backing=aiming && range<175 && Math.abs(delta)<.65 && gunError<.8 && enemyGun.cooldown<7;
+  const moving={...steer(delta,c),forward:!backing&&Math.abs(delta)<1.1,back:backing,fire:false};
+  const plan=evade(o,moving,.97);
+  if(self.cooldown>3 || self.bulletsInFlight>=self.ammoLimit)return plan;
+  // 三帧共享一次动作。模拟第一帧真正可开火的位置，允许转弯、后退或躲弹时同时开火。
+  const pose={...self};
+  const steps=Math.max(1,self.cooldown),turn=Number(plan.right)-Number(plan.left);
+  const move=plan.forward?c.tankSpeed:plan.back?-c.tankSpeed*.72:0;
+  for(let i=0;i<steps;i++) {
+    pose.angle+=turn*c.turnSpeed/TICK_RATE;
+    if(move)slide(o.maze,pose,Math.cos(pose.angle)*move/TICK_RATE,Math.sin(pose.angle)*move/TICK_RATE,[...nearby,...o.allies]);
+  }
+  const score=lane(o,pose,pose.angle,models);
+  return {...plan,fire:score>.43};
+}

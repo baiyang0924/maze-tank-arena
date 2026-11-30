@@ -1,6 +1,7 @@
 import {BODY_RADIUS, SHOT_RADIUS, WALL_HALF, mazeIndex, seedNumber} from './maze.mjs';
 import {firstWall, circleTime, travel, slide, wrap} from './physics.mjs';
 import {TICK_RATE} from './config.mjs';
+import {bossPlan} from './boss.mjs';
 
 const navigation = new WeakMap();
 const angleTo=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
@@ -126,23 +127,27 @@ function riskAt(segments,x,y,vx,vy,start,end) {
     const ux=seg.vx-vx,uy=seg.vy-vy;
     const dt=Math.max(0,Math.min(b-a,-(px*ux+py*uy)/(ux*ux+uy*uy||1)));
     const d=Math.hypot(px+ux*dt,py+uy*dt);
-    if(d<27) risk=Math.max(risk,((27-d)+(d<15?90:0))/(.35+a+dt));
+    if(d<27) risk=Math.max(risk,(seg.weight??1)*((27-d)+(d<15?90:0))/(.35+a+dt));
+  }
+  return risk;
+}
+
+function rollMotion(o,segments,control,from,until,tank,obstacles=[]) {
+  const c=o.config, dt=.075;
+  const turn=Number(control.right)-Number(control.left);
+  const speed=control.forward?c.tankSpeed:control.back?-c.tankSpeed*.72:0;
+  let risk=0;
+  for(let t=from;t<until-.001;t+=dt) {
+    const slice=Math.min(dt,until-t), x=tank.x,y=tank.y;
+    tank.angle+=turn*c.turnSpeed*slice;
+    if(speed) slide(o.maze,tank,Math.cos(tank.angle)*speed*slice,Math.sin(tank.angle)*speed*slice,obstacles);
+    risk=Math.max(risk,riskAt(segments,x,y,(tank.x-x)/slice,(tank.y-y)/slice,t,t+slice));
   }
   return risk;
 }
 
 function safetyScore(o,segments,control,horizon) {
-  const tank={...o.self}, c=o.config, dt=.075;
-  const turn=Number(control.right)-Number(control.left);
-  const speed=control.forward?c.tankSpeed:control.back?-c.tankSpeed*.72:0;
-  let risk=0;
-  for(let t=0;t<horizon-.001;t+=dt) {
-    const slice=Math.min(dt,horizon-t), x=tank.x,y=tank.y;
-    tank.angle+=turn*c.turnSpeed*slice;
-    if(speed) slide(o.maze,tank,Math.cos(tank.angle)*speed*slice,Math.sin(tank.angle)*speed*slice);
-    risk=Math.max(risk,riskAt(segments,x,y,(tank.x-x)/slice,(tank.y-y)/slice,t,t+slice));
-  }
-  return risk;
+  return rollMotion(o,segments,control,0,horizon,{...o.self});
 }
 
 function evade(o,plan,horizon) {
@@ -161,13 +166,64 @@ function evade(o,plan,horizon) {
   return best;
 }
 
+function bossEvade(o,plan,horizon) {
+  const segments=predictedThreats(o,horizon),c=o.config;
+  const obstacles=[...o.enemies,...o.allies];
+  for(const enemy of o.enemies) {
+    const range=dist(enemy,o.self);
+    if(range>c.bulletSpeed*horizon+35 || enemy.bulletsInFlight>=enemy.ammoLimit)continue;
+    const direct=angleTo(enemy,o.self), bearingError=wrap(direct-enemy.angle);
+    const ready=Math.max(0,enemy.cooldown-1)/TICK_RATE;
+    // 对已公开的炮口朝向作两个有界假设：立即发射，或在可行转向后对准当前我方位置。
+    // 这些尚未存在的子弹权重较低，真正的来弹仍然优先。
+    const rays=[[enemy.angle,ready,.31]];
+    if(Math.abs(bearingError)<1.2)rays.push([direct,Math.max(ready,Math.abs(bearingError)/c.turnSpeed),.275]);
+    for(const [angle,delay,weight] of rays) {
+      if(delay>=horizon)continue;
+      const shot={x:enemy.x,y:enemy.y,vx:Math.cos(angle)*c.bulletSpeed,vy:Math.sin(angle)*c.bulletSpeed,bounces:0};
+      let time=delay-14/c.bulletSpeed;
+      travel(o.maze,shot,Math.min(c.bulletLife,horizon-time),Math.min(c.maxBounces,3),(s,dx,dy,dt)=>{
+        segments.push({x:s.x,y:s.y,vx:s.vx,vy:s.vy,start:time,end:time+dt,weight});
+        time+=dt;return false;
+      });
+    }
+  }
+  if(!segments.length)return plan;
+  let best=plan,bestRisk=rollMotion(o,segments,plan,0,horizon,{...o.self},obstacles);
+  if(bestRisk<1)return best;
+  const candidates=[plan,...escapeOptions];
+  for(const option of candidates) {
+    const pose={...o.self}, fork=.22;
+    const near=rollMotion(o,segments,option,0,fork,pose,obstacles);
+    const deviation=Number(plan.forward!==option.forward)+Number(plan.back!==option.back)+
+      Number(plan.left!==option.left)+Number(plan.right!==option.right);
+    const bias=deviation*.5;
+    if(near+bias>=bestRisk)continue;
+    let tail=Infinity;
+    for(const after of [option,...escapeOptions]) {
+      const r=rollMotion(o,segments,after,fork,horizon,{...pose},obstacles);
+      tail=Math.min(tail,r);
+      if(tail<=near || tail<.05)break;
+    }
+    const risk=Math.max(near,tail)+bias;
+    if(risk<bestRisk){best=option;bestRisk=risk;}
+    if(bestRisk<.01)return best;
+  }
+  return best;
+}
+
+const escapeOptions=['forward','back','idle'].flatMap(motion=>['straight','left','right'].map(turn=>({
+  forward:motion==='forward',back:motion==='back',left:turn==='left',right:turn==='right',fire:false
+})));
+
 export function botAction(o,difficulty=o?.config?.difficulty??'boss') {
   const idle=stop();
   if(!o?.self.alive || o.phase!=='playing' || !o.enemies.length) return idle;
   const {self,config}=o;
   const target=o.enemies.reduce((nearest,t)=>dist(self,t)<dist(self,nearest)?t:nearest);
   const waypoint=pursuit(o,target), follow=angleTo(self,waypoint);
-  const advanced=difficulty==='boss'||difficulty==='hard', easy=difficulty==='easy';
+  if(difficulty==='boss')return bossPlan(o,waypoint,steering,bossEvade,pursuit);
+  const advanced=difficulty==='hard', easy=difficulty==='easy';
   const reflections=advanced || difficulty==='laika';
   const aim=aimedAngle(o,target,reflections);
   const goal=aim??follow, delta=wrap(goal-self.angle);
@@ -184,6 +240,6 @@ export function botAction(o,difficulty=o?.config?.difficulty??'boss') {
     if((o.tick+seedNumber(self.id))%85<30) return idle;
     if((o.tick>>3)%3===0) plan.fire=false;
   }
-  if(advanced || difficulty==='laika') return evade(o,plan,difficulty==='boss'?.9:.52);
+  if(advanced || difficulty==='laika') return evade(o,plan,.52);
   return plan;
 }

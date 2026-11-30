@@ -1,0 +1,55 @@
+{
+  "version": "1.1",
+  "viewport": [
+    1280,
+    720
+  ],
+  "before": {
+    "canvas": {
+      "x": 138.484375,
+      "y": 134.828125,
+      "width": 709.015625,
+      "height": 504
+    },
+    "pause": {
+      "x": 57.59375,
+      "y": 651.828125,
+      "width": 84,
+      "height": 38
+    },
+    "scroll": 86,
+    "sameCanvas": true
+  },
+  "paused": {
+    "canvas": {
+      "x": 138.484375,
+      "y": 220.828125,
+      "width": 709.015625,
+      "height": 504
+    },
+    "pause": {
+      "x": 437.984375,
+      "y": 502.5,
+      "width": 110,
+      "height": 38
+    },
+    "scroll": 0,
+    "sameCanvas": false
+  },
+  "resumed": {
+    "canvas": {
+      "x": 138.484375,
+      "y": 220.828125,
+      "width": 709.015625,
+      "height": 504
+    },
+    "pause": {
+      "x": 57.59375,
+      "y": 737.828125,
+      "width": 84,
+      "height": 38
+    },
+    "scroll": 0,
+    "sameCanvas": false
+  }
+}

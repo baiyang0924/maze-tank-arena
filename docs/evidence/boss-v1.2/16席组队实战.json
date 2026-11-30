@@ -1,0 +1,42 @@
+{
+  "seats": 16,
+  "teams": 4,
+  "batches": 1200,
+  "batchP95Ms": 9.83680000000004,
+  "batchMaxMs": 15.436999999999998,
+  "deadlineMsPerSeat": 80,
+  "rounds": [
+    {
+      "index": 0,
+      "ticks": 900,
+      "winners": [],
+      "timeouts": 0,
+      "exceptions": 0,
+      "shots": 196
+    },
+    {
+      "index": 1,
+      "ticks": 900,
+      "winners": [],
+      "timeouts": 0,
+      "exceptions": 0,
+      "shots": 213
+    },
+    {
+      "index": 2,
+      "ticks": 900,
+      "winners": [],
+      "timeouts": 0,
+      "exceptions": 0,
+      "shots": 155
+    },
+    {
+      "index": 3,
+      "ticks": 900,
+      "winners": [],
+      "timeouts": 0,
+      "exceptions": 0,
+      "shots": 205
+    }
+  ]
+}

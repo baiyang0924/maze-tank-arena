@@ -1,0 +1,26 @@
+{
+  "at": "2026-11-30T04:08:56.838Z",
+  "browser": "160.0.8171.0",
+  "seed": 212,
+  "sendDelayMs": {
+    "KeyW.keydown": 0.2,
+    "KeyW.keyup": 0,
+    "KeyA.keydown": 0,
+    "KeyA.keyup": 0.2,
+    "KeyS.keydown": 0,
+    "KeyS.keyup": 0,
+    "KeyD.keydown": 0,
+    "KeyD.keyup": 0,
+    "Space.keydown": 0,
+    "Space.keyup": 0
+  },
+  "pressToFirstAuthoritativeMotionMs": 14.5,
+  "pressToFirstCanvasMotionMs": 14.8,
+  "sustainedTurnSampleMs": 401.6,
+  "authoritativeAngles": 7,
+  "displayedAngles": 84,
+  "fireFrames": 1,
+  "forwardTapFrames": 1,
+  "shots": 1,
+  "pointerRelease": true
+}

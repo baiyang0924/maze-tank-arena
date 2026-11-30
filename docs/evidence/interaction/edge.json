@@ -1,0 +1,76 @@
+{
+  "at": "2026-11-30T04:07:23.934Z",
+  "browserName": "Microsoft Edge",
+  "headless": true,
+  "checks": {
+    "quickStart": {
+      "seed": 103439,
+      "seats": [
+        {
+          "id": "p1",
+          "type": "local",
+          "difficulty": "boss"
+        },
+        {
+          "id": "p2",
+          "type": "bot",
+          "difficulty": "boss"
+        }
+      ],
+      "local": "p1"
+    },
+    "fullscreen": {
+      "native": true,
+      "before": {
+        "x": 120.5390625,
+        "y": 141,
+        "width": 815.921875,
+        "height": 580
+      },
+      "after": {
+        "x": 54.546875,
+        "y": 46,
+        "width": 1003.03125,
+        "height": 713
+      }
+    },
+    "turn": {
+      "before": 2.214297435588181,
+      "after": 1.8942974355881808
+    },
+    "fire": {
+      "shots": 1,
+      "bullet": {
+        "canvasX": 797,
+        "canvasY": 236,
+        "verifiedPixels": 65,
+        "fill": "#ffe3a1",
+        "id": 1,
+        "owner": "p1"
+      }
+    },
+    "pauseResume": {
+      "pausedTick": 35,
+      "pausedMs": 260,
+      "resumedTick": 36
+    },
+    "exitFullscreen": {
+      "normal": true,
+      "restored": {
+        "x": 120.5390625,
+        "y": 141,
+        "width": 815.921875,
+        "height": 580
+      }
+    }
+  },
+  "errors": [],
+  "browserVersion": "158.0.4370.45",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+  "viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1.25
+  },
+  "pass": true
+}
