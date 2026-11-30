@@ -11,7 +11,7 @@ import {RecordStore} from './records.mjs';
 import {DEFAULT_CONFIG} from '../engine/index.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'};
 function addresses(port) {
   return Object.entries(os.networkInterfaces()).sort(([a],[b])=>Number(/wlan|wi-fi/i.test(b))-Number(/wlan|wi-fi/i.test(a)))
     .flatMap(([,arr])=>arr.filter(i=>i.family==='IPv4'&&!i.internal&&!i.address.startsWith('169.254.')).map(i=>'http://'+i.address+':'+port));
@@ -29,7 +29,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     try {
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
-      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.3.0',defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
+      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.4.0',defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
       if(route.startsWith('/api/')) store.refresh();
       if(route==='/api/records' || route==='/api/leaderboard') {
         const records=sharedRoom?store.index.filter(r=>sharedRoom.records.has(r.id)):store.index;

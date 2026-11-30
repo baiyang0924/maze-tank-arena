@@ -356,20 +356,21 @@ function home() {
     '</button>';
   const key = keys[0];
   main.innerHTML =
-    '<section class="hero"><div class="corner tl"></div><div class="corner br"></div><div class="hero-copy"><div class="hero-kicker">迷宫坦克算法竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>快速开战挑战首领。拾取六种补给，用追踪导弹、反弹炮弹和电磁炮争夺迷宫。</p><div class="hero-buttons">' +
+    '<section class="hero"><img class="hero-art" src="/art/arena-keyart.webp" alt="" fetchpriority="high"><div class="hero-copy"><div class="hero-kicker">迷宫坦克竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>进入迷宫挑战首领，或与好友组队交锋。</p><div class="hero-buttons">' +
     button('quick', '快速开战', 'play', 'primary') +
     button('join', '加入房间', 'enter', 'subtle') +
-    '</div></div><div class="hero-stage"><canvas id="preview" aria-label="等距迷宫沙盘，三台坦克与反弹弹道"></canvas></div><div class="preview-label"><span>战场预览</span></div><button class="preview-toggle" data-act="preview" aria-label="暂停战场预览">' +
-    icon('pause') +
-    '</button></section>' +
+    '</div></div></section>' +
     '<section class="home-section"><div class="section-heading">' +
-    sectionTitle('对战模式', 'MATCH MODES') +
+    '<h2>对战模式</h2>' +
     '</div><div class="mode-grid">' +
     mode('mode-local', '#f6bd57', 'users', '本地对战', '同屏切磋，或挑战内置人机') +
     mode('mode-online', '#96c9ad', 'network', '联机房间', '使用房间码与好友同场竞技') +
     mode('mode-algo', '#b3b0d0', 'chip', '算法竞技', '接入自定义算法，挑战首领') +
     '</div></section>' +
-    '<div class="home-bottom"><section class="panel"><div class="panel-head"><div class="panel-title">' +
+    '<div class="home-bottom"><section class="panel preview-panel"><div class="panel-head"><div class="panel-title">'+
+    icon('crosshair')+'<strong>战场预览</strong></div><button class="icon-btn" data-act="preview" aria-label="暂停战场预览">'+icon('pause')+
+    '</button></div><div class="map-preview"><canvas id="preview" aria-label="等距迷宫沙盘、坦克与反弹路线"></canvas></div></section>'+
+    '<div class="home-reference"><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('keys') +
     '<strong>操作速览</strong></div><button class="text-button" data-go="keys">修改键位 ' +
     icon('arrow') +
@@ -386,9 +387,10 @@ function home() {
     '</kbd> 开火</div></div></section>' +
     '<section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('target') +
-    '<strong>经典规则</strong></div><button class="text-button" data-act="rules">查看规则 ' +
+    '<strong>武器与规则</strong></div><button class="text-button" data-act="rules">查看规则 ' +
     icon('arrow') +
-    '</button></div><p class="home-rule">一发命中即可击毁。小心自己的反弹炮弹，每回合最后存活的一方得分。</p></section></div>';
+    '</button></div><p class="home-rule">每回合最后存活的一方得分。开进补给图标拾取道具，按开火键使用特殊武器。</p>'+
+    '<button class="text-button" data-act="items">'+icon('layers')+' 道具图鉴</button></section></div></div>';
   preview = mountPreview($('#preview'));
   if (preview.paused) setPreviewButton(true);
 }
@@ -674,7 +676,7 @@ function drawLive(force = false) {
     seconds,
     go,
     effectFeed[0]?.tick,
-    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
+    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, t.weaponAmmo, t.activeMines, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;

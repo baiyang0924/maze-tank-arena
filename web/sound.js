@@ -2,6 +2,7 @@
 const cues = {
   shell:['triangle',195,53,.11,.31], spread:['sawtooth',155,47,.14,.17],
   missile:['sawtooth',96,290,.22,.12], rail:['sine',205,810,.46,.14], mine:['triangle',420,145,.10,.18],
+  phase:['triangle',105,490,.62,.19], phasePulse:['sine',680,46,.31,.28],
   discharge:['sawtooth',920,120,.17,.16], detonate:['sawtooth',115,30,.26,.21],
   bounce:['sine',790,460,.055,.10], pickup:['sine',510,980,.15,.23],
   shield:['triangle',880,220,.19,.21], kill:['sawtooth',128,32,.27,.22],
@@ -59,7 +60,7 @@ export class BattleSound {
     if(next.round!==prev.round || next.tick<=prev.tick || count) return;
     const batch=new Set();
     for(const e of next.events||[]) {
-      const cue=e.type==='shot'?(e.kind||'shell'):e.type;
+      const cue=e.type==='shot'?(e.kind||'shell'):e.type==='discharge' && e.kind==='phase'?'phasePulse':e.type;
       if(cues[cue]) batch.add(cue);
     }
     for(const cue of batch)this.play(cue);

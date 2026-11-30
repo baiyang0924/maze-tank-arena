@@ -1,5 +1,6 @@
 // 大厅沙盘用同一组等距坐标绘制地砖、墙面、履带和炮塔，可随窗口大小重绘。
 export function mountPreview(canvas) {
+  const staticLayer = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   let alive = true,
     raf = 0,
@@ -75,7 +76,7 @@ export function mountPreview(canvas) {
       y + u * Math.sin(a) + v * Math.cos(a),
     ]);
   }
-  function tank({x, y, a, body, light, dark, id}) {
+  function tank({x, y, a, body, light, dark}) {
     const transform = (points) => rot(points, x, y, a);
     const part = (u, v, w, h, b, t, p) => block(transform(rect(u, v, w, h)), b, t, p);
     const at = (u, v, z) => project(...rot([[u, v]], x, y, a)[0], z);
@@ -115,13 +116,6 @@ export function mountPreview(canvas) {
     const [hx, hy] = at(-0.065, 0, 26);
     ellipse(hx, hy, 4.3, 2.4, dark);
     segment([hx - 2, hy], [hx + 2, hy], light, 1);
-    const [lx, ly] = at(0, 0, 41);
-    ctx.fillStyle = '#151a17';
-    ctx.fillRect(lx - 12, ly - 6, 24, 12);
-    ctx.fillStyle = light;
-    ctx.font = 'bold 9px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(id, lx, ly + 3);
   }
   const wallSpecs = [
     [0, 0, 4.98, 0.12],
@@ -172,14 +166,14 @@ export function mountPreview(canvas) {
   }
   function wall({x, y, w, h}) {
     const light = ((Math.round(100 * x + 188 * y) % 4) + 4) % 4;
-    surface(rect(x + 0.14, y + 0.1, w + 0.04, h + 0.03), 0, '#181b16af');
+    surface(rect(x + 0.14, y + 0.1, w + 0.04, h + 0.03), 0, '#111922bd');
     block(rect(x, y, w, h), 0, 12, [
-      ['#8b8f74', '#92967c', '#80876e', '#a1a38a'][light],
-      '#505843',
-      '#353e34',
-      '#b5b69b',
+      ['#8495a0', '#97a7af', '#778b98', '#abb8bf'][light],
+      '#556773',
+      '#2c404f',
+      '#c5ced2',
     ]);
-    segment(project(x + 0.025, y + 0.025, 12.4), project(x + w - 0.015, y + 0.025, 12.4), '#c2c0a163', 1);
+    segment(project(x + 0.025, y + 0.025, 12.4), project(x + w - 0.015, y + 0.025, 12.4), '#d1dae563', 1);
   }
   const tanks = [
     {
@@ -190,11 +184,49 @@ export function mountPreview(canvas) {
       body: '#e5a331',
       light: '#ffe29b',
       dark: '#936526',
-      id: '黄蜂',
     },
-    {kind: 'tank', x: 7.98, y: 4.7, a: 3.35, body: '#6caa9f', light: '#b8ece0', dark: '#3e685f', id: '苍鹭'},
-    {kind: 'tank', x: 5.95, y: 1.04, a: 2.32, body: '#b16a4e', light: '#ffc7a7', dark: '#733f30', id: '赤狐'},
+    {kind: 'tank', x: 7.98, y: 4.7, a: 3.35, body: '#70abb6', light: '#b3e1ef', dark: '#396471'},
+    {kind: 'tank', x: 5.95, y: 1.04, a: 2.32, body: '#b16a4e', light: '#ffc7a7', dark: '#733f30'},
   ];
+  const route = [[4.02, 3.29], [5.35, 2.96], [7.86, 4.64]];
+  const pathPoints = route.map(([x, y]) => project(x, y, 13));
+  function drawScene() {
+    // 深色底座、分层侧壁和栅格来自原创几何体。
+    const floor = rect(-0.12, -0.12, 10.36, 7.36);
+    block(floor, -13, -4, ['#4b606d', '#2c404d', '#1b2a35', '#788d9b']);
+    block(rect(-0.07, -0.07, 10.24, 7.24), -4, 0, ['#465966', '#2f414f', '#2d434e', '#657783']);
+    for (let u = 0; u < 10; u++)
+      for (let v = 0; v < 7; v++) {
+        const n = (u * 9 + v * 17) % 5;
+        surface(
+          rect(u + 0.018, v + 0.018, 0.962, 0.962),
+          0.2,
+          ['#526370', '#465866', '#485a68', '#556774', '#50616e'][n],
+          '#79909d61'
+        );
+        if (n === 3)
+          segment(project(u + 0.1, v + 0.84, 0.4), project(u + 0.31, v + 0.84, 0.4), '#b1c9d72b', 1.3);
+        for (let j = 0; j < 4; j++) {
+          const xx = u + ((u * 41 + v * 23 + j * 13) % 64) / 75 + 0.05,
+            yy = v + ((u * 13 + v * 31 + j * 21) % 65) / 76 + 0.06;
+          const p = project(xx, yy, 0.5);
+          ctx.fillStyle = '#12253039';
+          ctx.fillRect(p[0], p[1], 1.7, 0.85);
+        }
+      }
+    for (let i = 0; i < 9; i++)
+      segment(
+        project(i + 0.1, 7.14, -4),
+        project(i + 0.38, 7.14, -4),
+        i % 3 === 0 ? '#bc9c58' : '#74735e',
+        2
+      );
+    for (let i = 1; i < pathPoints.length; i++) segment(pathPoints[i - 1], pathPoints[i], '#83d9ffb3', 1.6, [5, 4]);
+    for (const item of [...walls, ...tanks].sort((a, b) => a.x + a.y - (b.x + b.y))) {
+      if (item.kind === 'wall') wall(item);
+      else tank(item);
+    }
+  }
   function draw() {
     if (!alive) return;
     const box = canvas.getBoundingClientRect();
@@ -209,58 +241,27 @@ export function mountPreview(canvas) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, width, height);
     const scale = Math.min(width / 805, height / 402);
-    ctx.setTransform(scale, 0, 0, scale, (width - 805 * scale) / 2, (height - 402 * scale) / 2 + 4 * scale);
-    // 深色底座、分层侧壁和栅格来自原创几何体。
-    const floor = rect(-0.12, -0.12, 10.36, 7.36);
-    block(floor, -13, -4, ['#50523f', '#36392e', '#242b24', '#89886b']);
-    block(rect(-0.07, -0.07, 10.24, 7.24), -4, 0, ['#545849', '#343b30', '#383d2f', '#8a8b71']);
-    for (let u = 0; u < 10; u++)
-      for (let v = 0; v < 7; v++) {
-        const n = (u * 9 + v * 17) % 5;
-        surface(
-          rect(u + 0.018, v + 0.018, 0.962, 0.962),
-          0.2,
-          ['#666a56', '#626653', '#5d6350', '#696d57', '#646750'][n],
-          '#888b6f61'
-        );
-        if (n === 3)
-          segment(project(u + 0.1, v + 0.84, 0.4), project(u + 0.31, v + 0.84, 0.4), '#979b782b', 1.3);
-        for (let j = 0; j < 4; j++) {
-          const xx = u + ((u * 41 + v * 23 + j * 13) % 64) / 75 + 0.05,
-            yy = v + ((u * 13 + v * 31 + j * 21) % 65) / 76 + 0.06;
-          const p = project(xx, yy, 0.5);
-          ctx.fillStyle = '#282e252d';
-          ctx.fillRect(p[0], p[1], 1.7, 0.85);
-        }
-      }
-    for (let i = 0; i < 9; i++)
-      segment(
-        project(i + 0.1, 7.14, -4),
-        project(i + 0.38, 7.14, -4),
-        i % 3 === 0 ? '#bc9c58' : '#74735e',
-        2
-      );
-    const route = [
-        [4.02, 3.29],
-        [5.35, 2.96],
-        [7.86, 4.64],
-      ],
-      p = route.map(([x, y]) => project(x, y, 13));
-    for (let i = 1; i < p.length; i++) segment(p[i - 1], p[i], '#ffcf64b3', 1.6, [5, 4]);
-    for (const item of [...walls, ...tanks].sort((a, b) => a.x + a.y - (b.x + b.y))) {
-      if (item.kind === 'wall') wall(item);
-      else tank(item);
-    }
+    const mapTransform = [scale, 0, 0, scale, (width-805*scale)/2, (height-402*scale)/2+4*scale];
+    if (staticLayer.width!==width || staticLayer.height!==height || !staticLayer.dataset.ready) {
+      // 墙体和坦克模型固定，沙盘动画只更新光点，避免反复绘制数百个面。
+      staticLayer.width=width;
+      staticLayer.height=height;
+      ctx.setTransform(...mapTransform);
+      drawScene();
+      staticLayer.getContext('2d').drawImage(canvas,0,0);
+      staticLayer.dataset.ready='1';
+    } else ctx.drawImage(staticLayer,0,0);
+    ctx.setTransform(...mapTransform);
     const t = (time * 0.43) % 1;
     const leg = t < 0.36 ? 0 : 1,
       f = leg === 0 ? t / 0.36 : (t - 0.36) / 0.64,
-      [a, b] = [p[leg], p[leg + 1]];
+      [a, b] = [pathPoints[leg], pathPoints[leg + 1]];
     const px = a[0] + (b[0] - a[0]) * f,
       py = a[1] + (b[1] - a[1]) * f;
     ctx.save();
-    ctx.shadowColor = '#ffc043';
+    ctx.shadowColor = '#82dcff';
     ctx.shadowBlur = 12;
-    ellipse(px, py, 4, 2.3, '#ffe8a3');
+    ellipse(px, py, 4, 2.3, '#d5f7ff');
     ctx.restore();
   }
   function frame(now) {

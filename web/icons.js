@@ -1,4 +1,9 @@
 const paths = {
+  missile: '<path d="m4 20 4-7 6-6 6-3-3 6-6 6-7 4zm4-7 3 3m0-5-4-1-3 3m9 0 1 4-3 3"/>',
+  rail: '<path d="m3 17 6-10 6 10 6-10M3 6v3m18 7v3"/><circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="17" r="1.5"/>',
+  spread: '<path d="M3 12h16M3 12l12-7M3 12l12 7m-2-14 3-1-.5 3m2 3 3 2-3 2m-4 5 3 1-.5-3"/>',
+  mine: '<path d="M3 17h18l-2-4H5zm4-4 2-4h6l2 4m-5-4V5M6 9 4 7m14 2 2-2"/><circle cx="12" cy="15" r=".6"/>',
+  phase: '<path d="M7 3v5m0 8v5m8-18v5m0 8v5M2 12h19m-4-3 4 3-4 3"/>',
   rapid: '<path d="m4 5 7 7-7 7m9-14 7 7-7 7"/>',
   crosshair:
     '<circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/>',

@@ -49,15 +49,20 @@ export function scoreCards(s, roles, keys = []) {
         t.alive && t.rapid
           ? '<span class="fx-chip rapid">' + icon('rapid') + ' 速射 ' + Math.ceil(t.rapid / 30) + ' 秒</span>'
           : '';
+      const equipped = supplies[t.weapon];
+      const loaded = equipped ? '<span class="loadout" style="--weapon:'+equipped.color+'">'+icon(t.weapon)+
+        esc(equipped.name)+(t.weapon==='mine' && t.weaponAmmo!=null ?
+          ' <span class="loadout-ammo">· 剩余 '+esc(t.weaponAmmo)+'/5 枚</span>' : '')+'</span>' : '';
+      const mineSlots = t.mineLimit && (t.activeMines || t.weapon==='mine') ?
+        '<span>在场雷 '+esc(t.activeMines)+'/'+esc(t.mineLimit)+'</span>'+
+        (t.weapon==='mine' && t.activeMines>=t.mineLimit?'<span class="ammo-wait">等待空雷位</span>':'') : '';
       const rounds =
         t.ammoLimit != null && t.alive
           ? '<small class="score-ammo">' +
-            (supplies[t.weapon]?.name ? '已装填 '+supplies[t.weapon].name+' · 按开火使用' : rapid ? '速射炮' : '标准炮') +
-            ' · 在途 ' +
-            esc(t.bulletsInFlight ?? 0) +
-            '/' +
-            esc(t.ammoLimit) +
-            (s.powerups && !t.shield ? ' · 无护盾' : '') +
+            (loaded || (rapid ? '速射炮' : '标准炮'))+'<span class="ammo-status">' +
+            (t.weapon==='mine' ? '' : '<span>在途 '+esc(t.bulletsInFlight ?? 0)+'/'+esc(t.ammoLimit)+'</span>') +
+            mineSlots +
+            '</span>' +
             '</small>'
           : '';
       return (
@@ -92,19 +97,23 @@ export function scoreCards(s, roles, keys = []) {
 export function itemGuide(config) {
   const status = config
     ? config.powerups
-      ? '本局已开启 · 补给间隔 ' +
+      ? '本局每 ' +
         config.powerupSeconds +
-        ' 秒 · 启用' +
-        config.powerupPool.map((x) => supplies[x]?.name).join('、')
+        ' 秒投放一件补给。'
       : '本局采用经典规则，道具已关闭。'
     : '房主可以在创建对局或房间设置中开启道具。';
+  const entries = Object.entries(supplies).map(([key, value]) => {
+    const off = config && (!config.powerups || !config.powerupPool.includes(key));
+    const action = key==='shield'||key==='rapid' ? '自动生效' : key==='mine' ? '五枚装' : '单发装填';
+    return '<article style="--weapon:'+value.color+'"><div class="guide-top"><span class="guide-icon">'+
+      icon(key)+'</span><div><h3>'+value.name+'</h3><small>'+action+(off?' · 本局关闭':'')+
+      '</small></div></div><p>'+value.text+'</p></article>';
+  });
   return (
     '<p class="hint">' +
     esc(status) +
-    '</p><div class="guide-items">' +
-    Object.values(supplies).map(v => '<article><span class="guide-icon" style="color:'+v.color+'">'+v.symbol+
-      '</span><div><h3>'+v.name+'</h3><p>'+v.text+'</p></div></article>').join('')+
-    '</div><p class="hint">驶过图标拾取。特殊武器各有一发，按平常的开火键使用，之后恢复普通炮。一次可携带一件特殊武器，还能同时拥有护盾和速射。</p>'
+    ' 驶过图标拾取，用平常的开火键使用已装填武器。一次可携带一种特殊武器，还能同时拥有护盾和速射。</p>'+
+    '<div class="guide-items">'+entries.join('')+'</div>'
   );
 }
 
@@ -112,7 +121,7 @@ export function itemNotice(event, state) {
   const name = state.tanks.find((t) => t.id === event.id)?.name;
   if (!name) return '';
   if (event.type === 'pickup' && !['shield','rapid'].includes(event.item))
-    return name+' 已装填'+supplies[event.item]?.name+'，按开火键使用';
+    return name+' 已装填'+(supplies[event.item]?.name || '武器')+(event.item==='mine'?' ×5，按开火键逐枚布设':'，按开火键使用');
   if (event.type === 'pickup')
     return (
       name +
