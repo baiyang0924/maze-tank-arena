@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-30T14:03:00.9654314+08:00",
-  "release": "1.4.0",
-  "sha256": "24DC777C81964F9F5ED88665A6296C91C6A225A6FDCD22D3E495410E17C2EA75",
-  "bytes": 88485623,
+  "date": "2026-11-30T14:39:02.6826638+08:00",
+  "release": "1.5.0",
+  "sha256": "BCA48447F8C87857032A05CE7C565D4395505CD0C633070A1730CC1A08D8CFFA",
+  "bytes": 92560799,
   "standalone": "PATH 中无系统 Node/Python",
   "repeatLaunchSamePID": true,
   "networkMatch": "两端正常完成击毁和记分",
-  "features": "地雷五连放、反射电磁炮、穿墙脉冲、七款补给图鉴、真实声音和全屏通过",
+  "features": "2D 全图及 2.5D 跟车切换、火箭发射与尾爆、首领及完整武器回归通过",
   "algorithmMatch": "真实 Python 程序两场换位",
   "stop": true
 }

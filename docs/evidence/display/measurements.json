@@ -1,58 +1,58 @@
 {
-  "at": "2026-11-30T05:59:38.842Z",
+  "at": "2026-11-30T06:30:01.890Z",
   "metrics": {
     "countdown": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "firstShot": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "pickup": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "beforePause": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "paused": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "resumed": {
       "x": 219.5,
-      "y": 139,
+      "y": 139.390625,
       "width": 532,
       "height": 532,
       "scrollX": 0,
-      "scrollY": 2,
+      "scrollY": 3,
       "canvasPreserved": true
     },
     "full": {
@@ -67,11 +67,11 @@
     "default1280": {
       "normal": {
         "x": 111.296875,
-        "y": 139,
+        "y": 139.390625,
         "width": 748.40625,
         "height": 532,
         "scrollX": 0,
-        "scrollY": 2,
+        "scrollY": 3,
         "canvasPreserved": true
       },
       "expanded": {
@@ -87,11 +87,11 @@
     "default1920": {
       "normal": {
         "x": 178.078125,
-        "y": 139,
+        "y": 139.390625,
         "width": 1254.84375,
         "height": 892,
         "scrollX": 0,
-        "scrollY": 2,
+        "scrollY": 3,
         "canvasPreserved": true
       },
       "expanded": {
