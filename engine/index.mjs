@@ -1,6 +1,7 @@
 import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
-import {BODY_RADIUS, SHOT_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
-import {circleTime, slide, travel, wrap} from './physics.mjs';
+import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
+import {spawnShots, firstVictim, steerMissile, advanceStationary} from './weapons.mjs';
+import {slide, travel, wrap} from './physics.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
@@ -50,9 +51,9 @@ function nextRound(g) {
   g.tanks.forEach((t,i)=>{
     const index=points[(i+g.spawnOffset)%points.length];
     const x=(index%cols+.5)*cell, y=(Math.floor(index/cols)+.5)*cell;
-    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0});
+    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,weapon:null});
   });
-  g.bullets=[]; g.items=[]; g.phase='playing'; g.remainingTicks=g.config.roundSeconds*TICK_RATE;
+  g.bullets=[]; g.flashes=[]; g.items=[]; g.itemBag=[]; g.phase='playing'; g.remainingTicks=g.config.roundSeconds*TICK_RATE;
   g.roundWinners=[]; g.events=[{type:'roundStart',round:g.round}];
   g.roundTick=0; g.itemState=seedNumber(key+'/items');
 }
@@ -86,7 +87,15 @@ function powerups(g) {
       const x=(k%g.maze.cols+.5)*g.maze.cell,y=(Math.floor(k/g.maze.cols)+.5)*g.maze.cell;
       if(g.items.some(v=>v.x===x && v.y===y) || g.tanks.some(t=>t.alive && Math.hypot(t.x-x,t.y-y)<25)) continue;
       const pool=g.config.powerupPool;
-      g.items.push({x,y,type:pool[Math.floor(nextItemRandom(g)*pool.length)],id:g.nextObject++});
+      // 每袋洗匀后逐个放出，保证一轮能遇见全部开启的补给。
+      if(!g.itemBag.length) {
+        g.itemBag=[...pool];
+        for(let i=pool.length-1;i>0;i--) {
+          const j=Math.floor(nextItemRandom(g)*(i+1));
+          [g.itemBag[i],g.itemBag[j]]=[g.itemBag[j],g.itemBag[i]];
+        }
+      }
+      g.items.push({x,y,type:g.itemBag.pop(),id:g.nextObject++});
       break;
     }
   }
@@ -94,31 +103,28 @@ function powerups(g) {
     // 已有护盾的坦克不消耗第二个护盾。有多辆坦克同时接触时给离道具最近的可拾取者。
     let owner=null,nearest=Infinity;
     for(const t of g.tanks) {
-      if(!t.alive || (item.type==='shield' && t.shield)) continue;
+      if(!t.alive || (item.type==='shield' && t.shield) ||
+         (item.type!=='shield' && item.type!=='rapid' && t.weapon)) continue;
       const distance=(t.x-item.x)**2+(t.y-item.y)**2;
       if(distance<nearest && distance<=(BODY_RADIUS+8)**2) {nearest=distance;owner=t;}
     }
     if(!owner) return true;
     const refreshed=item.type==='rapid' && owner.rapid>0;
     if(item.type==='shield') owner.shield=true;
-    else {
+    else if(item.type==='rapid') {
       owner.rapid=WEAPON_RULES.rapidDuration;
       owner.cooldown=Math.min(owner.cooldown,WEAPON_RULES.rapidCooldown);
-    }
+    } else owner.weapon=item.type;
     g.events.push({type:'pickup',id:owner.id,item:item.type,itemId:item.id,refreshed,x:owner.x,y:owner.y});
     return false;
   });
 }
 
 function fire(g,t) {
-  if(t.cooldown || liveAmmo(g,t.id)>=ammoLimit(g,t)) return;
-  const v=g.config.bulletSpeed;
-  // 从车体中心扫过炮口，近墙射击也要经过碰撞检测，不能在墙背面凭空生成炮弹。
-  g.bullets.push({id:g.nextObject++,owner:t.id,team:t.team,x:t.x,y:t.y,vx:Math.cos(t.angle)*v,
-    vy:Math.sin(t.angle)*v,life:g.config.bulletLife*TICK_RATE,bounces:0,rapid:t.rapid>0,fresh:true});
+  const freeSlots=ammoLimit(g,t)-liveAmmo(g,t.id);
+  if(t.cooldown || freeSlots<=0) return;
+  spawnShots(g,t,freeSlots);
   t.cooldown=t.rapid ? WEAPON_RULES.rapidCooldown : WEAPON_RULES.cooldown;
-  t.stats.shots++;
-  g.events.push({type:'shot',id:t.id,rapid:t.rapid>0});
 }
 
 function endEffect(g,t,item,reason) {
@@ -131,22 +137,18 @@ function advanceShots(g) {
   const pending=[], byId=new Map(g.tanks.map(t=>[t.id,t]));
   g.bullets=g.bullets.filter(b=>{
     const shooter=byId.get(b.owner);
-    const duration=1/TICK_RATE+(b.fresh?14/g.config.bulletSpeed:0);
+    if(b.kind==='mine' || b.kind==='rail') return advanceStationary(g,b,shooter,pending);
+    if(b.kind==='missile' && !b.fresh) steerMissile(g,b);
+    const duration=1/TICK_RATE+(b.fresh?14/Math.hypot(b.vx,b.vy):0);
     delete b.fresh;
+    const before=b.bounces;
     const exists=travel(g.maze,b,duration,g.config.maxBounces,(segment,dx,dy)=>{
-      let soonest=Infinity,victim=null;
-      for(const t of g.tanks) {
-        if(!t.alive) continue;
-        if(t.id===b.owner) {
-          if(!g.config.selfDamage || b.bounces===0) continue;
-        } else if(g.config.teams && !g.config.friendlyFire && t.team===shooter.team) continue;
-        const hit=circleTime(segment.x,segment.y,dx,dy,t.x,t.y,BODY_RADIUS+SHOT_RADIUS);
-        if(hit<soonest) {soonest=hit;victim=t;}
-      }
+      const victim=firstVictim(g,b,segment.x,segment.y,dx,dy);
       if(!victim) return false;
       pending.push({victim,shooter});
       return true;
     });
+    if(b.bounces>before) g.events.push({type:'bounce',id:b.owner});
     b.life--;
     return exists && b.life>0;
   });
@@ -159,7 +161,7 @@ function advanceShots(g) {
       g.events.push({type:'shield',id:victim.id,item:'shield',source:shooter.id,x:victim.x,y:victim.y});
       continue;
     }
-    victim.alive=false; victim.stats.deaths++;
+    victim.weapon=null; victim.alive=false; victim.stats.deaths++;
     const suicide=shooter.id===victim.id, friendly=!suicide && g.config.teams && shooter.team===victim.team;
     if(suicide) shooter.stats.suicides++;
     else if(friendly) shooter.stats.friendlyKills++;
@@ -195,7 +197,7 @@ function closeRound(g,surviving) {
 
 export function step(g,actionsBySeatId={}) {
   if(g.phase==='finished') return g;
-  g.tick++;g.events=[];
+  g.tick++;g.events=[];g.flashes=g.flashes.filter(f=>f.until>g.tick);
   if(g.phase==='intermission') {
     if(--g.remainingTicks===0) nextRound(g);
     return g;
@@ -228,7 +230,7 @@ export function step(g,actionsBySeatId={}) {
 export function snapshot(g) {
   return {version:g.version,engineVersion:ENGINE_VERSION,teams:g.config.teams,seed:g.seed,tick:g.tick,round:g.round,phase:g.phase,remainingTicks:g.remainingTicks,
     winners:[...g.winners],roundWinners:[...g.roundWinners],reason:g.reason,maze:g.maze,
-    tanks:g.tanks.map(t=>copyTank(g,t)),bullets:copyList(g.bullets),items:copyList(g.items),
+    tanks:g.tanks.map(t=>copyTank(g,t)),bullets:copyList(g.bullets),items:copyList(g.items),flashes:copyList(g.flashes),
     events:g.events.map(e=>e.winners?{...e,winners:[...e.winners]}:{...e})};
 }
 export function observe(g,id) {

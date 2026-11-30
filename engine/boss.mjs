@@ -29,7 +29,7 @@ function nearbySupply(o,target) {
   const direct=hops(maze,from,to);
   let best=null,least=Infinity;
   for(const item of o.items){
-    if(item.type==='shield'?o.self.shield:o.self.rapid>60)continue;
+    if(item.type==='shield' ? o.self.shield : item.type==='rapid' ? o.self.rapid>60 : o.self.weapon)continue;
     const via=cellOf(maze,item),a=hops(maze,from,via);
     if(a<0 || a>3)continue;
     const detour=a+hops(maze,via,to)-direct;
@@ -66,7 +66,7 @@ function targetModel(o,tank,velocity,pursuit) {
   const points=[tank],approach=[tank],m={...tank},chaser={...tank},speed=Math.hypot(vx,vy);
   // 除保持当前位置外，预测当前运动趋势，以及沿通路接近我方的可能位置。
   // 两条轨迹都受车体、墙角和实际转向速度限制，不读取对手输入。
-  for(let i=0;i<6;i++){
+  for(let i=0;i<9;i++){
     if(speed) {
       const a=Math.atan2(vy,vx)+(velocity?.turn??0)*Math.min(.35,(i+.5)*.25);
       slide(o.maze,m,Math.cos(a)*speed*.25,Math.sin(a)*speed*.25);
@@ -89,7 +89,7 @@ function targetAt(model,time,points=model.points) {
 function lane(o,origin,angle,models) {
   const {config:c}=o,v=c.bulletSpeed, shot={x:origin.x,y:origin.y,vx:Math.cos(angle)*v,vy:Math.sin(angle)*v,bounces:0};
   let time=-14/v,best=0,blocked=false;
-  const duration=Math.min(c.bulletLife+14/v,Math.max(3.8,Math.min(6,gap(origin,models[0].tank)/v+1.4)));
+  const duration=Math.min(c.bulletLife+14/v,Math.max(456/v,Math.min(720/v,(gap(origin,models[0].tank)+168)/v)));
   travel(o.maze,shot,duration,Math.min(c.maxBounces,4),(s,dx,dy,dt)=>{
     let blocker=Infinity;
     if(c.friendlyFire) for(const a of o.allies)
@@ -102,7 +102,20 @@ function lane(o,origin,angle,models) {
       const candidates=[{p:model.tank,weight:model.moving?.66:1}];
       const approx=Math.max(0,Math.min(part,((model.tank.x-s.x)*dx+(model.tank.y-s.y)*dy)/len2));
       const at=time+dt*approx;
-      if(model.moving)candidates.push({p:targetAt(model,at),weight:1});
+      // 横穿时的命中点在目标前方。按每段四分之一秒的相对运动求最近点，
+      // 避免用目标当前位置沿炮线的投影低估慢速炮弹的飞行时间。
+      if(model.moving && dt>0) {
+        for(let i=0;i<model.points.length-1;i++) {
+          const begin=Math.max(time,i*.25), end=Math.min(time+dt*part,(i+1)*.25);
+          if(end<=begin)continue;
+          const target=targetAt(model,begin), point=model.points[i], next=model.points[i+1];
+          const rx=s.x+dx*(begin-time)/dt-target.x, ry=s.y+dy*(begin-time)/dt-target.y;
+          const vx=dx/dt-(next.x-point.x)*4,vy=dy/dt-(next.y-point.y)*4;
+          const nearest=Math.max(0,Math.min(end-begin,-(rx*vx+ry*vy)/(vx*vx+vy*vy||1)));
+          const miss=Math.hypot(rx+nearest*vx,ry+nearest*vy);
+          best=Math.max(best,Math.max(0,1-Math.max(0,miss-4)/29)/(1+.17*(begin+nearest)+.045*s.bounces));
+        }
+      }
       if(at>.18)candidates.push({p:targetAt(model,at,model.approach),weight:.49});
       for(const {p,weight} of candidates) {
         const k=Math.max(0,Math.min(part,((p.x-s.x)*dx+(p.y-s.y)*dy)/len2));
@@ -130,7 +143,8 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   const follow=bearing(self,waypoint), range=gap(self,nearby[0]);
   const bearings=[self.angle,follow];
   for(const model of models) {
-    const intercept=gap(self,model.tank)/c.bulletSpeed;
+    let intercept=gap(self,model.tank)/c.bulletSpeed;
+    if(model.moving) for(let i=0;i<4;i++)intercept=gap(self,targetAt(model,intercept))/c.bulletSpeed;
     bearings.push(bearing(self,model.tank),bearing(self,targetAt(model,intercept)),
       bearing(self,targetAt(model,intercept,model.approach)));
   }
@@ -147,6 +161,16 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
     const item=nearbySupply(o,nearby[0]);
     if(item){heading=bearing(self,pursuit(o,item));aiming=false;}
   }
+  let specialTarget;
+  if(self.weapon==='rail' || self.weapon==='missile') {
+    // 蓄能光束和追踪弹需要各自的直视机会，无须朝普通反弹弹的瞄点开火。
+    for(const model of models) {
+      const point=self.weapon==='rail'?targetAt(model,17/TICK_RATE):model.tank;
+      if(!firstWall(o.maze,self.x,self.y,point.x-self.x,point.y-self.y)) {
+        specialTarget=point;heading=bearing(self,point);aiming=true;break;
+      }
+    }
+  }
   const delta=wrap(heading-self.angle);
   const enemyGun=nearby[0],gunError=Math.abs(wrap(bearing(enemyGun,self)-enemyGun.angle));
   const backing=aiming && range<175 && Math.abs(delta)<.65 && gunError<.8 && enemyGun.cooldown<7;
@@ -160,6 +184,16 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   for(let i=0;i<steps;i++) {
     pose.angle+=turn*c.turnSpeed/TICK_RATE;
     if(move)slide(o.maze,pose,Math.cos(pose.angle)*move/TICK_RATE,Math.sin(pose.angle)*move/TICK_RATE,[...nearby,...o.allies]);
+  }
+  if(self.weapon==='mine')return {...plan,fire:range<180 && (plan.forward||plan.back)};
+  if(self.weapon==='rail' || self.weapon==='missile') {
+    if(!specialTarget)return plan;
+    const d=gap(pose,specialTarget), angle=bearing(pose,specialTarget);
+    const clear=!firstWall(o.maze,pose.x,pose.y,specialTarget.x-pose.x,specialTarget.y-pose.y) &&
+      !(c.friendlyFire && o.allies.some(t=>Number.isFinite(circleTime(pose.x,pose.y,
+        specialTarget.x-pose.x,specialTarget.y-pose.y,t.x,t.y,hitRadius))));
+    return {...plan,fire:clear && Math.abs(wrap(pose.angle-angle))<
+      (self.weapon==='rail'?Math.atan2(hitRadius,d):.65)};
   }
   const score=lane(o,pose,pose.angle,models);
   return {...plan,fire:score>.43};

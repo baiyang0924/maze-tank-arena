@@ -1,3 +1,4 @@
+import {supplies} from './supplies.js';
 import {esc, printKey} from './settings.js';
 import {icon} from './icons.js';
 
@@ -8,19 +9,24 @@ const styles = {
   neutral: {kind: 'neutral', symbol: '○', color: '#d6d9c8'},
 };
 
+const teamColors = ['#65dcff','#ff8c79','#f6d669','#c7a0ff','#86e7a0','#ff9ddd','#ffa85b','#92b7ff',
+  '#55d1b1','#e9bda6','#c7df68','#94dedb','#f29aae','#d4bf79','#a4ade1','#e6eae1'];
+
 export function tankRoles(tanks, owned = [], teams = false) {
   const drivers = owned.map((id) => tanks.find((t) => t.id === id)).filter(Boolean);
   const shared = new Set(drivers.map((t) => t.team)).size > 1;
   return new Map(
     tanks.map((t) => {
+      const asRole = (style,label,driver) => [t.id,{...style,label,driver,
+        ...(teams ? {team:t.team,color:teamColors[t.team-1]} : {})}];
       const i = drivers.findIndex((d) => d.id === t.id);
       const allies = teams ? drivers.flatMap((d, index) => (d.team === t.team ? [index + 1] : [])) : [];
       if (i >= 0)
-        return [t.id, {...styles.self, label: drivers.length === 1 ? '我' : '我·' + (i + 1), driver: i}];
-      if (!drivers.length) return [t.id, {...styles.neutral, label: teams ? '队伍 ' + t.team : '参赛者'}];
+        return asRole(styles.self, drivers.length === 1 ? '我' : '我·' + (i + 1),i);
+      if (!drivers.length) return asRole(styles.neutral, teams ? '队伍 ' + t.team : '参赛者');
       if (allies.length)
-        return [t.id, {...styles.ally, label: shared ? '我·' + allies.join('/') + '的队友' : '队友'}];
-      return [t.id, {...styles.enemy, label: '敌方'}];
+        return asRole(styles.ally,shared ? '我·' + allies.join('/') + '的队友' : '队友');
+      return asRole(styles.enemy,'敌方');
     })
   );
 }
@@ -46,7 +52,7 @@ export function scoreCards(s, roles, keys = []) {
       const rounds =
         t.ammoLimit != null && t.alive
           ? '<small class="score-ammo">' +
-            (rapid ? '速射炮' : '标准炮') +
+            (supplies[t.weapon]?.name ? '已装填 '+supplies[t.weapon].name+' · 按开火使用' : rapid ? '速射炮' : '标准炮') +
             ' · 在途 ' +
             esc(t.bulletsInFlight ?? 0) +
             '/' +
@@ -58,7 +64,7 @@ export function scoreCards(s, roles, keys = []) {
         '<article class="score-row relation-card ' +
         role.kind +
         (t.alive ? '' : ' dead') +
-        '" data-relationship="' +
+        '" style="--relation:'+role.color+'" data-relationship="' +
         role.kind +
         '"><span class="score-info"><span class="score-who"><span class="relation-tag">' +
         role.symbol +
@@ -89,24 +95,24 @@ export function itemGuide(config) {
       ? '本局已开启 · 补给间隔 ' +
         config.powerupSeconds +
         ' 秒 · 启用' +
-        config.powerupPool.map((x) => (x === 'shield' ? '护盾' : '速射')).join('、')
+        config.powerupPool.map((x) => supplies[x]?.name).join('、')
       : '本局采用经典规则，道具已关闭。'
     : '房主可以在创建对局或房间设置中开启道具。';
   return (
     '<p class="hint">' +
     esc(status) +
-    '</p><div class="guide-items"><article><span class="guide-icon shield">' +
-    icon('shield') +
-    '</span><div><h3>护盾</h3><p>驶过盾牌图标，即可获得一层护盾。下一次中弹会消耗护盾，反弹自伤也能抵挡。护盾持续到抵挡命中或回合结束。已有护盾时再次经过会将补给留在地面。</p></div></article>' +
-    '<article><span class="guide-icon rapid">' +
-    icon('rapid') +
-    '</span><div><h3>速射</h3><p>驶过双箭头图标，立即获得 8 秒速射。按住原来的开火键即可连射，发射间隔由约 0.43 秒缩短到 0.17 秒，在场炮弹上限增加 3 发。再次拾取会把计时刷新至 8 秒。</p></div></article></div><p class="hint">补给会在新回合清空。已经发出的速射弹会继续飞行。</p>'
+    '</p><div class="guide-items">' +
+    Object.values(supplies).map(v => '<article><span class="guide-icon" style="color:'+v.color+'">'+v.symbol+
+      '</span><div><h3>'+v.name+'</h3><p>'+v.text+'</p></div></article>').join('')+
+    '</div><p class="hint">驶过图标拾取。特殊武器各有一发，按平常的开火键使用，之后恢复普通炮。一次可携带一件特殊武器，还能同时拥有护盾和速射。</p>'
   );
 }
 
 export function itemNotice(event, state) {
   const name = state.tanks.find((t) => t.id === event.id)?.name;
   if (!name) return '';
+  if (event.type === 'pickup' && !['shield','rapid'].includes(event.item))
+    return name+' 已装填'+supplies[event.item]?.name+'，按开火键使用';
   if (event.type === 'pickup')
     return (
       name +

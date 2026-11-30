@@ -38,6 +38,12 @@ test('从控制权区分同屏双方、同队和中立观察，静态速度默�
     ['我·1', '我·2', '我·2的队友', '敌方']
   );
   assert.ok([...tankRoles(tanks, [], true).values()].every((r) => r.kind === 'neutral'));
+  for(const owned of [['p2'],['p3'],['p1'],[],['p1','p2']]) {
+    const roles=tankRoles(tanks,owned,true);
+    assert.equal(roles.get('p2').color,roles.get('p3').color);
+    assert.notEqual(roles.get('p1').color,roles.get('p3').color);
+    assert.equal(roles.get('p3').color,tankRoles(tanks,[],true).get('p3').color);
+  }
   assert.deepEqual(defaults, DEFAULT_CONFIG);
 });
 test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹、速射到期', {timeout: 115000}, async () => {
@@ -161,6 +167,18 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
           labels.some((t) => t.startsWith('△ 敌方'))
       );
     }
+    // 直接从三端的画布读取车尾带像素，确认相同队伍的颜色在换视角后完全一致。
+    for (const player of [h,g,v]) {
+      const colors=await player.page.evaluate(tanks=>{
+        const board=document.querySelector('#game-board'), ctx=board.getContext('2d');
+        return tanks.map(t=>{
+          const {x,y}=new DOMPoint(t.x-8*Math.cos(t.angle),t.y-8*Math.sin(t.angle)).matrixTransform(ctx.getTransform());
+          return [...ctx.getImageData(Math.round(x),Math.round(y),1,1).data].slice(0,3);
+        });
+      },player.latest().tanks);
+      assert.deepEqual(colors[0],[101,220,255]);assert.deepEqual(colors[1],colors[0]);
+      assert.notDeepEqual(colors[2],colors[0]);
+    }
     assert.equal(await v.page.locator('#scores .neutral').count(), 3);
     assert.equal(await v.page.locator('#scores .self,#scores .enemy,#scores .ally').count(), 0);
     await photo(host, '01-房主定位与倒数');
@@ -179,7 +197,7 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
       h.states.length = 0;
       await click(host, 'mode-local');
       const f = host.locator('#config-form');
-      await f.locator('[name=seed]').fill('38');
+      await f.locator('[name=seed]').fill('10');
       await f.locator('[name=targetScore]').fill('1');
       await f.locator('[name=powerups]').check();
       await f.locator('.advanced summary').click();
@@ -187,7 +205,7 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
       await f.locator('[name=rows]').fill('4');
       await f.locator('[name=powerupSeconds]').fill('1');
       if (item === 'rapid') await f.locator('[name=maxBounces]').fill('0');
-      await f.locator('[name=pool-' + (item === 'rapid' ? 'shield' : 'rapid') + ']').uncheck();
+      for (const other of await f.locator('[name^=pool-]:not([name=pool-'+item+'])').all()) await other.uncheck();
       await f.locator('[data-test=create-room]').click();
       await host.waitForSelector('#room-code');
       await click(host, 'start');
@@ -246,7 +264,7 @@ test('浏览器实战：本人/友敌/观战名称、同步倒数、护盾挡弹
     await click(host, 'leave');
     await host.waitForSelector('.hero');
     checks.push(
-      '种子38按住前进拾取护盾；真实自伤返弹由护盾消耗，仍存活。对局中的图鉴解释两种道具。第二发返弹结束比赛后，回放地图、比分均使用中立名称。'
+      '种子10按住前进拾取护盾；真实自伤返弹由护盾消耗，仍存活。对局中的图鉴解释六种道具。第二发返弹结束比赛后，回放地图、比分均使用中立名称。'
     );
     await setup('rapid');
     await wait(() => host.locator('.fx-chip.rapid').count(), '速射倒数提示');

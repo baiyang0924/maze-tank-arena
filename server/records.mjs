@@ -3,6 +3,7 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import * as currentEngine from '../engine/index.mjs';
+import * as previousEngine from '../engine/v11/index.mjs';
 import * as originalEngine from '../engine/v1/index.mjs';
 import {mask,unmask,PROTOCOL} from './protocol.mjs';
 
@@ -67,8 +68,8 @@ export class RecordStore {
     const entry=this.get(id);
     if (!entry) return null;
     const {rec}=entry;
-    const engine=rec.engineVersion===currentEngine.ENGINE_VERSION?currentEngine:originalEngine;
-    if(rec.engineVersion && ![currentEngine.ENGINE_VERSION,'1.0.0'].includes(rec.engineVersion)) throw Error('当前播放器不支持这份录像的引擎版本');
+    const engine=rec.engineVersion===currentEngine.ENGINE_VERSION?currentEngine:rec.engineVersion==='1.1.0'?previousEngine:originalEngine;
+    if(rec.engineVersion && ![currentEngine.ENGINE_VERSION,'1.1.0','1.0.0'].includes(rec.engineVersion)) throw Error('当前播放器不支持这份录像的引擎版本');
     const {createGame,step,snapshot}=engine;
     tick=Math.min(tick,rec.actions.length);
     const checkpoint=rec.checkpoints?.findLast(s=>s.tick<=tick);

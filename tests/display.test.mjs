@@ -118,13 +118,13 @@ test('真实浏览器：活动战场无遮挡、暂停拾取无位移、全屏/�
     await p.waitForSelector('#service.online');
     await click(p, 'mode-local');
     const f = p.locator('#config-form');
-    await f.locator('[name=seed]').fill('38');
+    await f.locator('[name=seed]').fill('10');
     await f.locator('[name=powerups]').check();
     await f.locator('[name=selfDamage]').uncheck();
     await f.locator('.advanced summary').click();
     for (const [k, v] of Object.entries({cols: 4, rows: 4, powerupSeconds: 1}))
       await f.locator('[name=' + k + ']').fill(String(v));
-    await f.locator('[name=pool-rapid]').uncheck();
+    for (const other of await f.locator('[name^=pool-]:not([name=pool-shield])').all()) await other.uncheck();
     await f.locator('[data-test=create-room]').click();
     await p.waitForSelector('#room-code');
     await click(p, 'start');
@@ -149,7 +149,7 @@ test('真实浏览器：活动战场无遮挡、暂停拾取无位移、全屏/�
       '屏幕上真实可见的炮弹像素'
     );
     assert.ok(
-      await p.evaluate(() => window.drawnLabels.every((t) => /^\d{1,2}$/.test(t))),
+      await p.evaluate(() => window.drawnLabels.every((t) => /^\d{1,2}$/.test(t) || ['➤','ϟ','⋔','✳'].includes(t))),
       '正常战斗无名字和关系文字'
     );
     metrics.firstShot = await geometry(p);

@@ -1895,3 +1895,6 @@ html.arena-expanded {
     margin-bottom: 7px;
   }
 }
+
+.team-key::before { content: ''; display: inline-block; width: .48em; height: .85em; background: currentColor; }
+.guide-icon { font-size: 21px; }

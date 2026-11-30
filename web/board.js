@@ -1,3 +1,4 @@
+import {supplies} from './supplies.js';
 const TAU = Math.PI * 2;
 import {tankRoles} from './perspective.js';
 function shape(c, pts, fill, stroke) {
@@ -111,6 +112,13 @@ function tank(c, t, role) {
     c.stroke();
   }
   const marker = role.kind;
+  if (role.team) {
+    // 同队共用宽尾带，在自己的视角、其他玩家视角及录像中保持一致。
+    c.fillStyle = '#151b1d';
+    c.fillRect(-11,-8,5.5,16);
+    c.fillStyle = role.color;
+    c.fillRect(-10.5,-7.4,4.5,14.8);
+  }
   if (marker === 'self') {
     shape(
       c,
@@ -120,7 +128,7 @@ function tank(c, t, role) {
         [-16, 3.8],
       ],
       role.color,
-      '#201e12'
+      role.team ? '#fff' : '#201e12'
     );
     if (role.label !== '我') {
       c.translate(-20, 0);
@@ -206,38 +214,17 @@ function nameplates(c, tanks, roles, maze, scale, bullets) {
   }
   c.restore();
 }
-export function drawBoard(
-  canvas,
-  state,
-  roles = tankRoles(state?.tanks || [], [], state?.teams),
-  showNames = false
-) {
-  const maze = state?.maze;
-  if (!canvas || !maze) return;
-  const w = maze.width + 24,
-    h = maze.height + 24,
-    ratio = w / h,
-    parent = canvas.parentElement;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  // 显示缩放只改变画布像素密度；全部坐标仍取自权威逻辑帧。
-  const live = parent.classList.contains('live-board');
-  if (live && parent.style.getPropertyValue('--maze-ratio') !== String(ratio))
-    parent.style.setProperty('--maze-ratio', String(ratio));
-  const availableHeight = live ? parent.clientHeight : window.innerHeight * 0.7;
-  const cssWidth = Math.max(1, Math.min(parent.clientWidth, availableHeight * ratio));
-  const width = Math.round(cssWidth * dpr),
-    height = Math.round((cssWidth / ratio) * dpr);
-  canvas.style.width = cssWidth + 'px';
-  canvas.style.height = cssWidth / ratio + 'px';
-  if (canvas.width !== width || canvas.height !== height) {
-    canvas.width = width;
-    canvas.height = height;
+const backgrounds = new WeakMap();
+function mazeBackground(canvas,maze,width,height,scale) {
+  const previous=backgrounds.get(canvas);
+  if(previous?.maze===maze && previous.width===width && previous.height===height) return previous.layer;
+  const geometry=JSON.stringify([maze.cols,maze.rows,maze.cell,maze.width,maze.height,maze.walls]);
+  if(previous?.geometry===geometry && previous.width===width && previous.height===height) {
+    previous.maze=maze; return previous.layer;
   }
-  const c = canvas.getContext('2d'),
-    s = width / w;
-  c.setTransform(s, 0, 0, s, 0, 0);
-  c.clearRect(0, 0, w, h);
-  c.translate(12, 12);
+  // 墙和地板只在换图或缩放时重绘，运动帧只需贴背景和画活动物体。
+  const layer=document.createElement('canvas');layer.width=width;layer.height=height;
+  const c=layer.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.translate(12,12);
   c.fillStyle = '#2b3329';
   c.fillRect(0, 0, maze.width, maze.height);
   for (let r = 0; r < maze.rows; r++)
@@ -270,11 +257,49 @@ export function drawBoard(
     }
     c.stroke();
   }
+  backgrounds.set(canvas,{maze,width,height,geometry,layer});
+  return layer;
+}
+
+export function drawBoard(
+  canvas,
+  state,
+  roles = tankRoles(state?.tanks || [], [], state?.teams),
+  showNames = false
+) {
+  const maze = state?.maze;
+  if (!canvas || !maze) return;
+  const w = maze.width + 24,
+    h = maze.height + 24,
+    ratio = w / h,
+    parent = canvas.parentElement;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  // 显示缩放只改变画布像素密度；全部坐标仍取自权威逻辑帧。
+  const live = parent.classList.contains('live-board');
+  if (live && parent.style.getPropertyValue('--maze-ratio') !== String(ratio))
+    parent.style.setProperty('--maze-ratio', String(ratio));
+  const availableHeight = live ? parent.clientHeight : window.innerHeight * 0.7;
+  const cssWidth = Math.max(1, Math.min(parent.clientWidth, availableHeight * ratio));
+  const width = Math.round(cssWidth * dpr),
+    height = Math.round((cssWidth / ratio) * dpr);
+  canvas.style.width = cssWidth + 'px';
+  canvas.style.height = cssWidth / ratio + 'px';
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  const c = canvas.getContext('2d'),
+    s = width / w;
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0,0,width,height);
+  c.drawImage(mazeBackground(canvas,maze,width,height,s),0,0);
+  c.setTransform(s,0,0,s,0,0);
+  c.translate(12,12);
   for (const item of state.items || []) {
     c.save();
     c.translate(item.x, item.y);
     const shield = item.type === 'shield';
-    c.fillStyle = shield ? '#a1e1ec' : '#ffc577';
+    const itemStyle = supplies[item.type] || supplies.rapid;
     if (shield)
       shape(
         c,
@@ -298,7 +323,7 @@ export function drawBoard(
           [0, 9],
           [-9, 0],
         ],
-        '#ffc577',
+        itemStyle.color,
         '#302616'
       );
     c.strokeStyle = '#1c2924';
@@ -309,6 +334,11 @@ export function drawBoard(
       c.lineTo(-0.5, 1);
       c.lineTo(4, -3);
       c.stroke();
+    } else if(item.type !== 'rapid') {
+      c.fillStyle='#20261e';
+      c.font='bold 12px system-ui';
+      c.textBaseline='middle'; c.textAlign='center';
+      c.fillText(itemStyle.symbol,0,0);
     } else
       for (const x of [-3.6, 0.3]) {
         c.beginPath();
@@ -319,10 +349,34 @@ export function drawBoard(
       }
     c.restore();
   }
+  for (const beam of (state.bullets || []).filter(b=>b.kind==='rail')) {
+    c.save(); c.strokeStyle='#b4c6ef'; c.lineWidth=1; c.setLineDash([3,5]);
+    c.beginPath(); c.moveTo(beam.x,beam.y); c.lineTo(beam.endX,beam.endY); c.stroke(); c.restore();
+  }
+  for(const flash of state.flashes || []) {
+    c.save();
+    c.strokeStyle=flash.kind==='rail'?'#d7f4ff':'#ffbc73'; c.lineWidth=3;
+    c.beginPath();
+    if(flash.kind==='rail'){c.moveTo(flash.x,flash.y);c.lineTo(flash.endX,flash.endY);}
+    else c.arc(flash.x,flash.y,29,0,TAU);
+    c.stroke(); c.restore();
+  }
   for (const t of state.tanks || []) tank(c, t, roles.get(t.id));
   if (showNames) nameplates(c, state.tanks || [], roles, maze, cssWidth / w, state.bullets || []);
   // 最后绘制炮弹，避免出生的第一发被车身、友军标记或暂停文字覆盖。
   for (const b of state.bullets || []) {
+    if(b.kind==='rail') continue;
+    if(b.kind==='missile') {
+      c.save(); c.translate(b.x,b.y); c.rotate(Math.atan2(b.vy,b.vx));
+      shape(c,[[-8,-2],[-4,-1.5],[-4,1.5],[-8,2],[-6,0]],'#ffbe6a');
+      shape(c,[[-4,-3],[2,-3],[6,0],[2,3],[-4,3]],supplies.missile.color,'#542d25');
+      c.restore(); continue;
+    }
+    if(b.kind==='mine') {
+      c.fillStyle=b.arm?'#657053':'#b7e38b'; c.strokeStyle='#1b271b'; c.lineWidth=2;
+      c.beginPath(); c.arc(b.x,b.y,6,0,TAU); c.fill(); c.stroke();
+      c.fillStyle=b.arm?'#e5e8c4':'#fc7653'; c.fillRect(b.x-1.5,b.y-1.5,3,3); continue;
+    }
     const size = Math.hypot(b.vx, b.vy) || 1;
     c.strokeStyle = b.rapid ? '#ff914f' : '#efd78f8a';
     c.lineWidth = 2.2;
@@ -331,7 +385,7 @@ export function drawBoard(
     c.moveTo(b.x - (b.vx / size) * 8, b.y - (b.vy / size) * 8);
     c.lineTo(b.x, b.y);
     c.stroke();
-    c.fillStyle = b.rapid ? '#ffb76e' : '#ffe3a1';
+    c.fillStyle = supplies[b.kind]?.color || (b.rapid ? '#ffb76e' : '#ffe3a1');
     c.beginPath();
     c.arc(b.x, b.y, Math.min(5.5, Math.max(2.65, 2.1 / (cssWidth / w))), 0, TAU);
     c.fill();

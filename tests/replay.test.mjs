@@ -6,18 +6,19 @@ import {fileURLToPath} from 'node:url';
 import {createGame,snapshot,normalizeConfig} from '../engine/index.mjs';
 import {RecordStore,recording,advance} from '../server/records.mjs';
 import {metrics} from '../server/protocol.mjs';
+import * as v11 from '../engine/v11/index.mjs';
 import * as v1 from '../engine/v1/index.mjs';
-test('新版播放器按原来的规则和快照格式回放 1.0.0 实战',()=>{
+for(const engine of [v1,v11]) test('按原来的规则和快照格式回放 '+engine.ENGINE_VERSION+' 实战',()=>{
   const base=fileURLToPath(new URL('../.data/replay-tests/',import.meta.url));
   fs.mkdirSync(base,{recursive:true});
   const db=new RecordStore(fs.mkdtempSync(path.join(base,'legacy-')));
-  const config=v1.normalizeConfig({cols:4,rows:4,seed:0,targetScore:1,maxRounds:1,roundSeconds:5,selfDamage:false});
+  const config=engine.normalizeConfig({cols:4,rows:4,seed:0,targetScore:1,maxRounds:1,roundSeconds:5,selfDamage:false});
   const seats=[{type:'local',id:'p1'},{type:'remote',id:'p2'}];
-  const g=v1.createGame(config,seats,0),rec=recording(config,seats,0);
-  rec.engineVersion='1.0.0';
-  while(g.phase!=='finished') {v1.step(g,{p1:{fire:true}});rec.actions.push([16,0]);}
+  const g=engine.createGame(config,seats,0),rec=recording(config,seats,0);
+  rec.engineVersion=engine.ENGINE_VERSION;
+  while(g.phase!=='finished') {engine.step(g,{p1:{fire:true}});rec.actions.push([16,0]);}
   db.save(rec,g,{p1:metrics(),p2:metrics()},'LEGACY');
-  assert.deepEqual(db.frames(rec.id,g.tick,1).state,v1.snapshot(g));
+  assert.deepEqual(db.frames(rec.id,g.tick,1).state,engine.snapshot(g));
 });
 test('跨越30秒的录像存档从恢复点往前/往后跳转，结果逐帧一致',()=>{
   const base=fileURLToPath(new URL('../.data/replay-tests/',import.meta.url));

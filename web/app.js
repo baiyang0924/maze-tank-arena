@@ -1,3 +1,4 @@
+import {BattleSound} from './sound.js';
 import {icon, hydrateIcons} from './icons.js';
 import {
   esc,
@@ -71,6 +72,9 @@ let roomError = '',
   pointers = new Map(),
   lastActions = new Map(),
   displayedTick = -1;
+const sound = new BattleSound();
+for(const gesture of ['pointerdown','keydown','click']) document.addEventListener(gesture,()=>sound.unlock(),{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.silence();});
 const motion = new LiveMotion(), changedSeats = new Set();
 let animation = 0, liveRoles;
 let effectFeed = [],
@@ -217,6 +221,7 @@ function connect() {
       return;
     }
     if (m.type === 'state') {
+      sound.update(state,m.state,view==='game' && room?.phase!=='paused');
       captureFeedback(m.state);
       state = m.state;
       if (view === 'game') {
@@ -351,7 +356,7 @@ function home() {
     '</button>';
   const key = keys[0];
   main.innerHTML =
-    '<section class="hero"><div class="corner tl"></div><div class="corner br"></div><div class="hero-copy"><div class="hero-kicker">迷宫坦克算法竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>快速开战挑战首领，拾取护盾与速射，用反弹炮弹击败对手。</p><div class="hero-buttons">' +
+    '<section class="hero"><div class="corner tl"></div><div class="corner br"></div><div class="hero-copy"><div class="hero-kicker">迷宫坦克算法竞技场</div><h1><span class="hero-title-line">RICOCHET</span> <em>ARENA</em></h1><p>快速开战挑战首领。拾取六种补给，用追踪导弹、反弹炮弹和电磁炮争夺迷宫。</p><div class="hero-buttons">' +
     button('quick', '快速开战', 'play', 'primary') +
     button('join', '加入房间', 'enter', 'subtle') +
     '</div></div><div class="hero-stage"><canvas id="preview" aria-label="等距迷宫沙盘，三台坦克与反弹弹道"></canvas></div><div class="preview-label"><span>战场预览</span></div><button class="preview-toggle" data-act="preview" aria-label="暂停战场预览">' +
@@ -597,6 +602,7 @@ function showGame() {
         button('restart', room.phase === 'finished' ? '再来一局' : '相同配置重开', 'rewind') +
         button('lobby', '返回房间大厅', 'enter')
       : '') +
+    '<button type="button" class="btn sound-toggle" data-act="sound" aria-pressed="'+!sound.muted+'">音效'+(sound.muted?'关':'开')+'</button>'+
     button('game-keys', '操控设置', 'keys') +
     '</div><div class="touch-pad">' +
     (localOwners().length
@@ -668,7 +674,7 @@ function drawLive(force = false) {
     seconds,
     go,
     effectFeed[0]?.tick,
-    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
+    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;
@@ -692,14 +698,15 @@ function drawLive(force = false) {
     clock(state.remainingTicks) +
     '</span><span class="tag">' +
     esc(seconds&&!paused?'开局准备':phaseName[room.phase] || room.phase) +
-    '</span>';
+    '</span>'+(teams?localOwners().map(id=>roles.get(id)).filter(Boolean).map(r=>
+      '<span class="tag team-key" style="color:'+r.color+'">'+esc(r.label)+' · '+r.team+' 队</span>').join(''):'');
   $('#scores').innerHTML = scoreCards({...state, teams, powerups:room.config.powerups}, roles, keys);
   const callout = $('#field-status');
   callout.hidden = !seconds && !go && !paused;
   if (seconds || go || paused) {
     const instruction = seconds
       ? localOwners().length
-        ? '找到金色「我」标记，准备开战'
+        ? (teams?'找到「我」，记住车尾队色':'找到金色「我」标记，准备开战')
         : '观察参赛坦克，准备开战'
       : paused?'比赛已暂停':'战斗开始';
     const markup =
@@ -725,7 +732,7 @@ function drawLive(force = false) {
   if (feed.innerHTML !== log) feed.innerHTML = log;
   const legend=$('#field-legend');
   legend.hidden=!callout.hidden||!feed.hidden;
-  const guide=localOwners().length?'金色车尾标记是我　◇ 队友　‹ 敌方':'观战视角 · 参赛者名称和队伍见比分板';
+  const guide=teams ? '同色车尾是同队　▶ 我　◇ 队友　‹ 敌方' : localOwners().length?'金色车尾标记是我　◇ 队友　‹ 敌方':'观战视角 · 参赛者名称和队伍见比分板';
   if(legend.textContent!==guide)legend.textContent=guide;
   const overlay = $('#game-overlay');
   if (ended || between) {
@@ -1225,6 +1232,13 @@ function go(target) {
   }
 }
 async function handle(action, e) {
+  if(action==='sound'){
+    sound.toggle();
+    const control=document.querySelector('[data-act="sound"]');
+    control.setAttribute('aria-pressed',String(!sound.muted));
+    control.textContent=sound.muted?'音效关':'音效开';
+    return;
+  }
   if(action==='fullscreen'){await fullscreen.toggle();return;}
   if (['quick', 'join', 'mode-local', 'mode-online', 'mode-algo'].includes(action) && room) {
     home();

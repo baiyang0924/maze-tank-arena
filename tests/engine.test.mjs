@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createGame, step, snapshot, observe, botAction, makeMaze, normalizeConfig} from '../engine/index.mjs';
 import {mazeIndex} from '../engine/maze.mjs';
 import {firstWall, travel} from '../engine/physics.mjs';
+import * as previous from '../engine/v11/index.mjs';
 import * as legacy from '../engine/v1/index.mjs';
 
 function flat(cols=5,rows=4,extra=[]) {
@@ -119,7 +120,7 @@ test('自己炮弹可反杀、自伤关后可穿过自身',()=>{
 test('队伍友伤、幸存队伍共同记分、护盾、速射与定时道具池',()=>{
   for(const ff of [false,true]) {
     const g=match({teams:true,friendlyFire:ff},[{id:'p1',team:1},{id:'p2',team:1},{id:'p3',team:2}]);
-    step(g,{p1:{fire:true}});frames(g,35);
+    step(g,{p1:{fire:true}});frames(g,45);
     assert.equal(g.tanks[1].alive,!ff);assert.equal(g.tanks[0].stats.friendlyKills,Number(ff));
     if(!ff){assert.deepEqual(g.winners,['p1','p2']);assert.equal(g.tanks[0].score,1);assert.equal(g.tanks[1].score,1);}
   }
@@ -128,8 +129,8 @@ test('队伍友伤、幸存队伍共同记分、护盾、速射与定时道具�
   g.items=[{id:77,type:'rapid',x:p.x,y:p.y},{id:78,type:'shield',x:q.x,y:q.y}];
   step(g,{p1:{fire:true}});
   assert.ok(p.rapid>0);assert.equal(p.cooldown,5);assert.ok(q.shield);
-  frames(g,11);assert.equal(q.shield,false);assert.ok(q.alive);
-  frames(g,18);assert.equal(g.items.length,1);assert.equal(g.items[0].type,'shield');
+  frames(g,16);assert.equal(q.shield,false);assert.ok(q.alive);
+  frames(g,13);assert.equal(g.items.length,1);assert.equal(g.items[0].type,'shield');
 });
 
 test('新版默认节奏的行驶距离、两格间命中帧与旧版录像相互独立',()=>{
@@ -147,8 +148,9 @@ test('新版默认节奏的行驶距离、两格间命中帧与旧版录像相�
     return {oneSecond,flight};
   }
   const old=measure(legacy),current=measure({createGame,step});
-  assert.ok(Math.abs(old.oneSecond-94)<1e-8);assert.ok(Math.abs(current.oneSecond-56)<1e-8);
-  assert.equal(old.flight,13);assert.equal(current.flight,25);
+  assert.ok(Math.abs(old.oneSecond-94)<1e-8);assert.ok(Math.abs(current.oneSecond-64)<1e-8);
+  assert.equal(old.flight,13);assert.equal(current.flight,33);
+  assert.equal(measure(previous).flight,25);
   // 1.0.0 的公开验收录像使用种子 0，初始朝向只发一炮，终局在第 55 帧。
   const recorded=legacy.createGame({cols:4,rows:4,targetScore:1,maxRounds:1,roundSeconds:30,selfDamage:false},[{id:'p1'},{id:'p2'}],0);
   for(let t=0;t<55;t++)legacy.step(recorded,{p1:{fire:t===0}});

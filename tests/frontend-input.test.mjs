@@ -250,6 +250,27 @@ test('真实键盘从按下、倒车转向、点射到画布反馈', {timeout: 4
     const settled = await page.evaluate(() => window.controlTrace.paint.at(-1));
     assert.equal(settled.x,stoppedAt.x);
     assert.equal(settled.y,stoppedAt.y);
+    // 保持前进时从左转切换到右转，记录实际画布和裁判角度。至少有一帧位于两个样本之间。
+    await page.keyboard.down('w');await page.keyboard.down('a');await delay(180);
+    const reverseAt=await page.evaluate(()=>performance.now());
+    await page.keyboard.up('a');await page.keyboard.down('d');await delay(220);
+    await page.keyboard.up('d');await page.keyboard.up('w');
+    const reversal=await page.evaluate(from=>{
+      const trace=window.controlTrace;
+      const source=trace.poses.filter(p=>p.at>=from);
+      const paint=trace.paint.filter(p=>p.at>=from);
+      const delta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+      for(let i=1;i<source.length;i++) {
+        const left=source[i-1],right=source[i],turn=delta(left.angle,right.angle);
+        if(turn<.01) continue;
+        const between=paint.filter(p=>p.at>=right.at && p.at<right.at+70 &&
+          delta(left.angle,p.angle)>.0001 && delta(p.angle,right.angle)>.0001);
+        if(between.length)return {authoritativeTurn:turn,intermediateAngles:between.map(p=>p.angle)};
+      }
+      return null;
+    },reverseAt);
+    assert.ok(reversal,'前进途中反打方向要画出新的右转中间角度');
+    await delay(90);
     const shots = tank.stats.shots;
     await page.keyboard.press('Space');
     await wait(() => tank.stats.shots > shots && !r.inputs.p1?.fire, '一次点射并松开');
@@ -276,7 +297,7 @@ test('真实键盘从按下、倒车转向、点射到画布反馈', {timeout: 4
     const uniqueTurns = (list) => new Set(list.filter(o => o.at>=startTurn && o.at<=endTurn)
       .map(o => o.angle.toFixed(5))).size;
     const result = {
-      at:new Date(), browser:browser.version(), seed:212, sendDelayMs:sendDelay,
+      at:new Date(), browser:browser.version(), seed:212, sendDelayMs:sendDelay, reversal,
       pressToFirstAuthoritativeMotionMs:rounded(trace.poses.find(moved).at-began),
       pressToFirstCanvasMotionMs:rounded(trace.paint.find(moved).at-began),
       sustainedTurnSampleMs:rounded(endTurn-startTurn),

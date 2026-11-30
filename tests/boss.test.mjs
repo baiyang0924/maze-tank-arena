@@ -38,7 +38,7 @@ test('冷却将在三个逻辑帧内结束时预先按住火键，弹额与冷�
 
 test('隔墙看不到目标时，能在真实地图上选择三次反弹的命中路线',()=>{
   const g=createGame({cols:4,rows:4,targetScore:1,maxRounds:1},[{},{}],0),[p,q]=g.tanks;
-  p.angle=Math.PI/3;q.angle=1.3;
+  p.angle=56*Math.PI/180;q.angle=1.3;
   assert.ok(firstWall(g.maze,p.x,p.y,q.x-p.x,q.y-p.y));
   const command=act(g);assert.ok(command.fire);step(g,{p1:command});
   let bounces=0;
@@ -50,7 +50,7 @@ test('隔墙看不到目标时，能在真实地图上选择三次反弹的命�
 
 test('能预判正在横穿的目标，并在其到达原炮线之前发射',()=>{
   const g=arena();const [p,q]=g.tanks;
-  place(p,120,140,.4);place(q,260,140,Math.PI/2);
+  place(p,120,140,.72);place(q,260,140,Math.PI/2);
   act(g); // 同一席位此前也只能看到普通公开帧。
   for(let i=0;i<3;i++)step(g,{p2:{forward:true}});
   const old=previousBoss(observe(g,'p1'),'boss'),cmd=act(g);

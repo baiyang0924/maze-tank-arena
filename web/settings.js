@@ -1,3 +1,4 @@
+import {supplies} from './supplies.js';
 import {icon} from './icons.js';
 export const esc = (value) =>
   String(value ?? '').replace(
@@ -76,11 +77,11 @@ export const defaults = {
   friendlyFire: false,
   selfDamage: true,
   powerups: false,
-  powerupSeconds: 8,
-  powerupPool: ['shield', 'rapid'],
-  tankSpeed: 56,
-  turnSpeed: 2.4,
-  bulletSpeed: 120,
+  powerupSeconds: 5,
+  powerupPool: Object.keys(supplies),
+  tankSpeed: 64,
+  turnSpeed: 3,
+  bulletSpeed: 90,
   maxBounces: 7,
   bulletLife: 6,
   maxBullets: 5,
@@ -221,8 +222,7 @@ export function configForm(draft, edit = false) {
     n('补给间隔（秒）', 'powerupSeconds', c.powerupSeconds, 1, 60) +
     field('默认人机难度', 'difficulty', c.difficulty, {choices: levels}) +
     '</div><div class="checks">道具池 ' +
-    check('pool-shield', '护盾', c.powerupPool.includes('shield')) +
-    check('pool-rapid', '速射', c.powerupPool.includes('rapid')) +
+    Object.entries(supplies).map(([k,v]) => check('pool-'+k,v.name,c.powerupPool.includes(k))).join('') +
     '</div></div></details>' +
     '<div class="error" id="config-error" role="alert"></div><div class="form-end"><button type="button" class="btn subtle" data-act="defaults">' +
     icon('rewind') +
@@ -241,7 +241,7 @@ export function readForm(form, previous) {
     config[k] =
       input.type === 'checkbox' ? input.checked : input.type === 'number' ? Number(input.value) : input.value;
   }
-  config.powerupPool = ['shield', 'rapid'].filter((k) => form.elements['pool-' + k].checked);
+  config.powerupPool = Object.keys(supplies).filter((k) => form.elements['pool-' + k].checked);
   const seats = [...form.querySelectorAll('[data-seat]')].map((row, i) => {
     const s = {...previous.seats[i]};
     for (const el of row.querySelectorAll('[name]'))

@@ -104,9 +104,20 @@ function aimedAngle(o,target,reflections) {
 function predictedThreats(o,horizon) {
   const {self,config}=o, segments=[];
   for(const b of o.bullets) {
-    if(dist(self,b)>(config.bulletSpeed+config.tankSpeed)*horizon+24) continue;
     if(b.owner===self.id ? !config.selfDamage :
       config.teams && !config.friendlyFire && (b.team===self.team || o.allies.some(a=>a.id===b.owner))) continue;
+    if(b.kind==='rail') {
+      if(b.owner!==self.id) {
+        const start=Math.max(0,(b.charge-1)/TICK_RATE);
+        segments.push({x:b.x,y:b.y,vx:(b.endX-b.x)*TICK_RATE,vy:(b.endY-b.y)*TICK_RATE,start,end:start+1/TICK_RATE});
+      }
+      continue;
+    }
+    if(b.kind==='mine') {
+      if(b.owner!==self.id || b.ownerLeft)segments.push({x:b.x,y:b.y,vx:0,vy:0,start:b.arm/TICK_RATE,end:horizon,radius:29});
+      continue;
+    }
+    if(dist(self,b)>(config.bulletSpeed+config.tankSpeed)*horizon+24) continue;
     let time=0;
     travel(o.maze,{...b},Math.min(horizon,b.life/TICK_RATE),config.maxBounces,(s,dx,dy,dt)=>{
       if(b.owner!==self.id || s.bounces>0) {
@@ -126,7 +137,7 @@ function riskAt(segments,x,y,vx,vy,start,end) {
     const px=seg.x+seg.vx*(a-seg.start)-x-vx*(a-start), py=seg.y+seg.vy*(a-seg.start)-y-vy*(a-start);
     const ux=seg.vx-vx,uy=seg.vy-vy;
     const dt=Math.max(0,Math.min(b-a,-(px*ux+py*uy)/(ux*ux+uy*uy||1)));
-    const d=Math.hypot(px+ux*dt,py+uy*dt);
+    const d=Math.hypot(px+ux*dt,py+uy*dt)-(seg.radius?seg.radius-15:0);
     if(d<27) risk=Math.max(risk,(seg.weight??1)*((27-d)+(d<15?90:0))/(.35+a+dt));
   }
   return risk;

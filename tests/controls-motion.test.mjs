@@ -9,30 +9,23 @@ const frame = (tick, pose, bullets = [], extra = {}) => ({
 });
 const deg = d => d*Math.PI/180;
 
-test('首帧起步立即反馈，连续移动逐帧显示；松键、首个新动作与倒向立即显示权威姿态', () => {
-  const m = new LiveMotion();
-  const f0 = frame(0,tank(20)), f2 = frame(2,tank(24)), f4 = frame(4,tank(28));
-  m.accept(f0,100,true);
-  m.accept(f2,167,true);
-  assert.equal(m.sample(167),f2);
-  m.accept(f4,234,true);
-  assert.equal(m.sample(234).tanks[0].x,24);
-  assert.ok(Math.abs(m.sample(267).tanks[0].x-26) < .1);
-  assert.equal(f4.tanks[0].x,28);
-  assert.equal(m.sample(301),f4);
-  const f6 = frame(6,tank(32));
-  m.accept(f6,301,true,new Set(['p1']));
-  assert.equal(m.sample(301),f6);
-  const f8 = frame(8,tank(34));
-  m.accept(f8,368,true);
-  assert.ok(m.sample(370).tanks[0].x < 34);
-  const stopped = frame(9,tank(34));
-  m.accept(stopped,401,true);
-  assert.equal(m.sample(401),stopped);
-  const reversing = frame(10,tank(32));
-  m.accept(reversing,434,true);
-  assert.equal(m.sample(434),reversing);
-  assert.equal(m.sample(1000),reversing);
+test('换向及新输入从到包瞬间的屏幕位置连续绘制，并在短时内到达裁判位置', () => {
+  const m = new LiveMotion(), owned = new Set(['p1']);
+  m.accept(frame(0,tank(20,0)),0,true);
+  m.accept(frame(2,tank(24,.18)),67,true);
+  const moving=m.sample(100).tanks[0];
+  assert.ok(moving.x>20 && moving.x<24);
+  const before=m.sample(108).tanks[0];
+  m.accept(frame(3,tank(22,-.1)),108,true,owned);
+  assert.deepEqual(m.sample(108).tanks[0],before);
+  const mid=m.sample(125).tanks[0];
+  assert.ok(mid.x<before.x && mid.x>22 && mid.angle<before.angle && mid.angle>-.1);
+  assert.equal(m.sample(143).tanks[0].x,22);
+  m.accept(frame(5,tank(18,-.2)),176,true);
+  const onScreen=m.sample(182).tanks[0];
+  m.accept(frame(6,tank(17,-.25)),182,true);
+  assert.deepEqual(m.sample(182).tanks[0],onScreen);
+  assert.equal(m.sample(215).tanks[0].x,17);
 });
 
 test('转向以最短弧穿过正负 π，结束时精确使用裁判角度', () => {
@@ -62,12 +55,12 @@ test('炮弹直线插值；新弹、反弹、消失、坦克被击毁和出生�
   assert.equal(m.sample(200),spawn);
 });
 
-test('暂停、倒数、换局换图、重连、落后快照和集中到达的网络包丢弃插值', () => {
+test('暂停、倒数、换局换图、重连与长时间缺帧丢弃插值', () => {
   const cases = [
     [frame(4,tank(50)),133,false], [frame(4,tank(50),[],{countdownTicks:10}),133,true],
     [frame(4,tank(50),[],{round:2}),133,true], [frame(4,tank(50),[],{seed:8}),133,true],
     [frame(4,tank(50),[],{phase:'intermission'}),133,true], [frame(1,tank(50)),133,true],
-    [frame(8,tank(50)),130,true], [frame(4,tank(50)),400,true], [frame(4,tank(50)),68,true],
+    [frame(8,tank(50)),130,true], [frame(4,tank(50)),400,true],
   ];
   for (const [next,now,active] of cases) {
     const m = new LiveMotion();

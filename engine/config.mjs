@@ -1,13 +1,14 @@
 export const TICK_RATE = 30;
-export const ENGINE_VERSION = '1.1.0';
+export const ENGINE_VERSION = '1.3.0';
 export const WEAPON_RULES = Object.freeze({
   cooldown: 13, rapidCooldown: 5, rapidDuration: 8 * TICK_RATE, rapidBonus: 3
 });
+export const ITEM_TYPES = Object.freeze(['shield', 'rapid', 'missile', 'rail', 'spread', 'mine']);
 export const DEFAULT_CONFIG = Object.freeze({
   maxSeats: 8, cols: 10, rows: 7, seed: 1, targetScore: 3, roundSeconds: 75,
   maxRounds: 18, teams: false, friendlyFire: false, selfDamage: true,
-  powerups: false, powerupSeconds: 8, powerupPool: Object.freeze(['shield', 'rapid']),
-  tankSpeed: 56, turnSpeed: 2.4, bulletSpeed: 120, maxBounces: 7,
+  powerups: false, powerupSeconds: 5, powerupPool: ITEM_TYPES,
+  tankSpeed: 64, turnSpeed: 3.0, bulletSpeed: 90, maxBounces: 7,
   bulletLife: 6, maxBullets: 5, difficulty: 'boss'
 });
 
@@ -41,9 +42,9 @@ export function normalizeConfig(raw = {}) {
   }
   if (!validSeed(c.seed)) throw Error('种子需要无符号32位整数或1至64个字符');
   if (!DIFFICULTIES.includes(c.difficulty)) throw Error('人机难度无效');
-  if (!Array.isArray(c.powerupPool) || c.powerupPool.some(v => !['rapid', 'shield'].includes(v)) ||
+  if (!Array.isArray(c.powerupPool) || c.powerupPool.some(v => !ITEM_TYPES.includes(v)) ||
       new Set(c.powerupPool).size !== c.powerupPool.length || (c.powerups && !c.powerupPool.length)) {
-    throw Error('道具池只能包含护盾和速射，开启道具时至少勾选一项');
+    throw Error('道具池含有未知或重复道具，开启道具时至少勾选一项');
   }
   c.powerupPool = [...c.powerupPool];
   return c;
