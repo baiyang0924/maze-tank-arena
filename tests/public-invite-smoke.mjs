@@ -83,26 +83,43 @@ async function allocate(page,wire) {
   result.publicProvider=wire.lastInternet?.provider??'未返回名称';
   // 访客只使用房主界面实际展示的口令，不在控制台、报告或截图中保留它。
   const note=await page.locator('#internet-invite').innerText();
-  const password=note.match(/访客密码\s+([^。\s]+)/)?.[1];
+  const password=note.match(/填写\s+([^。\s]+)/)?.[1]??note.match(/访客密码\s+([^。\s]+)/)?.[1];
   return {link,code,password};
 }
 
 async function openAsGuest(page,invite) {
   // 使用浏览器默认标识、请求头、证书校验和 Cookie 行为。
+  // 只记录请求种类、状态和站内资源路径，不保存邀请地址、房间码、访客口令或 ICE 地址。
+  const network=result.guestNetwork={documents:[],failed:[],scriptErrors:0,sockets:0};
+  const safePath=request=>{
+    const name=new URL(request.url()).pathname;
+    return /^\/(?:[\w-]+\.js|engine\/[\w-]+\.mjs|art\/[\w-]+\.webp|api\/info|ws|index\.html|style\.css|)$/.test(name)?name:'(provider)';
+  };
+  page.on('response',response=>{
+    if(response.request().resourceType()==='document' && network.documents.length<16)
+      network.documents.push([safePath(response.request()),response.status()]);
+    else if(response.status()>=400 && network.failed.length<30)network.failed.push([safePath(response.request()),response.status()]);
+  });
+  page.on('requestfailed',request=>{
+    if(network.failed.length<30)network.failed.push([safePath(request),(request.failure()?.errorText||'failed').match(/net::\w+/)?.[0]||'failed']);
+  });
+  page.on('pageerror',()=>network.scriptErrors++);page.on('websocket',()=>network.sockets++);
   await page.goto(invite.link,{waitUntil:'domcontentloaded',timeout:60000});
   let promptSubmitted=false,lastRetry=Date.now();
   await until(async()=>{
     if(await page.locator('#join-code').isVisible())return true;
-    const prompt=page.locator('input[type=password],input[name=password],input[placeholder*="password" i]').first();
-    if(await prompt.isVisible() && !promptSubmitted) {
+    const hasGame=await page.locator('#main').count();
+    const prompt=page.locator('input[name=tunnel_password],input[type=password],input[name=password],input[placeholder*="IP" i],input[placeholder*="password" i],input[type=text]').first();
+    if(!hasGame && await prompt.isVisible() && !promptSubmitted) {
       assert.ok(invite.password,'访客遇到验证页，但房主界面没有提供访客密码');
       await prompt.fill(invite.password);
       const submit=page.locator('form button,form input[type=submit]').first();
       if(await submit.count())await submit.click();else await prompt.press('Enter');
       promptSubmitted=true;result.visitorFormUsed=true;
     }
-    if(!promptSubmitted && Date.now()-lastRetry>15000 && !await page.locator('#main').count()) {
-      lastRetry=Date.now();await page.reload({waitUntil:'domcontentloaded',timeout:30000});
+    if(Date.now()-lastRetry>30000 && (!hasGame || !(await page.locator('#service.online').count()) ||
+        !(new URL(page.url()).searchParams.has('room')))) {
+      lastRetry=Date.now();await page.goto(invite.link,{waitUntil:'domcontentloaded',timeout:30000});
     }
     return false;
   },'访客打开邀请页并获得自动填写的房间码',90000);
