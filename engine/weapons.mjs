@@ -1,4 +1,4 @@
-import {MUZZLE_TRAVEL, shotOffsets} from './shot-path.mjs';
+import {MUZZLE_TRAVEL, shotOffsets, beamPath} from './shot-path.mjs';
 import {movingHullHitTime, projectileHitRadius, firstWall, wrap} from './physics.mjs';
 import {TICK_RATE,WEAPON_RULES} from './config.mjs';
 
@@ -13,29 +13,7 @@ export function addFlash(g,kind,duration,data) {
   g.flashes.push({id:g.nextFlash++,kind,born:g.tick,until:g.tick+duration,...data});
 }
 
-// 地图内墙和外框使用相同的几何截点。穿墙光束只查询外框，折射光束逐段找最近的墙。
-// 每段从车体或上一折点出发，离墙的极小偏移只用于几何查询，不改变显示出的折点。
-export function beamPath(maze,pose,kind,maxBounces) {
-  const path=[{x:pose.x,y:pose.y}];
-  let x=pose.x,y=pose.y,vx=Math.cos(pose.angle),vy=Math.sin(pose.angle);
-  const limit=kind==='rail'?Math.min(3,maxBounces):0;
-  for(let n=0;n<=limit;n++) {
-    const toX=Math.abs(vx)<1e-10?Infinity:((vx>0?maze.width:0)-x)/vx;
-    const toY=Math.abs(vy)<1e-10?Infinity:((vy>0?maze.height:0)-y)/vy;
-    const distance=Math.min(toX,toY);
-    const dx=distance*vx,dy=distance*vy;
-    const hit=kind==='rail'?firstWall(maze,x,y,dx,dy):null;
-    const fraction=hit?.t??1;
-    x+=dx*fraction;y+=dy*fraction;
-    path.push({x,y});
-    if(n===limit)break;
-    const nx=hit?hit.nx:(toX<=toY+1e-8?-Math.sign(vx):0);
-    const ny=hit?hit.ny:(toY<=toX+1e-8?-Math.sign(vy):0);
-    if(nx) {vx=-vx;x+=nx*.0001;}
-    if(ny) {vy=-vy;y+=ny*.0001;}
-  }
-  return path;
-}
+export {beamPath} from './shot-path.mjs';
 
 export function beamImpact(g,b,path) {
   for(let i=1;i<path.length;i++) {

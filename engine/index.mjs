@@ -1,8 +1,9 @@
-import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, driveSpeed, normalizeConfig, validSeed} from './config.mjs';
+import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
 import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
 import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstImpact, steerMissile, advanceStationary, pulseReaches} from './weapons.mjs';
 import {MUZZLE_TRAVEL} from './shot-path.mjs';
-import {slide, travel, wrap} from './physics.mjs';
+import {travel} from './physics.mjs';
+import {driveStep} from './drive.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
@@ -277,11 +278,7 @@ export function step(g,actionsBySeatId={}) {
     const turn=Number(a.right===true)-Number(a.left===true);
     const speed=Number(a.forward===true)-Number(a.back===true);
     if(previous && (turn || speed))previous.set(t.id,{x:t.x,y:t.y,angle:t.angle});
-    t.angle=wrap(t.angle+turn*g.config.turnSpeed/TICK_RATE);
-    if(speed) {
-      const distance=speed*driveSpeed(t,g.config)/TICK_RATE;
-      slide(g.maze,t,Math.cos(t.angle)*distance,Math.sin(t.angle)*distance,g.tanks);
-    }
+    driveStep(t,g.config,g.maze,g.tanks,turn,speed);
     if(t.boost===1)endEffect(g,t,'boost','expired');
     else if(t.boost>1)t.boost--;
   }
