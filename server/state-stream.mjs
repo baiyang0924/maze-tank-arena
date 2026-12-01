@@ -85,16 +85,16 @@ export class StateSender {
     if(!Number.isSafeInteger(frame) || frame<=this.confirmed || frame>this.frame)return;
     this.confirmed=frame;this.flush(false);
   }
-  sync() {
-    if(!this.latest || performance.now()-(this.lastSync??-Infinity)<400)return;
+  sync(force=false) {
+    if(!this.latest || (!force && performance.now()-(this.lastSync??-Infinity)<400))return;
     this.lastSync=performance.now();
     this.previous=null;this.pending=true;this.flush(true);
   }
   flush(force) {
     if(!this.pending || this.ws.readyState!==1)return;
-    if(!force && (this.frame-this.confirmed>=windowFrames || this.ws.bufferedAmount>softBuffer))return;
     // 持续拥塞时断开这一端，用已有的席位重连流程重新取得房间和关键帧。
-    if(this.ws.bufferedAmount>=2_000_000){this.ws.close(1013,'state stream stalled');return;}
+    if(!this.ws.fastSend && this.ws.bufferedAmount>=2_000_000){this.ws.close(1013,'state stream stalled');return;}
+    if(!force && (this.frame-this.confirmed>=windowFrames || (!this.ws.fastSend && this.ws.bufferedAmount>softBuffer)))return;
     const state=this.pendingEvents.length?{...this.latest,events:[...this.pendingEvents,...this.latest.events]}:this.latest;
     const previous=this.previous;
     const key=!previous || state.maze!==previous.maze || state.round!==previous.round ||

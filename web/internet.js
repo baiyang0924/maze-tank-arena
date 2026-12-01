@@ -29,7 +29,7 @@ function render() {
   const note=element('p','','hint rule-line');note.setAttribute('role','status');
   host.append(title,note);
   if(state.status==='open') {
-    note.textContent='把邀请发给朋友。对方用浏览器打开，点「加入房间」后准备。房主离开会关闭链接。';
+    note.textContent='把邀请发给朋友。加入后会测量直连和中继速度，自动使用较快线路。房主离开会关闭链接。';
     const input=element('input');
     input.value=state.url;input.readOnly=true;input.setAttribute('aria-label','异地邀请链接');
     const field=element('div',null,'copy-input');field.append(input);host.append(field);

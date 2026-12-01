@@ -5,13 +5,14 @@ import os from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {WebSocketServer} from 'ws';
 import {once} from 'node:events';
+import {DirectLinks} from './direct-links.mjs';
 import {Rooms} from './rooms.mjs';
 import {InternetInvites} from './invites.mjs';
 import {RecordStore} from './records.mjs';
 import {DEFAULT_CONFIG} from '../engine/index.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const browserPhysics = new Set(['/engine/shot-path.mjs','/engine/physics.mjs','/engine/maze.mjs']);
+const browserPhysics = new Set(['/engine/shot-path.mjs','/engine/physics.mjs','/engine/maze.mjs','/engine/drive.mjs','/engine/config.mjs']);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2'};
 function addresses(port) {
   return Object.entries(os.networkInterfaces()).sort(([a],[b])=>Number(/wlan|wi-fi/i.test(b))-Number(/wlan|wi-fi/i.test(a)))
@@ -21,6 +22,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
   const store=new RecordStore(path.join(dataDir,'records'));
   const invites=new InternetInvites(makeGateway,tunnelProvider);
   const rooms=new Rooms(store,[],invites);
+  const links=new DirectLinks(rooms);
   function reply(res,code,body,headers={}) {
     res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers});
     res.end(typeof body==='string' ? body : JSON.stringify(body));
@@ -30,7 +32,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     try {
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
-      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.7.0',features:{shellGuides:true},defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
+      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.8.0',features:{directPlay:true,shellGuides:true},defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
       if(route.startsWith('/api/')) store.refresh();
       if(route==='/api/records' || route==='/api/leaderboard') {
         const records=sharedRoom?store.index.filter(r=>sharedRoom.records.has(r.id)):store.index;
@@ -66,6 +68,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     if(!ok) return socket.destroy();
     wss.handleUpgrade(req,socket,head,ws=>{
       ws.sharedRoom=sharedRoom;
+      ws.wan=Boolean(sharedRoom) || process.env.ARENA_PUBLIC==='1';
       const addr=socket.remoteAddress?.replace(/^::ffff:/,'');
       const local=addr==='127.0.0.1' || addr==='::1';
       // 网页必须来自开服电脑的环回地址。公网房间的专用入口永远不能管理隧道。
@@ -90,12 +93,22 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     ws.alive=true;ws.on('pong',()=>{ws.alive=true;});
     ws.on('error',()=>{});
     ws.on('message',(data,binary)=>{
-      const now=Date.now();quota=Math.min(180,quota+(now-last)*0.12)-1;last=now;
-      if(quota<0 || binary) return ws.close(1008,'message limit');
-      try {rooms.receive(ws,JSON.parse(data.toString()));}
+      if(binary)return ws.close(1008,'message limit');
+      const now=Date.now();
+      quota=Math.min(180,quota+(now-last)*0.12)-1;last=now;
+      if(quota<0)return ws.close(1008,'message limit');
+      try {
+        const m=JSON.parse(data.toString());
+        if(m?.type==='direct:up' && ws.localOwner && links.forwarded(ws,m)){quota++;return;}
+        if(typeof m?.type==='string' && m.type.startsWith('direct:'))links.receive(ws,m);
+        else {
+          if(m?.type==='leave')links.disconnect(ws);
+          rooms.receive(ws,m);
+        }
+      }
       catch(err) {if(ws.readyState===1) ws.send(JSON.stringify({type:'error',message:err.message}));}
     });
-    ws.on('close',()=>rooms.disconnect(ws));
+    ws.on('close',()=>{links.disconnect(ws);rooms.disconnect(ws);});
   });
   const clock=setInterval(()=>rooms.update(),8);
   const heartbeat=setInterval(()=>{for (const s of wss.clients) {if(!s.alive) s.terminate();else{s.alive=false;s.ping();}}},15000);

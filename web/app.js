@@ -1,3 +1,4 @@
+import {DirectPlay} from './direct-play.js';
 import {viewSwitch,focusButton,setCameraMode,cameraSettings,nextFocus,resetFocus,showFocus} from './view-mode.js';
 import {BattleSound} from './sound.js';
 import {icon, hydrateIcons} from './icons.js';
@@ -23,6 +24,9 @@ import {
 import {mountPreview} from './preview.js';
 import {drawBoard} from './board.js';
 import {LiveMotion} from './controls.js';
+import {WanMotion} from './wan-motion.js';
+import {GuestDrive} from './guest-drive.js';
+import {StateReader} from './state-stream.js';
 import {arenaFullscreen} from './fullscreen.js';
 import {tankRoles, scoreCards, itemGuide, itemNotice} from './perspective.js';
 
@@ -41,6 +45,7 @@ const button = (action, label, symbol, style = '') =>
   '</button>';
 const sectionTitle = (label, en) => '<h2>' + label + '<small class="en-heading">' + en + '</small></h2>';
 const storeKey = 'ricochet.room.v1';
+let directPlay;
 let ws,
   retryTimer,
   retry = 0,
@@ -81,7 +86,12 @@ let aimAssist = false;
 try { aimAssist = localStorage.getItem(aimPreference) === 'on'; } catch {}
 for(const gesture of ['pointerdown','keydown','click']) document.addEventListener(gesture,()=>sound.unlock(),{capture:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.silence();});
-const motion = new LiveMotion(), changedSeats = new Set();
+const localMotion=new LiveMotion(), wanMotion=new WanMotion(), guestDrive=new GuestDrive();
+let motion=localMotion,drivePhysics;
+const changedSeats=new Set();
+function loadDrivePhysics() {
+  drivePhysics??=import('../engine/drive.mjs').then(module=>{guestDrive.physics=module;}).catch(()=>{});
+}
 let animation = 0, liveRoles, finalEffectsAt = 0;
 let effectFeed = [],
   rapidShots = new Map(),
@@ -124,6 +134,7 @@ function getSession() {
 function setOnline(status) {
   connected = status;
   const el = $('#service');
+  el.title='';
   el.className = 'service ' + (status ? 'online' : 'offline');
   el.querySelector('span').textContent = status ? '服务在线' : '重新连接中';
 }
@@ -156,8 +167,14 @@ function send(data) {
     userError('服务暂时离线，正在重连。');
     return false;
   }
+  if(['join','create','resume'].includes(data.type))data={...data,stateStream:1};
+  directPlay?.up(data);
   ws.send(JSON.stringify(data));
   return true;
+}
+function joinFromInvite() {
+  const code=info.sharedRoom||new URL(location.href).searchParams.get('room');
+  if(connected && !getSession() && !room && view==='home' && !modal.open && /^\d{6}$/.test(code||''))openJoin(code);
 }
 function connect() {
   clearTimeout(retryTimer);
@@ -173,22 +190,28 @@ function connect() {
     const session = getSession();
     resuming = !!session;
     if (session) send({type: 'resume', code: session.code, token: session.token});
-    else if (
-      !room &&
-      view === 'home' &&
-      !modal.open &&
-      /^\d{6}$/.test(new URL(location.href).searchParams.get('room') || '')
-    ) {
-      openJoin(new URL(location.href).searchParams.get('room'));
-    }
+    else joinFromInvite();
   });
-  ws.addEventListener('message', (event) => {
-    let m;
-    try {
-      m = JSON.parse(event.data);
-    } catch {
-      return;
-    }
+  const feedback={
+    ack:frame=>send({type:'stateAck',frame}),
+    sync:()=>send({type:'stateSync'})
+  };
+  let streamReader=new StateReader(feedback);
+  const routes=new DirectPlay(ws,receiveGame,(name,ms)=>{
+    const el=$('#service');
+    if(!connected || !room || !el)return;
+    el.querySelector('span').textContent=name+' · '+ms+' ms';
+    el.title='到房主的往返延迟';
+  });
+  directPlay=routes;
+  ws.addEventListener('message',event=>{
+    let m;try{m=JSON.parse(event.data);}catch{return;}
+    if(!routes.consume(m))receiveGame(m);
+  });
+  function receiveGame(m) {
+    if(m.type==='welcome')streamReader=new StateReader(feedback);
+    m=streamReader.read(m);
+    if(!m)return;
     if (m.type === 'internet') {
       window.dispatchEvent(new CustomEvent('arena:internet', {detail: m}));
       return;
@@ -197,6 +220,9 @@ function connect() {
       const same = player?.code === m.code;
       resuming = false;
       player = m;
+      serviceInfoReady.then(()=>{
+        if(player===m && directPlay===routes && info.features?.directPlay && info.sharedRoom===m.code)routes.guest();
+      });
       seq = same ? seq : 0;
       saveSession({code: m.code, token: m.token});
       roomError = '';
@@ -232,7 +258,15 @@ function connect() {
       if (m.state.phase === 'finished' && state?.phase !== 'finished') finalEffectsAt = performance.now();
       state = m.state;
       if (view === 'game') {
-        motion.accept(state, performance.now(), connected && room?.phase === 'playing' && !document.hidden, changedSeats);
+        const now=performance.now(),active=connected && room?.phase==='playing' && !document.hidden;
+        const wan=Number.isSafeInteger(m.inputSeq);
+        motion=wan?wanMotion:localMotion;
+        motion.accept(state,now,active,changedSeats);
+        if(wan && player?.role==='player' && active) {
+          loadDrivePhysics();
+          if(guestDrive.accept(state,player.seatIds[0],room.config,m.inputSeq,m.inputTick,now))
+            lastActions.clear();
+        } else guestDrive.clear();
         changedSeats.clear();
         if (!lastActions.size && localOwners().length) sendInputs();
         drawLive();
@@ -265,9 +299,10 @@ function connect() {
       userError(m.message || '操作失败');
       return;
     }
-  });
+  }
   ws.addEventListener('error', () => setOnline(false));
   ws.addEventListener('close', () => {
+    routes.reset();
     setOnline(false);
     waiting = false;
     autoStart = false;
@@ -278,6 +313,7 @@ function connect() {
   });
 }
 function clearRoom() {
+  directPlay?.reset(true);if(connected)setOnline(true);
   effectFeed = [];
   rapidShots.clear();
   announceUntil = -1;
@@ -670,7 +706,7 @@ function resetLiveMotion(keepSound = false) {
   if (!keepSound) sound.silence();
   cancelAnimationFrame(animation);
   animation = 0;
-  motion.clear();
+  localMotion.clear();wanMotion.clear();guestDrive.clear();
   changedSeats.clear();
 }
 function paintBoard(canvas, frame, roles, names, owners, instant = false) {
@@ -691,7 +727,7 @@ function paintLiveBoard() {
   const canvas = $('#game-board');
   if (!canvas) return;
   const now = performance.now();
-  let frame = motion.sample(now) ?? state;
+  let frame = guestDrive.frame(motion.sample(now) ?? state,now);
   let finishing = false;
   if (state.phase === 'finished' && state.flashes?.length) {
     // 裁判在终局停止计时，画面还需播完最后一次命中的火光。
@@ -701,7 +737,7 @@ function paintLiveBoard() {
     finishing = tick < end;
   }
   paintBoard(canvas, frame, liveRoles, room.phase==='paused' || state.countdownTicks>0, localOwners());
-  if (finishing || motion.blend) animation = requestAnimationFrame(paintLiveBoard);
+  if (finishing || motion.blend || guestDrive.animating(now)) animation = requestAnimationFrame(paintLiveBoard);
 }
 function drawLive(force = false) {
   const canvas = $('#game-board');
@@ -1145,13 +1181,20 @@ function releaseInputs() {
   clearInput();
   sendInputs(true);
 }
+function sendControl(id,action,reset=false) {
+  const serial=++seq;
+  if(send({type:'action',seatId:id,seq:serial,action,...(reset?{reset:true}:{})}) && guestDrive.self) {
+    guestDrive.command(id,serial,action,performance.now());
+    if(!animation)animation=requestAnimationFrame(paintLiveBoard);
+  }
+}
 function sendInputs(reset = false) {
   if (!room || room.phase !== 'playing' || !state || view !== 'game' || !connected) return;
   localOwners().forEach((id, i) => {
     const row = keys[i];
     if (!row) return;
     if (reset === true || reset === id) {
-      send({type:'action', seatId:id, seq:++seq, reset:true, action:{}});
+      sendControl(id,{},true);
       changedSeats.add(id);
       lastActions.set(id,0);
     }
@@ -1161,7 +1204,7 @@ function sendInputs(reset = false) {
     );
     const mask = Object.keys(actNames).reduce((bits, k, i) => bits | (action[k] ? 1 << i : 0), 0);
     if (lastActions.get(id) !== mask) {
-      send({type: 'action', seatId: id, seq: ++seq, action});
+      sendControl(id,action);
       if (mask || lastActions.has(id)) changedSeats.add(id);
       lastActions.set(id, mask);
     }
@@ -1611,6 +1654,7 @@ connect();
 const serviceInfoReady = json('/api/info')
   .then((data) => {
     info = {...info, ...data};
+    joinFromInvite();
     updateAimButton();
     if (view === 'game' && aimAssist) drawLive(true);
   })

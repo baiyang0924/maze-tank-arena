@@ -7,9 +7,12 @@ export const STRIDE = 3;
 export const DEADLINE_MS = 80;
 export const BUTTONS = ['forward','back','left','right','fire'];
 export const secret = () => randomBytes(24).toString('base64url');
-export const send = (ws, msg) => {
-  if (ws?.readyState === 1 && ws.bufferedAmount < 2_000_000) ws.send(JSON.stringify(msg));
-};
+export function sendWire(ws,raw) {
+  if(ws?.readyState!==1)return;
+  if(ws.fastSend)ws.fastSend(raw);
+  else if(ws.bufferedAmount<2_000_000)ws.send(raw);
+}
+export const send = (ws,msg) => sendWire(ws,JSON.stringify(msg));
 export function requireValue(valid, message) {
   if (!valid) throw new Error(message);
 }
