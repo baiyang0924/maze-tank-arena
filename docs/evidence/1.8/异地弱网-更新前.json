@@ -1,0 +1,68 @@
+{
+  "version": "1.7.0",
+  "browser": "160.0.8171.0",
+  "network": {
+    "oneWayMs": 90,
+    "jitterMs": [
+      -18,
+      6,
+      18,
+      -9,
+      12,
+      0
+    ],
+    "bytesPerSecond": 131072
+  },
+  "measurement": "两独立浏览器页面，访客经过专属网关。时延为真实 DOM 按键至战场首个可辨姿态的绘图时间。空场带宽连续取样三秒，驾驶带宽覆盖六次按键与松开，均统计下行游戏状态消息的应用负载，不含握手及帧头。单发炮口延迟为固定靶位的空格至第一帧炮口火光。",
+  "samples": [
+    {
+      "key": "w",
+      "ms": 269.7
+    },
+    {
+      "key": "s",
+      "ms": 221.8
+    },
+    {
+      "key": "d",
+      "ms": 254.3
+    },
+    {
+      "key": "a",
+      "ms": 254.6
+    },
+    {
+      "key": "w",
+      "ms": 305.8
+    },
+    {
+      "key": "s",
+      "ms": 284.4
+    }
+  ],
+  "idleTraffic": {
+    "messages": 45,
+    "bytes": 195261,
+    "bytesPerSecond": 64966.8
+  },
+  "drivingTraffic": {
+    "messages": 67,
+    "bytes": 292574,
+    "bytesPerSecond": 74084
+  },
+  "medianInputMs": 262.2,
+  "moveMedianMs": 277,
+  "turnMedianMs": 254.5,
+  "stallRecovered": {
+    "blockMs": 420,
+    "enemyAndProjectileDrawn": true
+  },
+  "resumedSeat": "p2",
+  "muzzleMs": 244.3,
+  "final": {
+    "winner": "p2",
+    "score": 1,
+    "kills": 1,
+    "clientsAgree": true
+  }
+}
