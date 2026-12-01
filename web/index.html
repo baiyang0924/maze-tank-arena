@@ -23,7 +23,13 @@
         <span id="service" class="service"><b></b><span>连接中</span></span>
       </div>
     </header>
-    <main id="main"></main>
+    <main id="main">
+      <section id="startup-recovery" class="panel" hidden>
+        <h2>游戏资源加载中断</h2>
+        <p role="status"></p>
+        <button id="startup-retry" class="btn primary" hidden>重新加载游戏</button>
+      </section>
+    </main>
     <dialog id="modal">
       <div class="modal-head">
         <div>
@@ -35,7 +41,37 @@
       <div id="modal-content"></div>
     </dialog>
     <div id="toast" role="status" aria-live="polite" hidden></div>
-    <script type="module" src="/internet.js"></script>
-    <script type="module" src="/app.js"></script>
+    <script>
+      // 主模块的依赖遇到临时 502 时，浏览器会在本页记住失败；新文档可重新获取整个模块图。
+      document.addEventListener('error', function startupFailed(event) {
+        if (event.target?.id !== 'game-entry') return;
+        document.removeEventListener('error', startupFailed, true);
+        const panel = document.getElementById('startup-recovery');
+        if (!panel) return;
+        panel.hidden = false;
+        const note = panel.querySelector('[role="status"]');
+        const key = 'ricochet.startup-retries.v1';
+        const now = Date.now();
+        try {
+          const recent = JSON.parse(sessionStorage.getItem(key) || '[]')
+            .filter(at => Number.isFinite(at) && now - at >= 0 && now - at < 300000);
+          if (recent.length < 2) {
+            recent.push(now);
+            sessionStorage.setItem(key, JSON.stringify(recent));
+            note.textContent = '正在重新加载游戏（' + recent.length + '/2）…';
+            setTimeout(() => location.reload(), recent.length === 1 ? 800 : 2000);
+            return;
+          }
+        } catch {}
+        note.textContent = '请稍后重试。原来的邀请链接可以继续使用。';
+        const button = document.getElementById('startup-retry');
+        button.hidden = false;
+        button.addEventListener('click', () => location.reload(), {once:true});
+      }, true);
+    </script>
+    <script type="module" id="game-entry">
+      import '/internet.js';
+      import '/app.js';
+    </script>
   </body>
 </html>
