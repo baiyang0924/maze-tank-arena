@@ -170,6 +170,8 @@ export function battleFlashes(c,state) {
     } else if(f.kind==='shield'){
       halo(c,f.x,f.y,25,'#92eafa55');ring(c,f.x,f.y,13+life*10,'#a4f4f6',1.6-life);
       sparkBurst(c,f,life,20,7,'#c4fff2');
+    } else if(f.kind==='pulse') {
+      ring(c,f.x,f.y,6+(f.radius-6)*life,'#8adad3a4',1.4-life*.6);
     } else if(f.kind==='pickup') {
       const col=supplies[f.item]?.color??'#d2edb2';
       ring(c,f.x,f.y,11+life*10,col+'ab',.85);sparkBurst(c,f,life,18,5,col);
@@ -226,6 +228,12 @@ function sign(c,kind,tint){
     c.moveTo(1,-4.7);c.lineTo(-2.7,.25);c.lineTo(1.6,.25);c.lineTo(-1.2,4.5);
   }else if(kind==='phase'){
     c.moveTo(-4,3);c.lineTo(4,-3);c.moveTo(-2.8,-3.5);c.lineTo(-2.8,-.2);c.moveTo(2.8,.1);c.lineTo(2.8,3.5);
+  }else if(kind==='boost'){
+    for(const y of [0,3.1]){c.moveTo(-3,y);c.lineTo(0,y-3.3);c.lineTo(3,y);}
+  }else if(kind==='pulse'){
+    c.arc(0,0,1,0,TAU);for(const x of [-1,1]){c.moveTo(x*2,-3);c.quadraticCurveTo(x*5.5,0,x*2,3);}
+  }else if(kind==='burst'){
+    for(let i=-1;i<=1;i++){c.moveTo(-3+i*.65,i*2.6);c.lineTo(2.5+i*.65,i*2.6);}
   }else if(kind==='spread'){
     for(const x of [-3.7,0,3.7]){c.moveTo(0,3.6);c.lineTo(x,-3.4);}
   }else if(kind==='missile'){

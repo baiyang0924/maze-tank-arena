@@ -1,6 +1,6 @@
 import {MUZZLE_TRAVEL, shotOffsets} from './shot-path.mjs';
 import {movingHullHitTime, projectileHitRadius, firstWall, wrap} from './physics.mjs';
-import {TICK_RATE} from './config.mjs';
+import {TICK_RATE,WEAPON_RULES} from './config.mjs';
 
 const canHit = (g, b, tank) => tank.alive && (tank.id === b.owner
   ? g.config.selfDamage && (b.bounces > 0 || (b.kind === 'mine' && b.ownerLeft))
@@ -85,6 +85,12 @@ export function firstImpact(g,b,x,y,dx,dy,previous,from=0,to=1) {
     if (at < soonest) { soonest = at; victim = t; }
   }
   return victim ? {victim,at:soonest} : null;
+}
+
+export function pulseReaches(maze,tank,b,teams) {
+  if(b.owner===tank.id || (teams && b.team===tank.team) || b.kind==='mine' || Object.hasOwn(BEAM_CHARGE,b.kind))return false;
+  const dx=b.x-tank.x,dy=b.y-tank.y;
+  return dx*dx+dy*dy<=WEAPON_RULES.pulseRadius**2 && !firstWall(maze,tank.x,tank.y,dx,dy,0);
 }
 
 export function steerMissile(g, b) {

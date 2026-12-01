@@ -1,13 +1,16 @@
 export const TICK_RATE = 30;
-export const ENGINE_VERSION = '1.6.0';
+export const ENGINE_VERSION = '1.7.0';
 export const WEAPON_RULES = Object.freeze({
-  cooldown: 13, rapidCooldown: 5, rapidDuration: 8 * TICK_RATE, rapidBonus: 3
+  cooldown: 13, rapidCooldown: 5, rapidDuration: 8 * TICK_RATE, rapidBonus: 3, boostDuration: 5 * TICK_RATE, boostFactor: 1.5,
+  pulseRadius: 80, burstSpacing: 4
 });
-export const ITEM_TYPES = Object.freeze(['shield', 'rapid', 'missile', 'rail', 'spread', 'mine', 'phase']);
+export const driveSpeed = (tank,config,elapsed=0) =>
+  config.tankSpeed * (tank.boost > elapsed*TICK_RATE ? WEAPON_RULES.boostFactor : 1);
+export const ITEM_TYPES = Object.freeze(['shield', 'rapid', 'missile', 'rail', 'spread', 'mine', 'phase', 'boost', 'pulse', 'burst']);
 export const DEFAULT_CONFIG = Object.freeze({
   maxSeats: 8, cols: 10, rows: 7, seed: 1, targetScore: 3, roundSeconds: 75,
   maxRounds: 18, teams: false, friendlyFire: false, selfDamage: true,
-  powerups: false, powerupSeconds: 5, powerupPool: ITEM_TYPES,
+  powerups: false, powerupSeconds: 5, powerupBatch: 1, powerupLimit: 4, powerupPool: ITEM_TYPES,
   tankSpeed: 64, turnSpeed: 3.0, bulletSpeed: 90, maxBounces: 7,
   bulletLife: 6, maxBullets: 5, difficulty: 'boss'
 });
@@ -15,7 +18,7 @@ export const DEFAULT_CONFIG = Object.freeze({
 export const DIFFICULTIES = Object.freeze(['easy', 'normal', 'hard', 'laika', 'boss']);
 export const LIMITS = Object.freeze({
   maxSeats: [2, 16], cols: [4, 20], rows: [4, 16], targetScore: [1, 20],
-  roundSeconds: [5, 300], maxRounds: [1, 100], powerupSeconds: [1, 60],
+  roundSeconds: [5, 300], maxRounds: [1, 100], powerupSeconds: [1, 60], powerupBatch: [1, 8], powerupLimit: [1, 32],
   tankSpeed: [30, 180], turnSpeed: [1, 8], bulletSpeed: [60, 900],
   maxBounces: [0, 30], bulletLife: [1, 20], maxBullets: [1, 20]
 });

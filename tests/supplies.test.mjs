@@ -31,10 +31,10 @@ test('同一两格迎面射击，延迟半秒转向，旧版中弹而新默认�
   assert.equal(survives(arena,19),true);assert.equal(survives(arena,20),false);
 });
 
-test('七种补给全部有图鉴，固定种子每袋各一种，特殊武器不能被下一个拾取强行替换',()=>{
+test('全部十种补给都有图鉴，固定种子每袋各一种，特殊武器不能被下一个拾取强行替换',()=>{
   const g=match(arena,{powerupSeconds:1});
   const ids=[];
-  for(let n=0;n<210;n++){arena.step(g);if(g.items.length)ids.push(g.items.pop().type);}
+  for(let n=0;n<30*Object.keys(supplies).length;n++){arena.step(g);if(g.items.length)ids.push(g.items.pop().type);}
   assert.deepEqual(ids.sort(),Object.keys(supplies).sort());
   collect(g,'missile');collect(g,'rail');assert.equal(g.tanks[0].weapon,'missile');
   assert.ok(g.items.some(i=>i.type==='rail'));

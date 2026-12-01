@@ -27,6 +27,14 @@ function outlet(ctx,target,pan,level) {
 
 // 这些是听觉参数，单位分别为秒、Hz 与线性增益。
 const cues={
+  burst(v) {
+    v.air(0,.07,'bandpass',2100,700,.48,.002);
+    v.tone(0,.11,'triangle',175,55,.3);
+  },
+  pulse(v) {
+    v.tone(0,.23,'sine',280,70,.32);
+    v.air(.015,.24,'bandpass',2600,520,.25,.018);
+  },
   shell(v) {
     v.air(0,.075,'bandpass',2100,530,.63,.002);
     v.tone(0,.18,'sine',145,41,.53);

@@ -2,7 +2,7 @@ import {BEAM_CHARGE, beamPath, beamImpact} from './weapons.mjs';
 import {SHOT_RADIUS, WALL_HALF, mazeIndex} from './maze.mjs';
 import {hullHitTime,firstWall,slide,travel,wrap} from './physics.mjs';
 import {MUZZLE_TRAVEL} from './shot-path.mjs';
-import {TICK_RATE} from './config.mjs';
+import {TICK_RATE,driveSpeed} from './config.mjs';
 
 const history=new WeakMap();
 const routeDistances=new WeakMap();
@@ -31,7 +31,7 @@ function nearbySupply(o,target) {
   let best=null,least=Infinity;
   for(const item of o.items){
     const shield=item.type==='shield';
-    if(shield ? o.self.shield : item.type==='rapid' ? o.self.rapid>60 : o.self.weapon)continue;
+    if(shield ? o.self.shield : ['boost','rapid'].includes(item.type) ? o.self[item.type]>60 : o.self.weapon)continue;
     const via=cellOf(maze,item),a=hops(maze,from,via);
     if(a<0 || a>(shield?5:3))continue;
     const detour=a+hops(maze,via,to)-direct;
@@ -55,7 +55,7 @@ function velocities(o) {
     const old=last?.positions.get(tank.id);
     if(old && dt>0 && dt<=.3) {
       const vx=(tank.x-old.x)/dt,vy=(tank.y-old.y)/dt;
-      if(Math.hypot(vx,vy)<=o.config.tankSpeed+1)
+      if(Math.hypot(vx,vy)<=driveSpeed(tank,o.config)+1)
         velocity.set(tank.id,{vx,vy,turn:wrap(tank.angle-old.angle)/dt});
     }
   }
@@ -76,7 +76,7 @@ function targetModel(o,tank,velocity,pursuit) {
     points.push({x:m.x,y:m.y});
     const waypoint=pursuit({maze:o.maze,self:chaser},o.self), delta=wrap(bearing(chaser,waypoint)-chaser.angle);
     chaser.angle+=Math.min(o.config.turnSpeed*.25,Math.max(-o.config.turnSpeed*.25,delta));
-    if(Math.abs(delta)<1.05)slide(o.maze,chaser,Math.cos(chaser.angle)*o.config.tankSpeed*.25,Math.sin(chaser.angle)*o.config.tankSpeed*.25);
+    if(Math.abs(delta)<1.05)slide(o.maze,chaser,Math.cos(chaser.angle)*driveSpeed(tank,o.config,i*.25)*.25,Math.sin(chaser.angle)*driveSpeed(tank,o.config,i*.25)*.25);
     approach.push({x:chaser.x,y:chaser.y});
   }
   return {tank,points,approach,moving:speed>5};
@@ -222,7 +222,7 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   // 三帧共享一次动作。模拟第一帧真正可开火的位置，允许转弯、后退或躲弹时同时开火。
   const pose={...self};
   const steps=Math.max(1,self.cooldown),turn=Number(plan.right)-Number(plan.left);
-  const move=(Number(plan.forward)-Number(plan.back))*c.tankSpeed;
+  const move=(Number(plan.forward)-Number(plan.back))*driveSpeed(self,c);
   for(let i=0;i<steps;i++) {
     pose.angle+=turn*c.turnSpeed/TICK_RATE;
     if(move)slide(o.maze,pose,Math.cos(pose.angle)*move/TICK_RATE,Math.sin(pose.angle)*move/TICK_RATE,[...nearby,...o.allies]);

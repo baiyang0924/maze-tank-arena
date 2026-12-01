@@ -87,18 +87,19 @@ def decide(observation):
         return {}
     walls = observation["maze"]["walls"]
     settings = observation["config"]
+    move_speed = settings["tankSpeed"] * (1.5 if tank.get("boost", 0) > 0 else 1)
     segments = []
     for bullet in observation["bullets"]:
         if bullet["owner"] == tank["id"] and not settings["selfDamage"]:
             continue
         # 只取在预测时段内可能到达附近的弹，控制计算量。
         if math.hypot(bullet["x"] - tank["x"], bullet["y"] - tank["y"]) <= (
-                .65 * (math.hypot(bullet["vx"], bullet["vy"]) + settings["tankSpeed"]) + 18):
+                .65 * (math.hypot(bullet["vx"], bullet["vy"]) + move_speed) + 18):
             segments.extend(future_segments(bullet, walls, settings["maxBounces"]))
     if clearance(tank, segments, 0, 0, 0) >= 23:
         return chase(observation)
     options = []
-    for speed in (settings["tankSpeed"], -settings["tankSpeed"], 0):
+    for speed in (move_speed, -move_speed, 0):
         vx, vy = speed * math.cos(tank["angle"]), speed * math.sin(tank["angle"])
         limit = drive_limit(tank, vx, vy, walls)
         options.append((clearance(tank, segments, vx, vy, limit), speed))

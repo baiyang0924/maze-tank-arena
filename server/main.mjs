@@ -30,7 +30,7 @@ export function startServer({port=Number(process.env.PORT??8787),host=process.en
     try {
       if(req.method!=='GET' && req.method!=='HEAD') return reply(res,405,{message:'请求方式无效'});
       const url=new URL(req.url,'http://localhost'),route=decodeURIComponent(url.pathname);
-      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.6.0',features:{shellGuides:true},defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
+      if(route==='/api/info') return reply(res,200,{app:'tank-trouble-arena',version:1,release:'1.7.0',features:{shellGuides:true},defaultConfig:DEFAULT_CONFIG,maxSeats:16,lan:sharedRoom?[]:rooms.lan,sharedRoom:sharedRoom?.code});
       if(route.startsWith('/api/')) store.refresh();
       if(route==='/api/records' || route==='/api/leaderboard') {
         const records=sharedRoom?store.index.filter(r=>sharedRoom.records.has(r.id)):store.index;

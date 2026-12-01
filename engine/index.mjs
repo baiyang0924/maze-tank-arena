@@ -1,6 +1,6 @@
-import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, validSeed} from './config.mjs';
+import {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, driveSpeed, normalizeConfig, validSeed} from './config.mjs';
 import {BODY_RADIUS, makeMaze, spawnCells, seedNumber} from './maze.mjs';
-import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstImpact, steerMissile, advanceStationary} from './weapons.mjs';
+import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstImpact, steerMissile, advanceStationary, pulseReaches} from './weapons.mjs';
 import {MUZZLE_TRAVEL} from './shot-path.mjs';
 import {slide, travel, wrap} from './physics.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
@@ -54,7 +54,7 @@ function nextRound(g) {
   g.tanks.forEach((t,i)=>{
     const index=points[(i+g.spawnOffset)%points.length];
     const x=(index%cols+.5)*cell, y=(Math.floor(index/cols)+.5)*cell;
-    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,weapon:null,weaponAmmo:0});
+    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,boost:0,burstActive:false,weapon:null,weaponAmmo:0});
   });
   g.bullets=[]; g.flashes=[]; g.items=[]; g.itemBag=[]; g.phase='playing'; g.remainingTicks=g.config.roundSeconds*TICK_RATE;
   g.roundWinners=[]; g.events=[{type:'roundStart',round:g.round}];
@@ -80,46 +80,50 @@ function nextItemRandom(g) {
   return g.itemState/4294967296;
 }
 
+function dropSupply(g) {
+  const {cols,rows,cell}=g.maze, cells=cols*rows;
+  const start=Math.floor(nextItemRandom(g)*cells);
+  for(let n=0;n<cells;n++) {
+    const cellId=(start+n)%cells, x=(cellId%cols+.5)*cell, y=(Math.floor(cellId/cols)+.5)*cell;
+    if(g.items.some(v=>v.x===x && v.y===y) || g.tanks.some(t=>t.alive && Math.hypot(t.x-x,t.y-y)<25))continue;
+    if(!g.itemBag.length) {
+      g.itemBag=[...g.config.powerupPool];
+      for(let i=g.itemBag.length-1;i>0;i--) {
+        const j=Math.floor(nextItemRandom(g)*(i+1));
+        [g.itemBag[i],g.itemBag[j]]=[g.itemBag[j],g.itemBag[i]];
+      }
+    }
+    g.items.push({x,y,type:g.itemBag.pop(),id:g.nextObject++});
+    return true;
+  }
+  return false;
+}
 function powerups(g) {
   if(!g.config.powerups) return;
   const interval=g.config.powerupSeconds*TICK_RATE, firstTick=Math.min(2*TICK_RATE,interval);
-  if(g.roundTick>=firstTick && (g.roundTick-firstTick)%interval===0 && g.items.length<4) {
-    const count=g.maze.cols*g.maze.rows, first=Math.floor(nextItemRandom(g)*count);
-    for(let n=0;n<count;n++) {
-      const k=(first+n)%count;
-      const x=(k%g.maze.cols+.5)*g.maze.cell,y=(Math.floor(k/g.maze.cols)+.5)*g.maze.cell;
-      if(g.items.some(v=>v.x===x && v.y===y) || g.tanks.some(t=>t.alive && Math.hypot(t.x-x,t.y-y)<25)) continue;
-      const pool=g.config.powerupPool;
-      // 每袋洗匀后逐个放出，保证一轮能遇见全部开启的补给。
-      if(!g.itemBag.length) {
-        g.itemBag=[...pool];
-        for(let i=pool.length-1;i>0;i--) {
-          const j=Math.floor(nextItemRandom(g)*(i+1));
-          [g.itemBag[i],g.itemBag[j]]=[g.itemBag[j],g.itemBag[i]];
-        }
-      }
-      g.items.push({x,y,type:g.itemBag.pop(),id:g.nextObject++});
-      break;
-    }
+  if(g.roundTick>=firstTick && (g.roundTick-firstTick)%interval===0) {
+    const available=Math.min(g.config.powerupBatch,g.config.powerupLimit-g.items.length);
+    for(let n=0;n<available;n++)if(!dropSupply(g))break;
   }
   g.items=g.items.filter(item=>{
     // 已有护盾的坦克不消耗第二个护盾。有多辆坦克同时接触时给离道具最近的可拾取者。
     let owner=null,nearest=Infinity;
     for(const t of g.tanks) {
       if(!t.alive || (item.type==='shield' && t.shield) ||
-         (item.type!=='shield' && item.type!=='rapid' && t.weapon)) continue;
+         (item.type!=='shield' && item.type!=='rapid' && item.type!=='boost' && t.weapon)) continue;
       const distance=(t.x-item.x)**2+(t.y-item.y)**2;
       if(distance<nearest && distance<=(BODY_RADIUS+8)**2) {nearest=distance;owner=t;}
     }
     if(!owner) return true;
-    const refreshed=item.type==='rapid' && owner.rapid>0;
+    const refreshed=(item.type==='rapid' || item.type==='boost') && owner[item.type]>0;
     if(item.type==='shield') owner.shield=true;
+    else if(item.type==='boost') owner.boost=WEAPON_RULES.boostDuration;
     else if(item.type==='rapid') {
       owner.rapid=WEAPON_RULES.rapidDuration;
       owner.cooldown=Math.min(owner.cooldown,WEAPON_RULES.rapidCooldown);
     } else {
       owner.weapon=item.type;
-      owner.weaponAmmo=item.type==='mine'?MINE_PACK:1;
+      owner.weaponAmmo=item.type==='mine'?MINE_PACK:item.type==='burst'?3:1;
     }
     addFlash(g,'pickup',10,{x:item.x,y:item.y,item:item.type,tankId:owner.id});
     g.events.push({type:'pickup',id:owner.id,item:item.type,itemId:item.id,refreshed,x:owner.x,y:owner.y});
@@ -127,11 +131,34 @@ function powerups(g) {
   });
 }
 
-function fire(g,t) {
+function fire(g,t,pressed) {
+  if(t.cooldown || (!pressed && !t.burstActive)) return;
+  if(t.weapon==='pulse') {
+    t.weapon=null;t.weaponAmmo=0;t.cooldown=WEAPON_RULES.cooldown;
+    return true;
+  }
   const freeSlots=t.weapon==='mine'?MINE_PACK-liveAmmo(g,t.id,true):ammoLimit(g,t)-liveAmmo(g,t.id);
-  if(t.cooldown || freeSlots<=0) return;
+  if(freeSlots<=0) {
+    // 如速射在连发中途到期，立即停下。余弹可待有空位时再按键使用。
+    t.burstActive=false;
+    return;
+  }
+  if(t.weapon==='burst' && !t.burstActive)t.weaponAmmo=Math.min(t.weaponAmmo,freeSlots);
   spawnShots(g,t,freeSlots);
-  t.cooldown=t.rapid ? WEAPON_RULES.rapidCooldown : WEAPON_RULES.cooldown;
+  t.burstActive=t.weapon==='burst';
+  t.cooldown=t.burstActive?WEAPON_RULES.burstSpacing:(t.rapid?WEAPON_RULES.rapidCooldown:WEAPON_RULES.cooldown);
+}
+
+function dischargePulse(g,t) {
+  let removed=0;
+  g.bullets=g.bullets.filter(b=>{
+    if(!pulseReaches(g.maze,t,b,g.config.teams))return true;
+    if(b.kind==='missile')burstMissile(g,b,'intercepted');
+    removed++;
+    return false;
+  });
+  addFlash(g,'pulse',12,{x:t.x,y:t.y,radius:WEAPON_RULES.pulseRadius,tankId:t.id});
+  g.events.push({type:'pulse',id:t.id,x:t.x,y:t.y,removed});
 }
 
 function endEffect(g,t,item,reason) {
@@ -194,6 +221,7 @@ function advanceShots(g,previous) {
     else shooter.stats.kills++;
     g.events.push({type:'kill',killer:shooter.id,victim:victim.id,suicide,friendly});
     endEffect(g,victim,'rapid','destroyed');
+    endEffect(g,victim,'boost','destroyed');victim.burstActive=false;
   }
 }
 
@@ -209,7 +237,8 @@ function closeRound(g,surviving) {
   for(const t of victors) {t.score++;t.stats.roundWins++;}
   g.roundWinners=victors.map(t=>t.id);
   for(const t of g.tanks) {
-    t.weapon=null;t.weaponAmmo=0;
+    t.weapon=null;t.weaponAmmo=0;t.burstActive=false;
+    endEffect(g,t,'boost','roundEnd');
     endEffect(g,t,'shield','roundEnd');
     endEffect(g,t,'rapid','roundEnd');
   }
@@ -250,12 +279,16 @@ export function step(g,actionsBySeatId={}) {
     if(previous && (turn || speed))previous.set(t.id,{x:t.x,y:t.y,angle:t.angle});
     t.angle=wrap(t.angle+turn*g.config.turnSpeed/TICK_RATE);
     if(speed) {
-      const distance=speed*g.config.tankSpeed/TICK_RATE;
+      const distance=speed*driveSpeed(t,g.config)/TICK_RATE;
       slide(g.maze,t,Math.cos(t.angle)*distance,Math.sin(t.angle)*distance,g.tanks);
     }
+    if(t.boost===1)endEffect(g,t,'boost','expired');
+    else if(t.boost>1)t.boost--;
   }
   powerups(g);
-  for(const t of g.tanks) if(t.alive && actionsBySeatId[t.id]?.fire===true) fire(g,t);
+  const pulses=[];
+  for(const t of g.tanks) if(t.alive && fire(g,t,actionsBySeatId[t.id]?.fire===true))pulses.push(t);
+  for(const t of pulses)dischargePulse(g,t);
   advanceShots(g,previous);
   const sides=new Set(g.tanks.filter(t=>t.alive).map(t=>side(g,t)));
   if(sides.size<=1 || g.remainingTicks===0) closeRound(g,sides);

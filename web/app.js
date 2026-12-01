@@ -377,7 +377,7 @@ function home() {
     '</div></section>' +
     '<div class="home-bottom"><section class="panel preview-panel"><div class="panel-head"><div class="panel-title">'+
     icon('crosshair')+'<strong>战场预览</strong></div><button class="icon-btn" data-act="preview" aria-label="暂停战场预览">'+icon('pause')+
-    '</button></div><div class="map-preview"><canvas id="preview" aria-label="等距迷宫沙盘、坦克与反弹路线"></canvas></div></section>'+
+    '</button></div><div class="map-preview"><canvas id="preview" aria-label="铸造车间中的三款坦克与弹墙演示"></canvas></div></section>'+
     '<div class="home-reference"><section class="panel"><div class="panel-head"><div class="panel-title">' +
     icon('keys') +
     '<strong>操作速览</strong></div><button class="text-button" data-go="keys">修改键位 ' +
@@ -725,7 +725,7 @@ function drawLive(force = false) {
     seconds,
     go,
     effectFeed[0]?.tick,
-    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, t.weaponAmmo, t.activeMines, Math.ceil(t.rapid / 30), t.bulletsInFlight]),
+    ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, t.weaponAmmo, t.activeMines, Math.ceil(t.rapid / 30), Math.ceil((t.boost || 0)/30), t.bulletsInFlight]),
   ].join('/');
   if (!force && signature === displayedTick) return;
   displayedTick = signature;

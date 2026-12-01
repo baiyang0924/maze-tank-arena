@@ -55,10 +55,10 @@ test('浏览器实战逐件试射五款武器、连续布完一包雷，音频�
     g.maze={cols:10,rows:7,width:640,height:448,cell:64,walls:[
       {x1:256,y1:0,x2:256,y2:448},{x1:0,y1:0,x2:640,y2:0},{x1:0,y1:448,x2:640,y2:448},
       {x1:0,y1:0,x2:0,y2:448},{x1:640,y1:0,x2:640,y2:448}]};
-    const evidence=path.join('docs','evidence','1.6');mkdirSync(evidence,{recursive:true});
+    const evidence=path.join('docs','evidence','1.7');mkdirSync(evidence,{recursive:true});
     await page.click('[data-act=items]');
-    assert.equal(await page.locator('.guide-items article').count(),7);
-    await page.screenshot({path:path.join(evidence,'七种补给图鉴.png')});
+    assert.equal(await page.locator('.guide-items article').count(),Object.keys(supplies).length);
+    await page.screenshot({path:path.join(evidence,'十种补给图鉴.png')});
     await page.click('#modal-close');
     for(const kind of ['missile','rail','spread','phase','mine']){
       g.items.push({id:g.nextObject++,type:kind,x:me.x,y:me.y});

@@ -1,7 +1,8 @@
 import {BODY_RADIUS, SHOT_RADIUS, WALL_HALF, mazeIndex, seedNumber} from './maze.mjs';
 import {firstWall, hullHitTime, projectileHitRadius, travel, slide, wrap} from './physics.mjs';
 import {MUZZLE_TRAVEL} from './shot-path.mjs';
-import {TICK_RATE} from './config.mjs';
+import {pulseReaches} from './weapons.mjs';
+import {TICK_RATE,driveSpeed} from './config.mjs';
 import {bossPlan} from './boss.mjs';
 
 const navigation = new WeakMap();
@@ -120,7 +121,7 @@ function predictedThreats(o,horizon) {
       if(b.owner!==self.id || b.ownerLeft)segments.push({x:b.x,y:b.y,vx:0,vy:0,start:b.arm/TICK_RATE,end:horizon,radius:29});
       continue;
     }
-    if(dist(self,b)>(config.bulletSpeed+config.tankSpeed)*horizon+24) continue;
+    if(dist(self,b)>(config.bulletSpeed+driveSpeed(self,config))*horizon+24) continue;
     let time=0;
     travel(o.maze,{...b},Math.min(horizon,b.life/TICK_RATE),config.maxBounces,(s,dx,dy,dt)=>{
       if(b.owner!==self.id || s.bounces>0) {
@@ -151,12 +152,13 @@ function riskAt(segments,x,y,vx,vy,start,end,pose) {
 function rollMotion(o,segments,control,from,until,tank,obstacles=[]) {
   const c=o.config, dt=.075;
   const turn=Number(control.right)-Number(control.left);
-  const speed=(Number(control.forward)-Number(control.back))*c.tankSpeed;
+  const direction=Number(control.forward)-Number(control.back);
   let risk=0;
   const pose={x:0,y:0,angle:tank.angle};
   for(let t=from;t<until-.001;t+=dt) {
     const slice=Math.min(dt,until-t), x=tank.x,y=tank.y;
     tank.angle+=turn*c.turnSpeed*slice;
+    const speed=direction*driveSpeed(o.self,c,t);
     if(speed) slide(o.maze,tank,Math.cos(tank.angle)*speed*slice,Math.sin(tank.angle)*speed*slice,obstacles);
     pose.angle=tank.angle-turn*c.turnSpeed*slice/2;
     risk=Math.max(risk,riskAt(segments,x,y,(tank.x-x)/slice,(tank.y-y)/slice,t,t+slice,pose));
@@ -236,7 +238,7 @@ const escapeOptions=['forward','back','idle'].flatMap(motion=>['straight','left'
   forward:motion==='forward',back:motion==='back',left:turn==='left',right:turn==='right',fire:false
 })));
 
-export function botAction(o,difficulty=o?.config?.difficulty??'boss') {
+function planAction(o,difficulty) {
   const idle=stop();
   if(!o?.self.alive || o.phase!=='playing' || !o.enemies.length) return idle;
   const {self,config}=o;
@@ -261,5 +263,13 @@ export function botAction(o,difficulty=o?.config?.difficulty??'boss') {
     if((o.tick>>3)%3===0) plan.fire=false;
   }
   if(advanced || difficulty==='laika') return evade(o,plan,.52);
+  return plan;
+}
+
+export function botAction(o,difficulty=o?.config?.difficulty??'boss') {
+  const plan=planAction(o,difficulty);
+  if(o?.self?.alive && o.phase==='playing' && o.self.weapon==='pulse') {
+    plan.fire=o.self.cooldown===0 && o.bullets.some(b=>pulseReaches(o.maze,o.self,b,o.config.teams));
+  }
   return plan;
 }

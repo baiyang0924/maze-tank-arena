@@ -49,6 +49,7 @@ export function scoreCards(s, roles, keys = []) {
         t.alive && t.rapid
           ? '<span class="fx-chip rapid">' + icon('rapid') + ' 速射 ' + Math.ceil(t.rapid / 30) + ' 秒</span>'
           : '';
+      const boost=t.alive && t.boost ? '<span class="fx-chip boost">'+icon('boost')+' 涡轮 '+Math.ceil(t.boost/30)+' 秒</span>' : '';
       const equipped = supplies[t.weapon];
       const loaded = equipped ? '<span class="loadout" style="--weapon:'+equipped.color+'">'+icon(t.weapon)+
         esc(equipped.name)+(t.weapon==='mine' && t.weaponAmmo!=null ?
@@ -85,7 +86,7 @@ export function scoreCards(s, roles, keys = []) {
         '</small>' +
         controls +
         rounds +
-        (s.powerups || effects || rapid ? '<span class="fx-chips">' + effects + rapid + '</span>' : '') +
+        (s.powerups || effects || rapid || boost ? '<span class="fx-chips">' + effects + rapid + boost + '</span>' : '') +
         '</span><b>' +
         esc(t.score) +
         '</b></article>'
@@ -98,13 +99,12 @@ export function itemGuide(config) {
   const status = config
     ? config.powerups
       ? '本局每 ' +
-        config.powerupSeconds +
-        ' 秒投放一件补给。'
+        config.powerupSeconds + ' 秒最多投放 '+(config.powerupBatch??1)+' 件补给，场上最多 '+(config.powerupLimit??4)+' 件。'
       : '本局采用经典规则，道具已关闭。'
     : '房主可以在创建对局或房间设置中开启道具。';
   const entries = Object.entries(supplies).map(([key, value]) => {
     const off = config && (!config.powerups || !config.powerupPool.includes(key));
-    const action = key==='shield'||key==='rapid' ? '自动生效' : key==='mine' ? '五枚装' : '单发装填';
+    const action = ['shield','rapid','boost'].includes(key) ? '自动生效' : key==='mine' ? '五枚装' : key==='burst' ? '一次三连发' : key==='pulse' ? '主动拦截' : '单发装填';
     return '<article style="--weapon:'+value.color+'"><div class="guide-top"><span class="guide-icon">'+
       icon(key)+'</span><div><h3>'+value.name+'</h3><small>'+action+(off?' · 本局关闭':'')+
       '</small></div></div><p>'+value.text+'</p></article>';
@@ -112,7 +112,7 @@ export function itemGuide(config) {
   return (
     '<p class="hint">' +
     esc(status) +
-    ' 驶过图标拾取，用平常的开火键使用已装填武器。一次可携带一种特殊武器，还能同时拥有护盾和速射。</p>'+
+    ' 驶过图标拾取，用平常的开火键使用已装填武器。一次可携带一种特殊武器，还能叠加护盾、速射和涡轮推进。</p>'+
     '<div class="guide-items">'+entries.join('')+'</div>'
   );
 }
@@ -120,6 +120,8 @@ export function itemGuide(config) {
 export function itemNotice(event, state) {
   const name = state.tanks.find((t) => t.id === event.id)?.name;
   if (!name) return '';
+  if (event.type === 'pulse') return name+' 释放拦截脉冲，清除 '+event.removed+' 枚来弹';
+  if (event.type === 'pickup' && event.item==='boost') return name+(event.refreshed?' 刷新推进时间':' 启动涡轮，移动提速 5 秒');
   if (event.type === 'pickup' && !['shield','rapid'].includes(event.item))
     return name+' 已装填'+(supplies[event.item]?.name || '武器')+(event.item==='mine'?' ×5，按开火键逐枚布设':'，按开火键使用');
   if (event.type === 'pickup')
@@ -133,7 +135,7 @@ export function itemNotice(event, state) {
     );
   if (event.type === 'shield') return name + ' 的护盾已挡下一发炮弹';
   if (event.type === 'powerupEnd') {
-    const kind = event.item === 'shield' ? '护盾' : '速射';
+    const kind = supplies[event.item]?.name || '道具';
     return (
       name +
       ' 的' +
