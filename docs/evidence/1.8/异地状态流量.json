@@ -1,0 +1,30 @@
+{
+  "unit": "序列化的 WebSocket 消息字节，未含 TCP/TLS/帧头",
+  "seed": 78137,
+  "measurements": [
+    {
+      "seats": 2,
+      "seconds": 15,
+      "frames": 330,
+      "keyframes": 4,
+      "legacyBytes": 1812345,
+      "compactBytes": 94350,
+      "ackBytes": 5122,
+      "legacyKBytesPerSecond": 120.82,
+      "compactKBytesPerSecond": 6.29,
+      "reductionPercent": 94.8
+    },
+    {
+      "seats": 16,
+      "seconds": 15,
+      "frames": 372,
+      "keyframes": 4,
+      "legacyBytes": 10570052,
+      "compactBytes": 1197783,
+      "ackBytes": 5804,
+      "legacyKBytesPerSecond": 704.67,
+      "compactKBytesPerSecond": 79.85,
+      "reductionPercent": 88.7
+    }
+  ]
+}

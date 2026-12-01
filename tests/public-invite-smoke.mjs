@@ -7,9 +7,10 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 import {startServer} from '../server/main.mjs';
+import {StateReader} from '../web/state-stream.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const dir=path.join(root,'docs/evidence/public-v1.1');
+const dir=path.join(root,'docs/evidence/1.8/公网实测');
 const work=path.join(root,'.data','public-invite-smoke');
 mkdirSync(dir,{recursive:true});mkdirSync(work,{recursive:true});
 const scratch=mkdtempSync(path.join(work,'run-'));
@@ -29,11 +30,21 @@ const until=async(probe,label,timeout=20000)=>{
 let browser,server,host,publicLinkAttempted=false;
 
 function stream(page) {
-  const data={state:null,room:null,closed:0,welcome:null,lastInternet:null};
+  const data={state:null,room:null,closed:0,welcome:null,lastInternet:null,keyframes:0,deltas:0,wrappedFrames:0};
   page.on('websocket',socket=>{
+    let reader=new StateReader();
     socket.on('close',()=>data.closed++);
     socket.on('framereceived',f=>{
-      const msg=JSON.parse(String(f.payload));
+      let msg=JSON.parse(String(f.payload));
+      if(msg.type==='direct:frame') {
+        // 房主浏览器同时帮访客转发镜像消息。此处只旁听当前页面自己的权威流。
+        if(data.welcome?.role==='host')return;
+        data.wrappedFrames++;msg=msg.packet;
+      }
+      if(msg.type==='welcome')reader=new StateReader();
+      if(msg.type==='delta')data.deltas++;
+      if(msg.type==='state' && Number.isSafeInteger(msg.frame))data.keyframes++;
+      msg=reader.read(msg);if(!msg)return;
       if(msg.type==='state')data.state=msg.state;
       if(msg.type==='room')data.room=msg.room;
       if(msg.type==='welcome')data.welcome={role:msg.role,seatIds:msg.seatIds};
@@ -131,6 +142,8 @@ try {
   assert.deepEqual(score(h.state),score(g.state));assert.equal(g.state.tanks[1].score,1);
   assert.equal(g.state.tanks[1].stats.kills,1);assert.equal(g.state.tick,h.state.tick);
   result.finalTick=h.state.tick;result.score=score(g.state);
+  result.guestStream={keyframes:g.keyframes,deltas:g.deltas,wrappedFrames:g.wrappedFrames,
+    routeAtFinish:await guest.locator('#service span').innerText()};assert.ok(g.deltas>0);
   logStep('访客用空格发射炮弹，双方记录同一击毁与终局比分');
   await guest.locator('#game-overlay:visible').waitFor();
   // 只截取公开比赛的结果区，临时地址、分享控件、房间码和口令均在截图区域以外。
