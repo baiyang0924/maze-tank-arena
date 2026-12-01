@@ -14,6 +14,8 @@ import {
   preset,
   newSeat,
   configForm,
+  updateSupplySettings,
+  supplyRuleRows,
   readForm,
   wireSeats,
   keyPanel,
@@ -418,7 +420,7 @@ function openConfig(mode, edit = false) {
   const title = edit
     ? '房间设置'
     : {local: '本地对战', online: '创建联机房间', algo: '算法竞技', quick: '快速开战'}[mode];
-  showModal('config', title, 'MATCH SETUP', configForm(draft, edit));
+  showModal('config', title, 'MATCH SETUP', configForm(draft, edit,info.defaultConfig.powerupPool));
 }
 function openJoin(inviteCode = '') {
   showModal(
@@ -443,7 +445,7 @@ function roomRules(c) {
     ['组队模式', c.teams ? '开启' : '关闭'],
     ['友军伤害', c.friendlyFire ? '开启' : '关闭'],
     ['反弹自伤', c.selfDamage ? '开启' : '关闭'],
-    ['补给道具', c.powerups ? '开启' : '关闭'],
+    ...supplyRuleRows(c),
   ];
   return (
     '<dl class="rule-list">' +
@@ -1330,6 +1332,7 @@ async function handle(action, e) {
     home();
     return;
   }
+  if(action==='quick' || action.startsWith('mode-') || action==='edit-config') await serviceInfoReady;
   if (action === 'quick') {
     if (waiting) return;
     const d = preset('quick', info.defaultConfig);
@@ -1359,7 +1362,7 @@ async function handle(action, e) {
   }
   if (action === 'defaults') {
     draft = preset(draftMode, info.defaultConfig);
-    content.innerHTML = configForm(draft, editing);
+    content.innerHTML = configForm(draft, editing,info.defaultConfig.powerupPool);
     return;
   }
   if (action === 'add-seat') {
@@ -1372,7 +1375,7 @@ async function handle(action, e) {
     let index = 0;
     while (draft.seats.some((s) => s.id === 'p' + (index + 1))) index++;
     draft.seats.push({...newSeat(index), difficulty: draft.config.difficulty});
-    content.innerHTML = configForm(draft, editing);
+    content.innerHTML = configForm(draft, editing,info.defaultConfig.powerupPool);
     const last = [...content.querySelectorAll('.seat-editor')].at(-1);
     last.open = true;
     last.scrollIntoView({block: 'nearest'});
@@ -1514,6 +1517,9 @@ document.addEventListener('click', (e) => {
   }
   if (el.dataset.act) handle(el.dataset.act, el).catch((err) => userError(err.message));
 });
+document.addEventListener('input', e=>{
+  if(e.target.form?.id==='config-form')updateSupplySettings(e.target);
+});
 document.addEventListener('change', (e) => {
   if (e.target.closest('#join-form') && e.target.name === 'role')
     $('#join-form [name="seatId"]').disabled = e.target.value === 'spectator';
@@ -1602,7 +1608,7 @@ document.addEventListener('submit', (e) => {
 hydrateIcons();
 home();
 connect();
-json('/api/info')
+const serviceInfoReady = json('/api/info')
   .then((data) => {
     info = {...info, ...data};
     updateAimButton();

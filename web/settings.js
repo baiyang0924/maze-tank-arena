@@ -77,6 +77,8 @@ export const defaults = {
   friendlyFire: false,
   selfDamage: true,
   powerups: false,
+  powerupBatch: 1,
+  powerupLimit: 4,
   powerupSeconds: 5,
   powerupPool: Object.keys(supplies),
   tankSpeed: 64,
@@ -118,7 +120,6 @@ export function preset(mode, defaultConfig = defaults) {
   if (pair[1] === 'bot') seats[1].name = '竞技场首领';
   return {
     config: {
-      ...defaults,
       ...defaultConfig,
       ...(mode === 'quick' ? {powerups: true} : {}),
       seed: Math.floor(Math.random() * 1000000),
@@ -163,7 +164,55 @@ const check = (name, label, on) =>
   '<label><input type="checkbox" name="' + name + '" ' + (on ? 'checked' : '') + '>' + label + '</label>';
 const n = (label, name, value, min, max, step = 1) =>
   field(label, name, value, {type: 'number', min, max, step});
-export function configForm(draft, edit = false) {
+
+const supplyPresets = {
+  sparse: {name:'稀少', powerupBatch:1, powerupLimit:2, powerupSeconds:12},
+  standard: {name:'标准', powerupBatch:1, powerupLimit:4, powerupSeconds:5},
+  rich: {name:'丰富', powerupBatch:2, powerupLimit:8, powerupSeconds:3},
+  dense: {name:'密集', powerupBatch:4, powerupLimit:12, powerupSeconds:2},
+};
+const rates = ['powerupBatch','powerupLimit','powerupSeconds'];
+function supplyFields(c, availablePool) {
+  const supportsBatch = Object.hasOwn(c,'powerupBatch');
+  const matched = Object.keys(supplyPresets).find(id=>rates.every(k=>supplyPresets[id][k]===c[k])) || 'custom';
+  const choices = Object.fromEntries(Object.entries(supplyPresets).map(([id,preset])=>[id,preset.name]));
+  choices.custom = '自定义';
+  return '<fieldset class="supply-settings"'+(c.powerups?'':' hidden disabled')+'><legend>补给刷新</legend>'+
+    '<div class="fields supply-rates">'+
+    (supportsBatch ? field('刷新密度','supplyPreset',matched,{choices}) +
+      n('每批数量（件）','powerupBatch',c.powerupBatch,1,8) +
+      n('地面上限（件）','powerupLimit',c.powerupLimit,1,32) : '') +
+    n('刷新间隔（秒）','powerupSeconds',c.powerupSeconds,1,60) +
+    '</div><fieldset class="supply-pool"><legend>可刷新的道具</legend><div class="checks">'+
+    availablePool.filter(k=>supplies[k]).map(k=>check('pool-'+k,supplies[k].name,c.powerupPool.includes(k))).join('')+
+    '</div></fieldset></fieldset>';
+}
+export function updateSupplySettings(input) {
+  const form=input.form;
+  if(input.name==='powerups') {
+    const panel=form.querySelector('.supply-settings');
+    if(!input.checked) {
+      for(const el of panel.querySelectorAll('input[type="number"]'))
+        if(!el.validity.valid)el.value=el.defaultValue;
+    }
+    panel.hidden=panel.disabled=!input.checked;
+    return;
+  }
+  const picker=form.elements.supplyPreset;
+  if(!picker)return;
+  if(input===picker && Object.hasOwn(supplyPresets,picker.value)) {
+    for(const k of rates)form.elements[k].value=supplyPresets[picker.value][k];
+  } else if(rates.includes(input.name)) picker.value='custom';
+}
+export function supplyRuleRows(c) {
+  if(!c.powerups)return [['补给道具','关闭']];
+  return [
+    ['补给刷新','每 '+c.powerupSeconds+' 秒 · 每批 '+(c.powerupBatch??1)+' 件'],
+    ['地面上限',(c.powerupLimit??4)+' 件'],
+    ['道具种类',c.powerupPool.map(k=>supplies[k]?.name??k).join('、')],
+  ];
+}
+export function configForm(draft, edit = false, availablePool = defaults.powerupPool) {
   const c = draft.config;
   return (
     '<form id="config-form"><div class="config-top"><h3>参赛席位</h3><button type="button" class="text-button" data-act="add-seat">' +
@@ -206,6 +255,7 @@ export function configForm(draft, edit = false) {
     check('selfDamage', '反弹可自伤', c.selfDamage) +
     check('friendlyFire', '友军伤害', c.friendlyFire) +
     '</div>' +
+    supplyFields(c,availablePool) +
     '<details class="advanced"><summary>' +
     icon('tune') +
     ' 高级选项</summary><div class="advanced-contents"><div class="fields">' +
@@ -219,10 +269,7 @@ export function configForm(draft, edit = false) {
     n('反弹次数上限', 'maxBounces', c.maxBounces, 0, 30) +
     n('炮弹寿命（秒）', 'bulletLife', c.bulletLife, 1, 20) +
     n('每车在场炮弹数', 'maxBullets', c.maxBullets, 1, 20) +
-    n('补给间隔（秒）', 'powerupSeconds', c.powerupSeconds, 1, 60) +
     field('默认人机难度', 'difficulty', c.difficulty, {choices: levels}) +
-    '</div><div class="checks">道具池 ' +
-    Object.entries(supplies).map(([k,v]) => check('pool-'+k,v.name,c.powerupPool.includes(k))).join('') +
     '</div></div></details>' +
     '<div class="error" id="config-error" role="alert"></div><div class="form-end"><button type="button" class="btn subtle" data-act="defaults">' +
     icon('rewind') +
@@ -241,7 +288,7 @@ export function readForm(form, previous) {
     config[k] =
       input.type === 'checkbox' ? input.checked : input.type === 'number' ? Number(input.value) : input.value;
   }
-  config.powerupPool = Object.keys(supplies).filter((k) => form.elements['pool-' + k].checked);
+  config.powerupPool = Object.keys(supplies).filter((k) => form.elements['pool-' + k]?.checked);
   const seats = [...form.querySelectorAll('[data-seat]')].map((row, i) => {
     const s = {...previous.seats[i]};
     for (const el of row.querySelectorAll('[name]'))
