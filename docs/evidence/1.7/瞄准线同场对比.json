@@ -1,0 +1,116 @@
+{
+  "scene": "同一 1.6 钢地板、车体、机位、帧和裁判弹路，仅替换 G 线绘制样式。弹芯取真实开火后第 5 帧。",
+  "measurement": "打开与关闭辅助线的 RGB 帧缓冲 Rec.709 加权码值差的绝对值（范围 0–255），peak 为最大差值，contrastSum 为累计差值，areaOver16 为差值大于 16 的像素数。折点和终点使用相同的局部采样窗口。",
+  "before": {
+    "top": {
+      "shellGuide": {
+        "peak": 187.1,
+        "contrastSum": 71313,
+        "areaOver16": 872
+      },
+      "fold": {
+        "peak": 175.3,
+        "contrastSum": 2896,
+        "areaOver16": 27
+      },
+      "endAtWall": {
+        "peak": 147,
+        "contrastSum": 1552,
+        "areaOver16": 19
+      },
+      "spread": {
+        "peak": 148.7,
+        "contrastSum": 110904,
+        "areaOver16": 2039
+      },
+      "projectile": {
+        "peak": 177.6,
+        "contrastSum": 10128,
+        "areaOver16": 64
+      }
+    },
+    "chase": {
+      "shellGuide": {
+        "peak": 172.1,
+        "contrastSum": 70082,
+        "areaOver16": 862
+      },
+      "fold": {
+        "peak": 96,
+        "contrastSum": 1874,
+        "areaOver16": 29
+      },
+      "endAtWall": {
+        "peak": 79,
+        "contrastSum": 1073,
+        "areaOver16": 18
+      },
+      "spread": {
+        "peak": 147.5,
+        "contrastSum": 101632,
+        "areaOver16": 1904
+      },
+      "projectile": {
+        "peak": 178.6,
+        "contrastSum": 7030,
+        "areaOver16": 56
+      }
+    }
+  },
+  "after": {
+    "top": {
+      "shellGuide": {
+        "peak": 101.5,
+        "contrastSum": 17915,
+        "areaOver16": 429
+      },
+      "fold": {
+        "peak": 76.7,
+        "contrastSum": 951,
+        "areaOver16": 21
+      },
+      "endAtWall": {
+        "peak": 68.4,
+        "contrastSum": 520,
+        "areaOver16": 13
+      },
+      "spread": {
+        "peak": 72.4,
+        "contrastSum": 32813,
+        "areaOver16": 904
+      },
+      "projectile": {
+        "peak": 177.6,
+        "contrastSum": 10835,
+        "areaOver16": 64
+      }
+    },
+    "chase": {
+      "shellGuide": {
+        "peak": 84.5,
+        "contrastSum": 17154,
+        "areaOver16": 451
+      },
+      "fold": {
+        "peak": 37,
+        "contrastSum": 420,
+        "areaOver16": 14
+      },
+      "endAtWall": {
+        "peak": 27.8,
+        "contrastSum": 256,
+        "areaOver16": 8
+      },
+      "spread": {
+        "peak": 59.9,
+        "contrastSum": 30178,
+        "areaOver16": 844
+      },
+      "projectile": {
+        "peak": 178.6,
+        "contrastSum": 7586,
+        "areaOver16": 56
+      }
+    }
+  }
+}

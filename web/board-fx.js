@@ -15,7 +15,10 @@ function polygon(c,points,fill,outline,width=.65){
   c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=fill;c.fill();
   if(outline){c.strokeStyle=outline;c.lineWidth=width;c.stroke();}
 }
-const beamColors={rail:{beam:'#79c6ff',core:'#defaff'},phase:{beam:'#e991fa',core:'#ffddff'}};
+const beamColors={
+  rail:{beam:'#79c6ff',core:'#defaff',aimOpacity:.62},
+  phase:{beam:'#e991fa',core:'#ffddff',aimOpacity:.85}
+};
 function pathOf(beam){
   return beam.path || [{x:beam.x,y:beam.y},{x:beam.endX,y:beam.endY}];
 }
@@ -53,7 +56,7 @@ function beamLine(c,kind,points,mode,strength,tick) {
 export function guidance(c,state,roles) {
   for(const t of state.tanks||[])if(t.alive && t.aimPath && beamColors[t.weapon]) {
     const own=roles.get(t.id)?.kind==='self';
-    beamLine(c,t.weapon,t.aimPath,'aim',own?.85:.56,state.tick);
+    beamLine(c,t.weapon,t.aimPath,'aim',own ? beamColors[t.weapon].aimOpacity : .56,state.tick);
   }
   for(const b of state.bullets||[])if(beamColors[b.kind]) {
     beamLine(c,b.kind,pathOf(b),'warning',.79+(Math.sin(state.tick*.65)*.15),state.tick);

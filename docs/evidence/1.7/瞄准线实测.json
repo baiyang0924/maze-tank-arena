@@ -1,0 +1,56 @@
+{
+  "top": {
+    "shellGuide": {
+      "peak": 101.5,
+      "contrastSum": 17915,
+      "areaOver16": 429
+    },
+    "fold": {
+      "peak": 76.7,
+      "contrastSum": 951,
+      "areaOver16": 21
+    },
+    "endAtWall": {
+      "peak": 68.4,
+      "contrastSum": 520,
+      "areaOver16": 13
+    },
+    "spread": {
+      "peak": 72.4,
+      "contrastSum": 32813,
+      "areaOver16": 904
+    },
+    "projectile": {
+      "peak": 177.6,
+      "contrastSum": 10835,
+      "areaOver16": 64
+    }
+  },
+  "chase": {
+    "shellGuide": {
+      "peak": 84.5,
+      "contrastSum": 17154,
+      "areaOver16": 451
+    },
+    "fold": {
+      "peak": 37,
+      "contrastSum": 420,
+      "areaOver16": 14
+    },
+    "endAtWall": {
+      "peak": 27.8,
+      "contrastSum": 256,
+      "areaOver16": 8
+    },
+    "spread": {
+      "peak": 59.9,
+      "contrastSum": 30178,
+      "areaOver16": 844
+    },
+    "projectile": {
+      "peak": 178.6,
+      "contrastSum": 7586,
+      "areaOver16": 56
+    }
+  }
+}

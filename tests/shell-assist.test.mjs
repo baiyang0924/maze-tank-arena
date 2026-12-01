@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
-import {existsSync, mkdirSync} from 'node:fs';
+import {existsSync, mkdirSync, writeFileSync} from 'node:fs';
 import {chromium} from 'playwright-core';
 import {createGame, step, snapshot} from '../engine/index.mjs';
 import {MUZZLE_TRAVEL, shotOffsets, traceShell} from '../engine/shot-path.mjs';
@@ -89,6 +89,10 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
   const g=scene({bulletLife:3,maxBounces:2});
   Object.assign(g.tanks[0],{x:111,y:158,angle:-.3});
   const source=snapshot(g), route=traceShell(g.maze,g.tanks[0],g.config);
+  step(g,{p1:{fire:true}});
+  for(let i=0;i<4;i++)step(g,{});
+  const liveShot=g.bullets[0];
+  assert.ok(liveShot);
   const server=startServer({port:0,host:'127.0.0.1',dataDir:'.cache/aim-path'});
   await once(server.server,'listening');
   const bin=[process.env.ARENA_BROWSER,'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -106,8 +110,9 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
       wrap.className='live-board';wrap.style.cssText='width:800px;height:650px;display:grid;place-items:center';
       wrap.append(canvas);document.body.replaceChildren(wrap);
       const c=canvas.getContext('2d',{willReadFrequently:true});
-      window.draw=(mode,on,owners=['p1'],weapon=null,slots=3,maxBounces=rules.maxBounces)=>{
+      window.draw=(mode,on,owners=['p1'],weapon=null,slots=3,maxBounces=rules.maxBounces,bullet=null)=>{
         const frame=structuredClone(state);
+        if(bullet)frame.bullets=[bullet];
         const driver=frame.tanks.find(t=>t.id==='p1');
         driver.weapon=weapon;
         driver.bulletsInFlight=driver.ammoLimit-slots;
@@ -125,9 +130,10 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
       window.draw('top',true);
     },{state:source,rules:g.config});
     await page.waitForFunction(()=>document.querySelector('canvas').toDataURL()!==window.baseline);
-    const out='docs/evidence/1.6';mkdirSync(out,{recursive:true});
+    const out='docs/evidence/1.7';mkdirSync(out,{recursive:true});
+    const measurements={};
     for(const mode of ['top','chase']) {
-      const result=await page.evaluate(({mode,route})=>{
+      const result=await page.evaluate(({mode,route,liveShot})=>{
         const canvas=document.querySelector('canvas'),digest=()=>canvas.toDataURL();
         window.draw(mode,false); const baseline=window.pixels();
         window.draw(mode,true);const after=window.pixels();
@@ -143,6 +149,31 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
           }
           return {visible,changed};
         });
+        function lightChange(before,lit,center) {
+          const area=center?{x0:Math.floor(center.x)-3,x1:Math.ceil(center.x)+3,
+            y0:Math.floor(center.y)-3,y1:Math.ceil(center.y)+3}:{x0:0,x1:canvas.width-1,y0:0,y1:canvas.height-1};
+          let peak=0,contrastSum=0,areaOver16=0;
+          for(let y=Math.max(0,area.y0);y<=Math.min(area.y1,canvas.height-1);y++) {
+            for(let x=Math.max(0,area.x0);x<=Math.min(area.x1,canvas.width-1);x++) {
+              const i=(y*canvas.width+x)*4;
+              // 8 位 sRGB 上的 Rec.709 亮度分量，与同一张没有画线的画面对比。
+              const change=Math.abs((lit[i]-before[i])*.2126+(lit[i+1]-before[i+1])*.7152+(lit[i+2]-before[i+2])*.0722);
+              contrastSum+=change;
+              if(change>16)areaOver16++;
+              peak=Math.max(peak,change);
+            }
+          }
+          return {peak:+peak.toFixed(1),contrastSum:Math.round(contrastSum),areaOver16};
+        }
+        const metrics={shellGuide:lightChange(baseline,after),fold:lightChange(baseline,after,window.point(mode,route[1]))};
+        window.draw(mode,true,['p1'],null,3,0);
+        metrics.endAtWall=lightChange(baseline,window.pixels(),window.point(mode,route[1]));
+        window.draw(mode,false,['p1'],'spread',3);
+        const noFan=window.pixels();
+        window.draw(mode,true,['p1'],'spread',3);
+        metrics.spread=lightChange(noFan,window.pixels());
+        window.draw(mode,true,['p1'],null,3,undefined,liveShot);
+        metrics.projectile=lightChange(after,window.pixels(),window.point(mode,liveShot));
         const gated=[];
         for(const [owners,weapon] of [[[],null],[['p1'],'missile'],[['p1'],'phase'],[['p1'],'mine'],[['p1'],'rail']]) {
           window.draw(mode,false,owners,weapon);const before=window.pixels();
@@ -155,8 +186,14 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
         window.draw(mode,true,['p1']); const one=digest();
         window.draw(mode,true,['p1','p2']);const both=digest();
         window.draw(mode,true,['p1']);
-        return {hits,gated,different:one!==both};
-      },{mode,route});
+        return {hits,gated,different:one!==both,metrics};
+      },{mode,route,liveShot});
+      measurements[mode]=result.metrics;
+      const {shellGuide,spread,fold,endAtWall,projectile}=result.metrics;
+      assert.ok(shellGuide.peak<125 && spread.peak<115,'辅助线亮度 '+JSON.stringify(result.metrics));
+      assert.ok(projectile.peak>1.3*shellGuide.peak,'实弹在虚线上保持更高对比');
+      for(const mark of [fold,endAtWall])
+        assert.ok(mark.peak>12 && mark.peak<110 && mark.areaOver16>0,'墙边标记 '+JSON.stringify(mark));
       assert.ok(result.hits.filter(s=>s.visible>8).length>=2,JSON.stringify(result));
       for(const part of result.hits.filter(s=>s.visible>8))
         assert.ok(part.changed>=part.visible*.18,JSON.stringify(result));
@@ -164,6 +201,7 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
       if(mode==='top')assert.ok(result.different);
       await page.locator('canvas').screenshot({path:out+'/反弹辅助线-'+(mode==='top'?'全图':'跟车')+'.png'});
     }
+    writeFileSync(out+'/瞄准线实测.json',JSON.stringify(measurements,null,2)+'\n');
     const branches=await page.evaluate(t=>{
       const canvas=document.querySelector('canvas');
       window.draw('top',false,['p1'],'spread',2,0);const before=window.pixels();
