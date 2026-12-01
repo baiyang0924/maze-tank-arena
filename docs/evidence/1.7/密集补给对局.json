@@ -1,0 +1,73 @@
+{
+  "engine": "1.7.0",
+  "runs": [
+    {
+      "seats": 4,
+      "seed": 9102,
+      "ticks": 2736,
+      "perWave": 4,
+      "floorLimit": 12,
+      "intervalSeconds": 2,
+      "peak": 12,
+      "pickups": {
+        "pulse": 2,
+        "shield": 3,
+        "mine": 2,
+        "burst": 1,
+        "boost": 1,
+        "missile": 2,
+        "rail": 2,
+        "rapid": 1,
+        "phase": 1,
+        "spread": 2
+      },
+      "usedPulse": 2,
+      "burstShots": 3
+    },
+    {
+      "seats": 8,
+      "seed": 9103,
+      "ticks": 2736,
+      "perWave": 4,
+      "floorLimit": 12,
+      "intervalSeconds": 2,
+      "peak": 12,
+      "pickups": {
+        "rail": 3,
+        "rapid": 4,
+        "missile": 4,
+        "shield": 4,
+        "pulse": 4,
+        "spread": 2,
+        "mine": 4,
+        "boost": 3,
+        "phase": 2
+      },
+      "usedPulse": 4,
+      "burstShots": 0
+    },
+    {
+      "seats": 16,
+      "seed": 9104,
+      "ticks": 2736,
+      "perWave": 8,
+      "floorLimit": 32,
+      "intervalSeconds": 1,
+      "peak": 32,
+      "pickups": {
+        "mine": 16,
+        "rapid": 11,
+        "shield": 16,
+        "spread": 13,
+        "pulse": 19,
+        "phase": 16,
+        "missile": 10,
+        "boost": 18,
+        "burst": 12,
+        "rail": 13
+      },
+      "usedPulse": 19,
+      "burstShots": 27
+    }
+  ]
+}

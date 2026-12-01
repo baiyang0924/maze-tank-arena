@@ -1,0 +1,34 @@
+{
+  "headlessChromium": "160.0.8171.0",
+  "roster": {
+    "friendly": 162,
+    "hostile": 40
+  },
+  "nearWallCore": [
+    255,
+    227,
+    161
+  ],
+  "width": 754,
+  "height": 574,
+  "frames": 45,
+  "medianMs": 9.3,
+  "p90Ms": 10.3,
+  "loaded": {
+    "seats": 16,
+    "activeShells": 80,
+    "cols": 20,
+    "rows": 16,
+    "width": 846,
+    "height": 680,
+    "frames": 40,
+    "medianMs": 15.6,
+    "p90Ms": 16.8
+  },
+  "reflectedAimSamples": [
+    40,
+    50
+  ],
+  "burstHotPixels": 145,
+  "narrowWidth": 340
+}

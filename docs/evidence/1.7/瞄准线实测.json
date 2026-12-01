@@ -1,56 +1,56 @@
 {
   "top": {
     "shellGuide": {
-      "peak": 101.5,
-      "contrastSum": 17915,
-      "areaOver16": 429
+      "peak": 62.7,
+      "contrastSum": 10465,
+      "areaOver16": 316
     },
     "fold": {
-      "peak": 76.7,
-      "contrastSum": 951,
-      "areaOver16": 21
+      "peak": 56.9,
+      "contrastSum": 700,
+      "areaOver16": 16
     },
     "endAtWall": {
-      "peak": 68.4,
-      "contrastSum": 520,
-      "areaOver16": 13
+      "peak": 47.5,
+      "contrastSum": 380,
+      "areaOver16": 10
     },
     "spread": {
-      "peak": 72.4,
-      "contrastSum": 32813,
-      "areaOver16": 904
+      "peak": 53.3,
+      "contrastSum": 19390,
+      "areaOver16": 420
     },
     "projectile": {
-      "peak": 177.6,
-      "contrastSum": 10835,
+      "peak": 142.4,
+      "contrastSum": 8522,
       "areaOver16": 64
     }
   },
   "chase": {
     "shellGuide": {
-      "peak": 84.5,
-      "contrastSum": 17154,
-      "areaOver16": 451
+      "peak": 52.8,
+      "contrastSum": 9856,
+      "areaOver16": 292
     },
     "fold": {
-      "peak": 37,
-      "contrastSum": 420,
-      "areaOver16": 14
+      "peak": 52.8,
+      "contrastSum": 421,
+      "areaOver16": 13
     },
     "endAtWall": {
-      "peak": 27.8,
-      "contrastSum": 256,
-      "areaOver16": 8
+      "peak": 41.7,
+      "contrastSum": 272,
+      "areaOver16": 9
     },
     "spread": {
-      "peak": 59.9,
-      "contrastSum": 30178,
-      "areaOver16": 844
+      "peak": 41.1,
+      "contrastSum": 17922,
+      "areaOver16": 406
     },
     "projectile": {
-      "peak": 178.6,
-      "contrastSum": 7586,
-      "areaOver16": 56
+      "peak": 141.5,
+      "contrastSum": 6097,
+      "areaOver16": 58
     }
   }
 }
