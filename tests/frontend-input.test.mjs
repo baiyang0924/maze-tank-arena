@@ -110,7 +110,16 @@ test('十六席真人按键、冲突恢复与切屏松键', {timeout: 90000}, as
     await wait(() => !latest('p16').forward && !liveRoom.inputs.p16?.forward, '第16席松键');
     await click('game-keys');
     assert.equal(await page.locator('[data-keyrow="15"]').count(), 5);
+    // dialog.close() 会同步移除 open，但 close 通知可能在下一帧才派发。
+    // 保留这次真实关闭的通知，等新按键经过浏览器和裁判后再交给页面。
+    await page.evaluate(()=>{
+      document.querySelector('#modal').addEventListener('close',event=>{
+        event.stopImmediatePropagation();
+        window.finishDialogClose=()=>event.target.dispatchEvent(new Event('close'));
+      },{capture:true,once:true});
+    });
     await page.click('#modal-close');
+    await page.waitForFunction(()=>typeof window.finishDialogClose==='function');
     checks.push('16辆本机坦克进入比赛；第16席的动作实际抵达服务端，全部16套控制均可编辑');
     const allReleased = (from) =>
       new Set(
@@ -120,7 +129,11 @@ test('十六席真人按键、冲突恢复与切屏松键', {timeout: 90000}, as
           .map((x) => x.seatId)
       ).size === 16;
     await page.keyboard.down('Space');
-    await wait(() => latest('p1')?.fire, '玩家一开火');
+    await wait(() => latest('p1')?.fire && liveRoom.inputs.p1?.fire, '玩家一开火');
+    await page.evaluate(()=>window.finishDialogClose());
+    const closeTick=liveRoom.game.tick;
+    await wait(()=>liveRoom.game.tick>=closeTick+5,'关闭通知后的连续裁判帧');
+    assert.ok(latest('p1')?.fire && liveRoom.inputs.p1?.fire,'关闭窗口后已按住的开火必须保持到松键');
     let before = actions.length;
     await page.locator('.navbtn[data-go=history]').click();
     await wait(() => allReleased(before) && !liveRoom.inputs.p1?.fire, '进入战绩时全员松键');

@@ -367,9 +367,10 @@ function hideModal() {
   if (modal.open) modal.close();
 }
 modal.addEventListener('close', () => {
+  // 关闭通知可以落后于重新开窗或恢复驾驶，开窗时已释放旧按键。
+  if (modal.open) return;
   modalKind = '';
   capture = null;
-  clearInput();
 });
 $('#modal-close').onclick = hideModal;
 modal.addEventListener('click', (e) => {
