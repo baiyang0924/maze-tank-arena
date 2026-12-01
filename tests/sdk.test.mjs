@@ -12,6 +12,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const bundled = join(root,'runtime','python','python.exe');
 const python = process.env.ARENA_PYTHON || (process.platform==='win32' ? (existsSync(bundled) ? bundled : 'python') : 'python3');
 
+const testKey=id=>id==='p1'?'-'+'k'.repeat(31):'test-seat-'+id;
 test('两个独立 Python 进程通过 WebSocket 交换观测和动作，完成真实引擎对局', {timeout: 30000}, async t => {
   const server = new WebSocketServer({port:0, host:'127.0.0.1'});
   const sockets = new Map(), children = [];
@@ -28,7 +29,7 @@ test('两个独立 Python 进程通过 WebSocket 交换观测和动作，完成�
           const msg = JSON.parse(bytes);
           assert.equal(msg.type,'algorithm');
           assert.equal(msg.code,'SDKTEST');
-          assert.equal(msg.key,'test-seat-'+msg.seatId);
+          assert.equal(msg.key,testKey(msg.seatId));
           sockets.set(msg.seatId,peer);
           peer.send(JSON.stringify({type:'welcome',role:'algorithm',seatIds:[msg.seatId]}));
           if (sockets.size === 2) resolve();
@@ -40,7 +41,7 @@ test('两个独立 Python 进程通过 WebSocket 交换观测和动作，完成�
   for (const [i,script] of scripts.entries()) {
     const id = 'p'+(i+1);
     const child = spawn(python, [join(root,'bots',script),'--url','ws://127.0.0.1:'+server.address().port+'/ws',
-      '--code','SDKTEST','--seat',id,'--key','test-seat-'+id], {
+      '--code','SDKTEST','--seat',id,'--key',testKey(id)], {
       cwd:root, windowsHide:true, env:{...process.env,PYTHONUTF8:'1'}, stdio:['ignore','ignore','pipe']
     });
     children.push(child);

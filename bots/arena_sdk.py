@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -38,6 +39,12 @@ def run(decide, argv=None, stay=False):
     parser.add_argument("--code", required=True, help="房间码")
     parser.add_argument("--seat", required=True, help="席位编号，例如 p2")
     parser.add_argument("--key", default=os.environ.get("ARENA_BOT_KEY"), help="房主提供的席位密钥")
+    # 房间使用 24 字节的 base64url 密钥，首字符也可能是减号。
+    argv = list(sys.argv[1:] if argv is None else argv)
+    for i, value in enumerate(argv[:-1]):
+        if value == "--key" and re.fullmatch(r"-[A-Za-z0-9_-]{31}", argv[i + 1]):
+            argv[i:i + 2] = ["--key=" + argv[i + 1]]
+            break
     args = parser.parse_args(argv)
     if not args.key:
         parser.error("请提供 --key 或设置环境变量 ARENA_BOT_KEY")
