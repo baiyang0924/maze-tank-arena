@@ -1,0 +1,61 @@
+{
+  "browser": "160.0.8171.0",
+  "fixture": {
+    "seed": 317,
+    "cols": 10,
+    "rows": 7,
+    "baseline": "e4e90f4",
+    "captures": {
+      "chase": {
+        "name": "场地同机位对照-跟车.png",
+        "viewport": [
+          836,
+          594
+        ],
+        "measuredView": "同一份真实裁判初始快照，2名驾驶员，固定相机姿态"
+      },
+      "top": {
+        "name": "场地同机位对照-全图.png",
+        "viewport": [
+          836,
+          594
+        ],
+        "measuredView": "同一份真实裁判初始快照，2名驾驶员，固定相机姿态"
+      }
+    }
+  },
+  "rotatingChase": {
+    "samples": 50,
+    "afterWarmup": 6,
+    "unit": "毫秒每帧（含读取像素）",
+    "before": {
+      "median": 7.8,
+      "p90": 8.9
+    },
+    "after": {
+      "median": 11.3,
+      "p90": 12.9
+    }
+  },
+  "loadedChase": {
+    "seats": 16,
+    "activeShells": 80,
+    "cols": 20,
+    "rows": 16,
+    "width": 846,
+    "height": 680,
+    "frames": 40,
+    "medianMs": 15.6,
+    "p90Ms": 16.4
+  },
+  "nearWallCore": [
+    255,
+    227,
+    161
+  ],
+  "arrival": {
+    "visible": 240,
+    "frames": 240
+  },
+  "offlineConcreteBytes": 379620
+}
