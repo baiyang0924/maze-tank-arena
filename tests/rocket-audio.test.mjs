@@ -163,7 +163,7 @@ test('浏览器真实立体声混音可分辨发射、持续推进与右侧尾�
     assert.deepEqual(result.lifecycle,{reconnectedMotors:[...result.ids,999],reconnectedOneShots:0,
       stillFlying:result.ids,paused:0,resumed:2,muted:0,whileMuted:0,lostConnection:0});
     assert.deepEqual(errors,[]);
-    const evidence=path.join('docs','evidence','1.6');mkdirSync(evidence,{recursive:true});
+    const evidence=path.join('docs','evidence','1.7');mkdirSync(evidence,{recursive:true});
     const visual=await measureFlashes(page,[frames.at(-3),frames.at(-1),...after]);
     for(const pixels of Object.values(visual.pixels)) {
       assert.ok(pixels[0]>10 && pixels[1]>120 && pixels[2]>80 && pixels[3]>25);

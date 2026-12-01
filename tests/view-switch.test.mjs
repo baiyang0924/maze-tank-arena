@@ -12,7 +12,7 @@ import {advance, recording} from '../server/records.mjs';
 import {metrics} from '../server/protocol.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const evidence=path.join(root,'docs/evidence/1.6');
+const evidence=path.join(root,'docs/evidence/1.7');
 const button=(page,act)=>page.locator('[data-act="'+act+'"]:visible').first();
 async function until(check, message) {
   const start=Date.now();

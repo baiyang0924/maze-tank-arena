@@ -30,6 +30,14 @@ function tank(c, t, role) {
   }
   // 绘制接地阴影与缓存车体，再覆盖颜色不受光照影响的队色带。
   c.fillStyle='#0b171aa8';c.beginPath();c.ellipse(1.25,2.3,12.8,9.6,0,0,TAU);c.fill();
+  if(t.boost) {
+    const vent=t.skin==='heavy'?8.4:t.skin==='scout'?6.4:7.4;
+    const pulse=1+.10*Math.sin(t.boost*1.7);
+    for(const y of [-vent,vent]) {
+      shape(c,[[-9.6,y-.9],[-16*pulse,y],[-9.6,y+.9]],'#70d3c966');
+      shape(c,[[-9.65,y-.53],[-13.45*pulse,y],[-9.65,y+.53]],'#cfefbbd0');
+    }
+  }
   c.drawImage(tankSprite(t),-20,-20,40,40);
   c.lineJoin='round';
   if(t.shield) {
@@ -148,7 +156,7 @@ const waitingForTrace = new Map();
 function shellGuides(canvas, state, roles, showNames, view) {
   waitingForTrace.delete(canvas);
   if (!view.aimAssist || !view.rules || state.phase !== 'playing') return [];
-  const drivers = state.tanks.filter(t => t.alive && (!t.weapon || t.weapon==='spread') && roles.get(t.id)?.kind === 'self');
+  const drivers = state.tanks.filter(t => t.alive && (!t.weapon || t.weapon==='spread' || t.weapon==='burst') && roles.get(t.id)?.kind === 'self');
   if (!drivers.length) return [];
   if (ballistics) return drivers.flatMap(t => {
     const offsets=ballistics.shotOffsets(t.weapon,t.ammoLimit-t.bulletsInFlight);

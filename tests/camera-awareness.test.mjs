@@ -54,7 +54,7 @@ function incoming(bearing) {
 }
 
 test('真实画布逐帧检查来自四面的炮弹，直到判定命中前一帧都能看见弹芯',{timeout:60000},async()=>{
-  const evidence='docs/evidence/1.6';
+  const evidence='docs/evidence/1.7';
   mkdirSync(evidence,{recursive:true});
   const server=startServer({port:0,host:'127.0.0.1',dataDir:'.cache/camera-awareness'});
   await once(server.server,'listening');

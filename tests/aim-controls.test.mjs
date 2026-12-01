@@ -62,7 +62,7 @@ test('实战仅在本机显示反弹辅助线，两种视角可原地开关；�
     await until(async()=>await pixels(host)!==flat,'暂停时首次开启也应看到瞄准线');
     assert.equal(await pressed(guest),'false');
     assert.equal(await pixels(guest),other);
-    const evidence='docs/evidence/1.6';
+    const evidence='docs/evidence/1.7';
     mkdirSync(evidence,{recursive:true});
     await host.screenshot({path:path.join(evidence,'全图反弹瞄准线.png')});
     await act(host,'aim-toggle').click();

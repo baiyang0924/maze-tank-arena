@@ -56,7 +56,7 @@ test('同房两端看见转动的折射预瞄、锁定和命中，穿墙脉冲�
     await v.page.locator('#join-form [type=submit]').click();
     await v.page.click('[data-act=ready]');await host.click('[data-act=start]');
     const r=svc.rooms.rooms.get(code);await wait(()=>r.game && !r.countdownTicks && r.game.tick>1,'倒数');
-    const g=r.game,[me,enemy]=g.tanks,evidence='docs/evidence/1.6';mkdirSync(evidence,{recursive:true});
+    const g=r.game,[me,enemy]=g.tanks,evidence='docs/evidence/1.7';mkdirSync(evidence,{recursive:true});
     const {pose,target}=bankScene(g);Object.assign(me,pose);Object.assign(enemy,target,{shield:true});
     function equip(kind){g.items.push({type:kind,id:g.nextObject++,x:me.x,y:me.y});}
     const aim=client=>client.last()?.tanks[0].aimPath;

@@ -41,16 +41,26 @@ function projectile(c,k,b,tick) {
   billboard(c,k,b,z,18,p=>projectiles(c,{tick,bullets:[{...b,x:0,y:0,vx:Math.cos(a),vy:Math.sin(a)}]},p.scale,true));
 }
 function flash(c,k,f,tick) {
+  if(f.kind==='pulse'){
+    const life=Math.max(0,Math.min(1,(tick-f.born)/(f.until-f.born)));
+    const radius=6+(f.radius-6)*life;
+    const ring=Array.from({length:41},(_,i)=>({x:f.x+radius*Math.cos(i*Math.PI/20),y:f.y+radius*Math.sin(i*Math.PI/20)}));
+    c.save();c.strokeStyle='#8adad3';c.globalAlpha=.64*(1-life);c.lineWidth=1.5;
+    for(const path of projectedPaths(k,ring,1,2)){
+      c.beginPath();path.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.stroke();
+    }
+    c.restore();return;
+  }
   const z=f.kind==='muzzle'||f.kind==='bounce'||f.kind==='missileBurst'?shotHeight:4;
   const a=projectedAngle(k,f.x,f.y,z,f.angle||0);
   billboard(c,k,f,z,40,()=>battleFlashes(c,{tick,flashes:[{...f,x:0,y:0,angle:a}]}));
 }
-function projectedPaths(k,points,scale) {
+function projectedPaths(k,points,scale,z=shotHeight) {
   if(!points?.length)return [];
   const spans=[];
   for(let i=1;i<points.length;i++) {
     const a=points[i-1],b=points[i];
-    const clipped=clipLine(k,eyePoint(k,a.x,a.y,shotHeight),eyePoint(k,b.x,b.y,shotHeight));
+    const clipped=clipLine(k,eyePoint(k,a.x,a.y,z),eyePoint(k,b.x,b.y,z));
     if(!clipped)continue;
     const [start,end]=clipped.map(p=>({x:p.x/scale,y:p.y/scale}));
     const prev=spans.at(-1),last=prev?.at(-1);
@@ -94,8 +104,8 @@ export function drawChase(canvas,c,state,roles,showNames,view,width,height,paths
   const tanks=state.tanks||[],maze=state.maze;
   const focus=tanks.find(t=>t.id===view.focusId)||tanks.find(t=>t.alive&&roles.get(t.id)?.kind==='self')||
     tanks.find(t=>t.alive)||tanks[0]||{id:'maze',x:maze.width/2,y:maze.height/2,angle:0};
-  const pose=chasePose(canvas,state,focus,performance.now(),view.instant);
-  const lens=chaseLens(pose,width,height,maze),scenery=world(canvas,maze);
+  const lens=view.lens??chaseLens(chasePose(canvas,state,focus,performance.now(),view.instant),width,height,maze);
+  const scenery=world(canvas,maze);
   c.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
   chaseDeck(c,canvas,lens,maze,scenery.key);
   const objects=[];

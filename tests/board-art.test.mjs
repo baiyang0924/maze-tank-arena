@@ -88,7 +88,7 @@ test('三段折射和相位光束在装填、蓄能及实际命中时逐段可�
     });
     await page.evaluate(s=>window.paint(s),phases.rail.aim);
     await page.waitForFunction(async()=>{const a=await import('/board-art.js');await a.artworkReady;return a.textureReady();});
-    const out='docs/evidence/1.6';mkdirSync(out,{recursive:true});
+    const out='docs/evidence/1.7';mkdirSync(out,{recursive:true});
     const measures={};
     for(const [kind,states] of Object.entries(phases)) {
       measures[kind]={};
