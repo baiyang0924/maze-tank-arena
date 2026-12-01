@@ -61,7 +61,10 @@ test('真实浏览器绘制双视角、近墙弹芯、队色尾带、导轨折�
       'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium','/usr/bin/google-chrome'].find(p=>p&&existsSync(p));
     browser=await chromium.launch({executablePath:bin,headless:true,args:['--no-proxy-server']});
     const page=await browser.newPage({viewport:{width:1024,height:760},deviceScaleFactor:1});
-    await page.goto('http://127.0.0.1:'+svc.server.address().port);
+    // 独立画布使用游戏的真实样式、贴图和渲染模块，避免大厅动画及网络重连参与这个固定场景。
+    await page.route('**/camera-fixture',route=>route.fulfill({contentType:'text/html; charset=utf-8',
+      body:'<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/style.css"><body></body>'}));
+    await page.goto('http://127.0.0.1:'+svc.server.address().port+'/camera-fixture');
     await page.evaluate(async()=>{
       const {drawBoard}=await import('/board.js'),{tankRoles}=await import('/perspective.js');
       await (await import('/board-art.js')).artworkReady;
@@ -82,9 +85,16 @@ test('真实浏览器绘制双视角、近墙弹芯、队色尾带、导轨折�
     await proof.screenshot({path:out+'/追车-装甲与弹道.png'});
     const timing=await page.evaluate(s=>{
       const canvas=document.querySelector('#camera-proof'),c=canvas.getContext('2d');
-      const digest=()=>canvas.toDataURL();
-      const clean=digest();window.draw(s);if(clean!==digest())throw Error('冻结画面发生变化');
-      window.draw(s,'top');if(clean===digest())throw Error('视角未变化');
+      const rgba=()=>new Uint32Array(c.getImageData(0,0,canvas.width,canvas.height).data.buffer);
+      const clean=rgba(),width=canvas.width,height=canvas.height;
+      window.draw(s);
+      if(canvas.width!==width || canvas.height!==height)throw Error('冻结画布尺寸发生变化');
+      const repaint=rgba(),pixel=clean.findIndex((color,i)=>color!==repaint[i]);
+      if(pixel>=0)throw Error('冻结画面像素发生变化 '+(pixel%width)+','+Math.floor(pixel/width)+
+        ' RGBA '+clean[pixel].toString(16)+' → '+repaint[pixel].toString(16));
+      window.draw(s,'top');
+      const plan=rgba();
+      if(canvas.width===width && canvas.height===height && clean.every((color,i)=>color===plan[i]))throw Error('视角未变化');
       window.draw(s);
       const pixels=c.getImageData(0,0,canvas.width,canvas.height).data;
       const count=(r,g,b)=>{let n=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]===r&&pixels[i+1]===g&&pixels[i+2]===b)n++;return n;};
