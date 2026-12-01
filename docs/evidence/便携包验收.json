@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-01T12:37:02.8772686+08:00",
-  "release": "1.7.0",
-  "sha256": "DDD48659D5A16C36A9BE50949E3EC8405B9840146F4D07B40718FE0EA8B07336",
-  "bytes": 122334906,
+  "date": "2026-12-01T13:26:54.7633449+08:00",
+  "release": "1.8.0",
+  "sha256": "EA28A842F23CFA057414019E65645940ADA32A1F08E1F28ECD54453BFDD4D502",
+  "bytes": 122689705,
   "standalone": "PATH 中无系统 Node/Python",
   "repeatLaunchSamePID": true,
   "networkMatch": "两端正常完成击毁和记分",
-  "features": "战场模型与材质、柔和反弹线、十种道具和自定义刷新实战回归通过",
+  "features": "异地直连、中继回退、压缩状态、驾驶与抖动回归通过",
   "algorithmMatch": "真实 Python 程序两场换位",
   "stop": true,
-  "sourceFullTests": 103,
-  "portableFeatureTests": 67,
-  "matchedWorkspaceFiles": 138
+  "portableFullTests": 114,
+  "matchedWorkspaceFiles": 151,
+  "testLog": "1.8/便携环境完整回归.log"
 }
