@@ -30,7 +30,7 @@ function executable() {
 
 // 仅旁听应用正常使用的 WebSocket 数据。所有游戏操作由页面点击或真实键盘事件触发。
 function trace(page,label,log,errors) {
-  const stream={states:[],rooms:[],welcomes:[],saved:[],commands:[],sentKeys:[]};
+  const stream={states:[],pausedStates:[],rooms:[],welcomes:[],saved:[],commands:[],sentKeys:[]};
   page.on('pageerror',e=>errors.push(label+' pageerror '+e.message));
   page.on('console',m=>{log.push(label+' '+m.type()+' '+m.text());if(m.type()==='error')errors.push(label+' '+m.text());});
   page.on('websocket',sock=>{
@@ -40,7 +40,10 @@ function trace(page,label,log,errors) {
     });
     sock.on('framereceived',f=>{
       const m=JSON.parse(String(f.payload));
-      if(m.type==='state')stream.states.push(m.state);
+      if(m.type==='state') {
+        stream.states.push(m.state);
+        if(stream.rooms.at(-1)?.phase==='paused')stream.pausedStates.push(m.state);
+      }
       if(m.type==='room')stream.rooms.push(m.room);
       if(m.type==='welcome')stream.welcomes.push({code:m.code,role:m.role,seatIds:m.seatIds});
       if(m.type==='saved')stream.saved.push(m.id);
@@ -154,7 +157,8 @@ test('浏览器实机验收：本机同屏、双客户端联网、断线重连�
     await configure(host,'online',607);
     const code=(await host.locator('#room-code').innerText()).trim();
     await enter(guest,code);await enter(observer,code,'spectator');
-    await until(()=>h.rooms.at(-1)?.spectators===1 && g.welcomes.at(-1)?.seatIds.includes('p2'),'远程玩家和观众加入');
+    await until(()=>h.rooms.at(-1)?.spectators===1 && g.welcomes.at(-1)?.seatIds.includes('p2') &&
+      v.welcomes.length>0,'房主收到加入通知，远程玩家与观众各自收到席位确认');
     assert.equal(v.welcomes.at(-1).role,'spectator');
     await click(guest,'ready');
     await until(()=>h.rooms.at(-1).seats.find(s=>s.id==='p2').ready,'准备同步');
@@ -176,8 +180,11 @@ test('浏览器实机验收：本机同屏、双客户端联网、断线重连�
     await guest.goto(remoteOrigin);await guest.locator('#game-board').waitFor();
     await until(()=>g.welcomes.length>welcomeCount&&h.rooms.at(-1).seats.find(s=>s.id==='p2').connected,'同一席位恢复');
     assert.deepEqual(g.welcomes.at(-1).seatIds,['p2']);
-    await click(host,'pause');await until(()=>g.rooms.at(-1)?.phase==='paused','暂停同步');
-    const paused=g.states.at(-1).tick;await delay(160);assert.equal(g.states.at(-1).tick,paused);
+    // 裁判先广播房间暂停通知，再发冻结快照。通知之前的常规快照可能还差一帧。
+    const frozenMark=g.pausedStates.length;
+    await click(host,'pause');
+    const frozen=await until(()=>g.pausedStates[frozenMark],'客方收到暂停通知及其后的冻结快照');
+    const paused=frozen.tick;await delay(160);assert.equal(g.states.at(-1).tick,paused);
     await click(host,'pause');await until(()=>g.rooms.at(-1)?.phase==='playing','继续同步');
     await until(()=>g.states.at(-1).tick>paused,'恢复后帧号继续推进');
     await screenshot(guest,'06-远程玩家实战');
