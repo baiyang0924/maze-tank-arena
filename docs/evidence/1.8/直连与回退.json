@@ -1,0 +1,10 @@
+{
+  "test": "同机双浏览器，真实有序 RTCDataChannel；仅邀请 WebSocket 每方向加 65 ms；禁用外部 STUN",
+  "directBadge": "直连 · 1 ms",
+  "relayBadge": "中继 · 154 ms",
+  "comparedPackets": 40,
+  "medianEarlierMs": 75,
+  "singlePressShots": 1,
+  "sameRoomAndSeat": true,
+  "framesThroughCongestedMirror": 10
+}
