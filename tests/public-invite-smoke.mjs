@@ -10,12 +10,13 @@ import {startServer} from '../server/main.mjs';
 import {StateReader} from '../web/state-stream.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const dir=path.join(root,'docs/evidence/1.8/公网实测');
+const relayOnly=process.argv.includes('--relay-only');
+const dir=path.join(root,'docs/evidence/1.8',relayOnly?'公网中继实测':'公网实测');
 const work=path.join(root,'.data','public-invite-smoke');
 mkdirSync(dir,{recursive:true});mkdirSync(work,{recursive:true});
 const scratch=mkdtempSync(path.join(work,'run-'));
 const result={started:new Date().toISOString(),steps:[],ordinaryBrowser:true,
-  separateBrowserContexts:2,publicProvider:null,visitorFormUsed:false,verified:false};
+  separateBrowserContexts:2,webRtcAvailable:!relayOnly,publicProvider:null,visitorFormUsed:false,verified:false};
 const logStep=label=>{result.steps.push(label);console.log(label);};
 const redact=s=>String(s).replace(/https?:\/\/[^\s，；]+/gi,'[地址已隐藏]')
   .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,'[地址已隐藏]')
@@ -30,12 +31,19 @@ const until=async(probe,label,timeout=20000)=>{
 let browser,server,host,publicLinkAttempted=false;
 
 function stream(page) {
-  const data={state:null,room:null,closed:0,welcome:null,lastInternet:null,keyframes:0,deltas:0,wrappedFrames:0};
+  const data={state:null,room:null,closed:0,welcome:null,lastInternet:null,keyframes:0,deltas:0,wrappedFrames:0,relayRtt:[]};
   page.on('websocket',socket=>{
-    let reader=new StateReader();
+    let reader=new StateReader();const sentAt=new Map();
+    socket.on('framesent',f=>{
+      const msg=JSON.parse(String(f.payload));
+      if(msg.type==='direct:ping')sentAt.set(msg.n,performance.now());
+    });
     socket.on('close',()=>data.closed++);
     socket.on('framereceived',f=>{
       let msg=JSON.parse(String(f.payload));
+      if(msg.type==='direct:pong' && sentAt.has(msg.n)) {
+        data.relayRtt.push(Math.round(performance.now()-sentAt.get(msg.n)));sentAt.delete(msg.n);
+      }
       if(msg.type==='direct:frame') {
         // 房主浏览器同时帮访客转发镜像消息。此处只旁听当前页面自己的权威流。
         if(data.welcome?.role==='host')return;
@@ -139,6 +147,7 @@ try {
   result.browser=browser.version();
   const local=await browser.newContext({viewport:{width:1440,height:930}});
   const remote=await browser.newContext({viewport:{width:1440,height:930}});
+  if(relayOnly)await remote.addInitScript(()=>Object.defineProperty(window,'RTCPeerConnection',{value:undefined}));
   host=await local.newPage();const guest=await remote.newPage();
   host.setDefaultTimeout(12000);guest.setDefaultTimeout(20000);
   const h=stream(host),g=stream(guest);
@@ -160,7 +169,12 @@ try {
   assert.equal(g.state.tanks[1].stats.kills,1);assert.equal(g.state.tick,h.state.tick);
   result.finalTick=h.state.tick;result.score=score(g.state);
   result.guestStream={keyframes:g.keyframes,deltas:g.deltas,wrappedFrames:g.wrappedFrames,
+    relayRttMs:g.relayRtt,
     routeAtFinish:await guest.locator('#service span').innerText()};assert.ok(g.deltas>0);
+  if(relayOnly){
+    assert.equal(g.wrappedFrames,0);assert.ok(g.relayRtt.length);
+    assert.match(result.guestStream.routeAtFinish,/中继/);
+  }
   logStep('访客用空格发射炮弹，双方记录同一击毁与终局比分');
   await guest.locator('#game-overlay:visible').waitFor();
   // 只截取公开比赛的结果区，临时地址、分享控件、房间码和口令均在截图区域以外。
