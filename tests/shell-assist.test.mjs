@@ -211,8 +211,15 @@ test('两个视角逐段绘出本地弹路，静止帧首次开启立即显形�
         for(let d=19;d<39;d+=.25) {
           const angle=t.angle+offset;
           const p=window.point('top',{x:t.x+d*Math.cos(angle),y:t.y+d*Math.sin(angle)});
-          const i=4*(Math.round(p.y)*canvas.width+Math.round(p.x));
-          if(after[i+1]>before[i+1]+12)hits++;
+          // 亚像素虚线覆盖相邻像素。对最近两个像素测量开关前后的颜色差，
+          // 这样在浅灰水泥与深色地砖上均可识别同一条低亮度侧线。
+          const near=[[Math.floor(p.x),Math.floor(p.y)],[Math.ceil(p.x),Math.floor(p.y)],
+            [Math.floor(p.x),Math.ceil(p.y)],[Math.ceil(p.x),Math.ceil(p.y)]]
+            .sort(([ax,ay],[bx,by])=>(ax-p.x)**2+(ay-p.y)**2-(bx-p.x)**2-(by-p.y)**2).slice(0,2);
+          if(near.some(([x,y])=>{
+            const i=4*(y*canvas.width+x);
+            return Math.abs(after[i]-before[i])+Math.abs(after[i+1]-before[i+1])+Math.abs(after[i+2]-before[i+2])>20;
+          }))hits++;
         }
         return hits;
       });
