@@ -11,6 +11,8 @@ def decide(observation):
     observation["enemies"]、["allies"]、["bullets"]、["items"] 是可见对象。
     迷宫墙体为 observation["maze"]["walls"]，每面墙提供 x1、y1、x2、y2。
     x 向右，y 向下；朝向以弧度计，0 指向右边。炮弹速度以单位/秒计。
+    observation.get("storm") 提供毒圈阶段、圆心 x/y、半径 radius 和宽限帧数 graceTicks。
+    self 的 stormTicks 表示已连续暴露的帧数，关闭毒圈时 storm 为 None。
     比分、剩余帧数可以从 observation["scores"] 和 ["remainingTicks"] 读取。
     """
     if not observation["self"]["alive"]:

@@ -134,7 +134,7 @@ function lane(o,origin,angle,models) {
   return blocked && best<.80?0:best;
 }
 
-export function bossPlan(o,waypoint,steer,evade,pursuit) {
+export function bossPlan(o,waypoint,steer,evade,pursuit,escape) {
   const {self,config:c}=o;
   const nearby=[...o.enemies].sort((a,b)=>gap(self,a)-gap(self,b));
   const speed=velocities(o);
@@ -210,7 +210,7 @@ export function bossPlan(o,waypoint,steer,evade,pursuit) {
   // 目标在车后方时，可以先倒车接近，炮塔继续转向。近距离留出车身间距。
   const reverseToTurn=Math.abs(delta)>2.15 && range>52;
   const moving={...steer(delta,c),forward:!backing&&Math.abs(delta)<1.1,back:backing||reverseToTurn,fire:false};
-  const plan=evade(o,moving,1.55);
+  const plan=evade(o,escape??moving,1.55);
   if(self.cooldown>3)return plan;
   if(self.weapon==='mine') {
     const clear=o.bullets.every(b=>b.kind!=='mine' || b.owner!==self.id || gap(b,self)>25);

@@ -1,4 +1,5 @@
 const paths = {
+  zone: '<circle cx="12" cy="12" r="7"/><path d="m2 2 4 4m-3 0h3V3m16-1-4 4m0-3v3h3M2 22l4-4m-3 0h3v3m16 1-4-4m0 3v-3h3"/>',
   boost: '<path d="m4 14 5-7 5 7m-10 5 5-7 5 7m1-5 4-6 3 6"/>',
   pulse: '<circle cx="12" cy="12" r="2"/><path d="M7 6a8 8 0 0 0 0 12m10-12a8 8 0 0 1 0 12M4 3a12 12 0 0 0 0 18m16-18a12 12 0 0 1 0 18"/>',
   burst: '<path d="m4 7 11-3-2 3-9 2zm0 5 13-2-2 3-11 1zm0 5 15-1-2 3H4z"/>',

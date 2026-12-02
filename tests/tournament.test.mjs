@@ -11,7 +11,7 @@ test('三名算法完成双循环，地图互换、训练/测试隔离，录像�
   const dir=fs.mkdtempSync(path.join(temp,'run-'));
   const config=path.join(dir,'rules.json');
   const competitors=[{name:'模板',script:'bots/my_bot.py'},{name:'随机',script:'bots/random_bot.py'},{name:'首领',difficulty:'boss'}];
-  fs.writeFileSync(config,JSON.stringify({games:6,split:'test',mapsPerSplit:4,roundSeconds:5,cols:4,rows:4,competitors}));
+  fs.writeFileSync(config,JSON.stringify({games:6,split:'test',mapsPerSplit:4,stormMode:'early',roundSeconds:5,cols:4,rows:4,competitors}));
   const run=split=>{
     const data=path.join(dir,split);
     const result=spawnSync(process.execPath,['scripts/tournament.mjs','--config',config,'--data',data,'--split',split],
@@ -32,6 +32,7 @@ test('三名算法完成双循环，地图互换、训练/测试隔离，录像�
   }
   for(const game of b.games){
     const rec=db.get(game.record).rec;
+    assert.equal(rec.config.stormMode,'early');
     const end=db.frames(rec.id,rec.actions.length,1).state;
     assert.equal(end.phase,'finished');assert.deepEqual(end.winners,rec.result.winners);
   }

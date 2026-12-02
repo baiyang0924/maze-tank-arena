@@ -1,0 +1,49 @@
+{
+  "engineVersion": "1.9.0",
+  "experiment": "每种模式分别对种子 0 至 99 的 100 张地图作双车静止对局。每图仅一回合，玩家均留在默认出生位置。",
+  "method": {
+    "config": "除 maxRounds:1 与 stormMode 外全部采用默认规则，包括每回合 75 秒。",
+    "seats": [
+      {
+        "id": "a"
+      },
+      {
+        "id": "b"
+      }
+    ],
+    "steps": "依次调用 createGame(config,seats,seed) 与无输入的 step(game) 直至 finished。统计每局 winners.length、各车 stats.deaths、roundDecider 和 tick / TICK_RATE。",
+    "tickRate": 30
+  },
+  "modes": {
+    "standard": {
+      "games": 100,
+      "wins": 100,
+      "draws": 0,
+      "stormDeaths": 100,
+      "circleDistanceDecisions": 0,
+      "meanSeconds": 53.564,
+      "minTicks": 1489,
+      "maxTicks": 1910
+    },
+    "early": {
+      "games": 100,
+      "wins": 100,
+      "draws": 0,
+      "stormDeaths": 100,
+      "circleDistanceDecisions": 0,
+      "meanSeconds": 38.941,
+      "minTicks": 977,
+      "maxTicks": 1660
+    },
+    "off": {
+      "games": 100,
+      "wins": 0,
+      "draws": 100,
+      "stormDeaths": 0,
+      "circleDistanceDecisions": 0,
+      "meanSeconds": 75,
+      "minTicks": 2250,
+      "maxTicks": 2250
+    }
+  }
+}

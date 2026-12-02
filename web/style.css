@@ -1536,6 +1536,21 @@ html {
   font-size: 12px;
   line-height: 19px;
 }
+.zone-status {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:0 9px;
+  border-left:3px solid #ac88b8;
+  background:#2c2533;
+  color:#e1cbe8;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+.field-strip .zone-status {flex:1 0 auto;width:auto;}
+.zone-status .ico {flex:none;width:16px;height:16px;}
+.zone-status[data-phase="outside"] {color:#fff1e5;background:#593636;border-color:#faad8c;}
+#replay-zone-status {min-height:32px;margin-bottom:8px;}
 .game-actions [data-act='pause'] {
   min-width: 74px;
 }

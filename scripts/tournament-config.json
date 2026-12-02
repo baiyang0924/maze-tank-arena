@@ -2,6 +2,7 @@
   "games": 100,
   "split": "test",
   "mapsPerSplit": 50,
+  "stormMode": "standard",
   "roundSeconds": 25,
   "cols": 6,
   "rows": 5,

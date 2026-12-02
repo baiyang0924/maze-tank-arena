@@ -232,8 +232,8 @@ test('开启后两秒生成首个补给，之后使用配置间隔，关闭则�
   const off=match({powerups:false,roundSeconds:20});frames(off,300);assert.equal(off.items.length,0);
 });
 
-test('回合计时、间歇、下一回合和最高回合数平局',()=>{
-  const g=match({targetScore:2,maxRounds:2});
+test('关闭毒圈保留回合计时、间歇、下一回合和最高回合数平局',()=>{
+  const g=match({targetScore:2,maxRounds:2,stormMode:'off'});
   frames(g,150);assert.equal(g.phase,'intermission');assert.deepEqual(g.roundWinners,[]);
   frames(g,36);assert.equal(g.phase,'playing');assert.equal(g.round,2);
   frames(g,150);assert.equal(g.phase,'finished');assert.deepEqual(g.winners,[]);

@@ -1,5 +1,6 @@
 import {supplies} from './supplies.js';
 import {icon} from './icons.js';
+import {stormModes,stormTiming} from './zone-view.js';
 export const esc = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -72,6 +73,7 @@ export const defaults = {
   seed: 1,
   targetScore: 3,
   roundSeconds: 75,
+  stormMode: 'standard',
   maxRounds: 18,
   teams: false,
   friendlyFire: false,
@@ -248,8 +250,11 @@ export function configForm(draft, edit = false, availablePool = defaults.powerup
     '<h3 class="section-rule">比赛规则</h3><div class="fields">' +
     n('目标分数', 'targetScore', c.targetScore, 1, 20) +
     n('每回合时限（秒）', 'roundSeconds', c.roundSeconds, 5, 300) +
+    (Object.hasOwn(c, 'stormMode') ? field('残局毒圈', 'stormMode', c.stormMode, {choices:stormModes}) : '') +
     n('地图种子', 'seed', c.seed, 0, 4294967295) +
-    '</div><div class="checks">' +
+    '</div>' +
+    (Object.hasOwn(c, 'stormMode') ? '<p class="hint storm-timing">'+stormTiming(c.stormMode,c.roundSeconds)+'</p>' : '') +
+    '<div class="checks">' +
     check('teams', '组队对抗', c.teams) +
     check('powerups', '启用道具', c.powerups) +
     check('selfDamage', '反弹可自伤', c.selfDamage) +

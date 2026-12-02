@@ -3,6 +3,7 @@ import {forgetChase} from './chase-camera.js';
 import {paintArena, tankSprite, textureReady, artworkReady} from './board-art.js';
 import {guidance, battleFlashes, drops, projectiles} from './board-fx.js';
 import {drawShellGuide} from './shell-assist.js';
+import {drawZoneFloor} from './zone-view.js';
 const TAU = Math.PI * 2;
 import {tankRoles} from './perspective.js';
 function shape(c, pts, fill, stroke) {
@@ -239,6 +240,7 @@ export function drawBoard(
   c.drawImage(mazeBackground(canvas,maze,width,height,s),0,0);
   c.setTransform(s,0,0,s,0,0);
   c.translate(12,12);
+  drawZoneFloor(c,state,null,roles);
   drops(c,state);
   for (const path of paths) drawShellGuide(c,path.points,cssWidth/w,path.fan);
   guidance(c,state,roles);

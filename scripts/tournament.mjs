@@ -18,7 +18,8 @@ if(!Number.isInteger(requested)||requested<1||requested>100000||!['train','test'
   throw Error('检查比赛场数、地图集和选手数');
 if(new Set(entries.map(e=>e.name)).size!==entries.length) throw Error('选手名称需要唯一');
 for(const e of entries) if(e.script && !fs.existsSync(path.resolve(root,e.script))) throw Error('没有找到算法文件 '+e.script);
-const baseConfig=normalizeConfig({targetScore:1,maxRounds:1,roundSeconds:settings.roundSeconds,cols:settings.cols,rows:settings.rows});
+const baseConfig=normalizeConfig({targetScore:1,maxRounds:1,roundSeconds:settings.roundSeconds,cols:settings.cols,rows:settings.rows,
+  ...(settings.stormMode===undefined?{}:{stormMode:settings.stormMode})});
 const bundledPython=path.join(root,'runtime/python/python.exe');
 const python=process.env.ARENA_PYTHON ?? (process.platform==='win32' ? (fs.existsSync(bundledPython) ? bundledPython : 'python') : 'python3');
 const dataDir=path.resolve(root,arg('--data',process.env.ARENA_DATA??'data'));

@@ -56,6 +56,21 @@ function steering(delta,c) {
   return {left:delta < -tolerance,right:delta>tolerance};
 }
 
+// 圈边正在靠近时，沿迷宫通道回撤。倒车与前进同速，选转弯较小的一侧。
+function driveToSafety(o) {
+  const storm=o.storm;
+  if(storm?.phase!=='shrinking')return null;
+  const distance=dist(o.self,storm);
+  const margin=o.maze.cell+2*TICK_RATE*storm.radius/Math.max(1,o.remainingTicks);
+  if(distance<=BODY_RADIUS/2 || distance+margin<storm.radius)return null;
+  const waypoint=pursuit(o,storm);
+  const delta=wrap(angleTo(o.self,waypoint)-o.self.angle);
+  const reverse=Math.abs(delta)>Math.PI/2;
+  const turn=reverse?wrap(delta+Math.PI):delta;
+  const moving=Math.abs(turn)<1;
+  return {...steering(turn,o.config),forward:moving&&!reverse,back:moving&&reverse,fire:false};
+}
+
 function firstShotTarget(o,angle,range,maxBounces) {
   const {self,config,maze}=o;
   const targets=[...o.enemies,...(config.friendlyFire?o.allies:[])];
@@ -243,14 +258,14 @@ function planAction(o,difficulty) {
   if(!o?.self.alive || o.phase!=='playing' || !o.enemies.length) return idle;
   const {self,config}=o;
   const target=o.enemies.reduce((nearest,t)=>dist(self,t)<dist(self,nearest)?t:nearest);
-  const waypoint=pursuit(o,target), follow=angleTo(self,waypoint);
-  if(difficulty==='boss')return bossPlan(o,waypoint,steering,bossEvade,pursuit);
+  const waypoint=pursuit(o,target), follow=angleTo(self,waypoint), escape=driveToSafety(o);
+  if(difficulty==='boss')return bossPlan(o,waypoint,steering,bossEvade,pursuit,escape);
   const advanced=difficulty==='hard', easy=difficulty==='easy';
   const reflections=advanced || difficulty==='laika';
   const aim=aimedAngle(o,target,reflections);
   const goal=aim??follow, delta=wrap(goal-self.angle);
-  const plan={...idle,...steering(delta,config),forward:Math.abs(delta)<(easy?.85:1.1)};
-  if(aim!==null && !easy && dist(self,target)<75 && Math.abs(delta)>.42) plan.forward=false;
+  const plan=escape??{...idle,...steering(delta,config),forward:Math.abs(delta)<(easy?.85:1.1)};
+  if(!escape && aim!==null && !easy && dist(self,target)<75 && Math.abs(delta)>.42) plan.forward=false;
   const nextHeading=self.angle+(Number(plan.right)-Number(plan.left))*config.turnSpeed/TICK_RATE;
   if(!self.cooldown) {
     const hit=firstShotTarget(o,nextHeading,Math.min(config.bulletSpeed*config.bulletLife,advanced?400:270),
@@ -259,7 +274,7 @@ function planAction(o,difficulty) {
   }
   if(easy) {
     // 入门对手有规律地停顿，使第一次上手的玩家有机会瞄准。
-    if((o.tick+seedNumber(self.id))%85<30) return idle;
+    if(!escape && (o.tick+seedNumber(self.id))%85<30) return idle;
     if((o.tick>>3)%3===0) plan.fire=false;
   }
   if(advanced || difficulty==='laika') return evade(o,plan,.52);

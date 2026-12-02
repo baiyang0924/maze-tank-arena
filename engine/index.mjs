@@ -4,6 +4,7 @@ import {MINE_PACK, BEAM_CHARGE, addFlash, beamPath, spawnShots, firstImpact, ste
 import {MUZZLE_TRAVEL} from './shot-path.mjs';
 import {travel} from './physics.mjs';
 import {driveStep} from './drive.mjs';
+import {stormPlan,stormState,closestSides} from './storm.mjs';
 export {DEFAULT_CONFIG, DIFFICULTIES, ENGINE_VERSION, TICK_RATE, WEAPON_RULES, normalizeConfig, makeMaze};
 export {LIMITS} from './config.mjs';
 export {botAction} from './policy.mjs';
@@ -55,11 +56,12 @@ function nextRound(g) {
   g.tanks.forEach((t,i)=>{
     const index=points[(i+g.spawnOffset)%points.length];
     const x=(index%cols+.5)*cell, y=(Math.floor(index/cols)+.5)*cell;
-    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,boost:0,burstActive:false,weapon:null,weaponAmmo:0});
+    Object.assign(t,{x,y,angle:Math.atan2(height/2-y,width/2-x),alive:true,cooldown:0,shield:false,rapid:0,boost:0,burstActive:false,weapon:null,weaponAmmo:0,stormTicks:0});
   });
   g.bullets=[]; g.flashes=[]; g.items=[]; g.itemBag=[]; g.phase='playing'; g.remainingTicks=g.config.roundSeconds*TICK_RATE;
   g.roundWinners=[]; g.events=[{type:'roundStart',round:g.round}];
   g.roundTick=0; g.itemState=seedNumber(key+'/items');
+  g.stormPlan=stormPlan(g,key); g.storm=stormState(g.stormPlan,0); g.roundDecider=null;
 }
 
 export function createGame(config={},seats,seed,spawnOffset=0) {
@@ -226,6 +228,32 @@ function advanceShots(g,previous) {
   }
 }
 
+function applyStorm(g) {
+  g.storm=stormState(g.stormPlan,g.roundTick);
+  if (g.storm?.phase!=='shrinking') return;
+  const alive=g.tanks.filter(t=>t.alive);
+  // 炮弹阶段已经产生唯一生还方时，该方直接赢得回合。
+  if (new Set(alive.map(t=>side(g,t))).size<2) return;
+  const lethal=[];
+  for (const t of alive) {
+    t.stormTicks=Math.hypot(t.x-g.storm.x,t.y-g.storm.y)>g.storm.radius?t.stormTicks+1:0;
+    if (t.stormTicks>=g.storm.graceTicks) lethal.push(t);
+  }
+  let protectedSide;
+  if (lethal.length===alive.length) {
+    const closest=closestSides(alive,g.storm,t=>side(g,t));
+    if (closest.size===1) [protectedSide]=closest;
+    g.roundDecider='stormDistance';
+  }
+  for (const t of lethal) {
+    if (side(g,t)===protectedSide) continue;
+    t.alive=false; t.stats.deaths++; t.weapon=null; t.weaponAmmo=0; t.burstActive=false;
+    addFlash(g,'kill',16,{x:t.x,y:t.y,tankId:t.id,color:t.color,angle:t.angle});
+    g.events.push({type:'stormElimination',victim:t.id,x:t.x,y:t.y});
+    for (const item of ['shield','rapid','boost']) endEffect(g,t,item,'destroyed');
+  }
+}
+
 function closeRound(g,surviving) {
   // 回合结算会冻结在途弹体，在最后位置熄火自爆，间歇和下回合不再重复。
   g.bullets=g.bullets.filter(b=>{
@@ -287,14 +315,20 @@ export function step(g,actionsBySeatId={}) {
   for(const t of g.tanks) if(t.alive && fire(g,t,actionsBySeatId[t.id]?.fire===true))pulses.push(t);
   for(const t of pulses)dischargePulse(g,t);
   advanceShots(g,previous);
-  const sides=new Set(g.tanks.filter(t=>t.alive).map(t=>side(g,t)));
+  applyStorm(g);
+  const alive=g.tanks.filter(t=>t.alive);
+  let sides=new Set(alive.map(t=>side(g,t)));
+  if (sides.size>1 && !g.remainingTicks && g.storm) {
+    sides=closestSides(alive,g.storm,t=>side(g,t));
+    g.roundDecider='stormDistance';
+  }
   if(sides.size<=1 || g.remainingTicks===0) closeRound(g,sides);
   return g;
 }
 
 export function snapshot(g) {
   return {version:g.version,engineVersion:ENGINE_VERSION,teams:g.config.teams,seed:g.seed,tick:g.tick,round:g.round,phase:g.phase,remainingTicks:g.remainingTicks,
-    winners:[...g.winners],roundWinners:[...g.roundWinners],reason:g.reason,maze:g.maze,
+    winners:[...g.winners],roundWinners:[...g.roundWinners],reason:g.reason,roundDecider:g.roundDecider,storm:g.storm?{...g.storm}:null,maze:g.maze,
     tanks:g.tanks.map(t=>copyTank(g,t)),bullets:copyList(g.bullets),items:copyList(g.items),flashes:copyList(g.flashes),
     events:g.events.map(e=>e.winners?{...e,winners:[...e.winners]}:{...e})};
 }
@@ -307,6 +341,6 @@ export function observe(g,id) {
     (g.config.teams && t.team===me.team ? allies : enemies).push(copyTank(g,t));
   }
   return {version:1,tick:g.tick,round:g.round,remainingTicks:g.remainingTicks,phase:g.phase,
-    config:g.config,maze:g.maze,self:copyTank(g,me),allies,enemies,bullets:copyList(g.bullets),items:copyList(g.items),
+    config:g.config,maze:g.maze,storm:g.storm?{...g.storm}:null,self:copyTank(g,me),allies,enemies,bullets:copyList(g.bullets),items:copyList(g.items),
     scores:Object.fromEntries(g.tanks.map(t=>[t.id,t.score]))};
 }

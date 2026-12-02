@@ -3,6 +3,7 @@ import {chaseDeck} from './chase-deck.js';
 import {buildWallModels, tankModel, wallModel} from './chase-models.js';
 import {drops, projectiles, guidance, battleFlashes} from './board-fx.js';
 import {drawShellGuide} from './shell-assist.js';
+import {drawZoneFloor} from './zone-view.js';
 
 const scenery=new WeakMap();
 const beam=kind=>kind==='rail'||kind==='phase';
@@ -108,6 +109,7 @@ export function drawChase(canvas,c,state,roles,showNames,view,width,height,paths
   const scenery=world(canvas,maze);
   c.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
   chaseDeck(c,canvas,lens,maze,scenery.key);
+  drawZoneFloor(c,state,lens,roles);
   const objects=[];
   const add=(kind,obj,r)=>{
     const p=project(lens,obj.x,obj.y,3);

@@ -23,6 +23,7 @@ import {
 } from './settings.js';
 import {mountPreview} from './preview.js';
 import {drawBoard} from './board.js';
+import {stormRule, stormTiming, zoneNotice, displayZoneNotice} from './zone-view.js';
 import {LiveMotion} from './controls.js';
 import {WanMotion} from './wan-motion.js';
 import {GuestDrive} from './guest-drive.js';
@@ -106,13 +107,15 @@ function captureFeedback(next) {
     announceUntil = next.tick + 33;
   if (state?.tick === next.tick && state.round === next.round) return;
   for (const event of next.events || []) {
-    const message = itemNotice(event, next);
+    const message = event.type === 'stormElimination'
+      ? (next.tanks.find(t=>t.id===event.victim)?.name ?? '坦克') + ' 被毒圈淘汰'
+      : itemNotice(event, next);
     if (!message) continue;
     if (event.type === 'shot') {
       if (next.tick - (rapidShots.get(event.id) ?? -10000) < 90) continue;
       rapidShots.set(event.id, next.tick);
     }
-    effectFeed.unshift({tick: next.tick, message});
+    effectFeed.unshift({tick: next.tick, message, icon:event.type==='stormElimination'?'zone':'layers'});
     effectFeed = effectFeed.slice(0, 4);
   }
 }
@@ -477,6 +480,7 @@ function roomRules(c) {
   const list = [
     ['目标分数', c.targetScore + ' 分'],
     ['回合时限', c.roundSeconds + ' 秒'],
+    ...(Object.hasOwn(c, 'stormMode') ? [['残局毒圈', stormRule(c)]] : []),
     ['迷宫尺寸', c.cols + ' × ' + c.rows],
     ['随机种子', c.seed],
     ['组队模式', c.teams ? '开启' : '关闭'],
@@ -656,7 +660,7 @@ function showGame() {
     button('stats', '对局统计', 'stats') +
     button('items', '道具图鉴', 'layers') +
     button('leave', '离开房间', 'exit') +
-    '</div></div><div class="game-layout live-layout"><section class="game-field"><div class="arena-status"><div class="game-meta" id="game-meta"></div><div class="field-strip"><div class="field-legend" id="field-legend"></div><div class="field-callout" id="field-status" role="status" hidden></div><div id="supply-feed" class="supply-feed" aria-live="polite" hidden></div></div></div><div class="board-wrap live-board"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div class="toolbar game-actions">' +
+    '</div></div><div class="game-layout live-layout"><section class="game-field"><div class="arena-status"><div class="game-meta" id="game-meta"></div><div class="field-strip"><div class="field-legend" id="field-legend"></div><div class="field-callout" id="field-status" role="status" hidden></div><div id="zone-status" class="zone-status" hidden>'+icon('zone')+'<span></span></div><div id="supply-feed" class="supply-feed" aria-live="polite" hidden></div></div></div><div class="board-wrap live-board"><canvas id="game-board" class="game-board" aria-label="实时迷宫坦克对局"></canvas><div id="game-overlay" class="overlay" hidden></div></div><div class="toolbar game-actions">' +
     (host
       ? button(
           'pause',
@@ -753,6 +757,8 @@ function drawLive(force = false) {
   const ended = state.phase === 'finished' || room.phase === 'finished',
     paused = room.phase === 'paused',
     between = state.phase === 'intermission';
+  const notice = !paused && !go ? zoneNotice(state,localOwners()) : null;
+  displayZoneNotice($('#zone-status'),notice);
   const signature = [
     state.round,
     clock(state.remainingTicks),
@@ -761,6 +767,7 @@ function drawLive(force = false) {
     lastSaved,
     seconds,
     go,
+    notice?.phase,
     effectFeed[0]?.tick,
     ...state.tanks.flatMap((t) => [t.score, t.alive, t.shield, t.weapon, t.weaponAmmo, t.activeMines, Math.ceil(t.rapid / 30), Math.ceil((t.boost || 0)/30), t.bulletsInFlight]),
   ].join('/');
@@ -817,10 +824,10 @@ function drawLive(force = false) {
   const feed = $('#supply-feed'),
     visible = effectFeed.filter((e) => state.tick - e.tick <= 150);
   feed.hidden = !visible.length || !callout.hidden;
-  const log = visible.map((e) => '<div>' + icon('layers') + esc(e.message) + '</div>').join('');
+  const log = visible.map((e) => '<div>' + icon(e.icon) + esc(e.message) + '</div>').join('');
   if (feed.innerHTML !== log) feed.innerHTML = log;
   const legend=$('#field-legend');
-  legend.hidden=!callout.hidden||!feed.hidden;
+  legend.hidden=!callout.hidden||!feed.hidden||!!notice;
   const guide=teams ? '同色车尾是同队　▶ 我　◇ 队友　‹ 敌方' : localOwners().length?'金色车尾标记是我　◇ 队友　‹ 敌方':'观战视角 · 参赛者名称和队伍见比分板';
   if(legend.textContent!==guide)legend.textContent=guide;
   const overlay = $('#game-overlay');
@@ -832,6 +839,7 @@ function drawLive(force = false) {
       '</div><h2>' +
       (paused ? '比赛暂停' : esc(winnerText(state, between))) +
       '</h2><p class="hint">' +
+      (state.roundDecider === 'stormDistance' ? '本回合按距圈心远近判定 · ' : '') +
       (ended ? '整场比赛结束' : between ? '下一回合即将开始' : '等待房主继续对局') +
       '</p><div class="row">' +
       (ended && lastSaved
@@ -1088,7 +1096,7 @@ async function startReplay(id) {
     button('replay-step', '逐帧', 'step') +
     '<label class="screen-reader" for="replay-speed">播放速度</label><select id="replay-speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select><label class="screen-reader" for="replay-range">回放进度</label><input id="replay-range" type="range" min="0" max="0" value="0"><span id="replay-frame" class="mini"></span></div><div id="replay-error" class="error"></div></section><aside class="panel"><div class="panel-head">' +
     sectionTitle('帧内比分', 'SCORE') + focusButton +
-    '</div><div id="scores"></div><div class="row section-rule">' +
+    '</div><div id="replay-zone-status" class="zone-status" hidden>'+icon('zone')+'<span></span></div><div id="scores"></div><div class="row section-rule">' +
     button('stats', '统计', 'stats', 'tiny') +
     button('replay-download', '导出记录', 'download', 'tiny') +
     '</div></aside></div>';
@@ -1109,6 +1117,7 @@ function paintReplay(r, frame, instant=false) {
   const teams = frame.teams ?? r.teams ?? false,
     roles = tankRoles(frame.tanks, [], teams);
   paintBoard($('#replay-board'), frame, roles, !r.playing, [], instant);
+  displayZoneNotice($('#replay-zone-status'),zoneNotice(frame));
   showFocus(frame,[]);
   $('#scores').innerHTML = scoreCards({...frame, teams}, roles);
 }
@@ -1438,7 +1447,9 @@ async function handle(action, e) {
       'rules',
       '经典规则',
       'FIELD MANUAL',
-      '<h3>赢下回合</h3><p class="hint">每回合最后存活的坦克或队伍得 1 分。达到目标分数即赢下整场比赛。同时击毁可能产生平局。炮弹碰墙后会反弹，默认允许反弹自伤。</p><h3 class="section-rule">道具图鉴</h3>' +
+      '<h3>赢下回合</h3><p class="hint">每回合最后存活的坦克或队伍得 1 分。达到目标分数即赢下整场比赛。同时击毁可能产生平局。炮弹碰墙后会反弹，默认允许反弹自伤。</p>' +
+      (Object.hasOwn(info.defaultConfig, 'stormMode') ? '<h3 class="section-rule">残局毒圈</h3><p class="hint">缩圈预警出现时，四个白色箭头标出圈心。紫色边线外是危险区，连续停留 2 秒会被淘汰，及时回圈即可重置计时。如果时间耗尽仍有多方存活，离圈心最近的一方得分，等距平局。房主可在比赛规则中调整毒圈开始的时间或关闭毒圈。</p>' : '') +
+      '<h3 class="section-rule">道具图鉴</h3>' +
         itemGuide(room?.config)
     );
     return;
@@ -1562,7 +1573,12 @@ document.addEventListener('click', (e) => {
   if (el.dataset.act) handle(el.dataset.act, el).catch((err) => userError(err.message));
 });
 document.addEventListener('input', e=>{
-  if(e.target.form?.id==='config-form')updateSupplySettings(e.target);
+  const form=e.target.form;
+  if(form?.id!=='config-form')return;
+  updateSupplySettings(e.target);
+  if(form.elements.stormMode && ['stormMode','roundSeconds'].includes(e.target.name) && form.elements.roundSeconds.validity.valid) {
+    form.querySelector('.storm-timing').textContent=stormTiming(form.elements.stormMode.value,form.elements.roundSeconds.valueAsNumber);
+  }
 });
 document.addEventListener('change', (e) => {
   if (e.target.closest('#join-form') && e.target.name === 'role')
