@@ -1,15 +1,17 @@
 {
-  "date": "2026-12-01T13:26:54.7633449+08:00",
-  "release": "1.8.0",
-  "sha256": "EA28A842F23CFA057414019E65645940ADA32A1F08E1F28ECD54453BFDD4D502",
-  "bytes": 122689705,
-  "standalone": "PATH 中无系统 Node/Python",
-  "repeatLaunchSamePID": true,
-  "networkMatch": "两端正常完成击毁和记分",
-  "features": "异地直连、中继回退、压缩状态、驾驶与抖动回归通过",
-  "algorithmMatch": "真实 Python 程序两场换位",
-  "stop": true,
-  "portableFullTests": 114,
-  "matchedWorkspaceFiles": 151,
-  "testLog": "1.8/便携环境完整回归.log"
+  "release": "1.9.0",
+  "sha256": "0c955eecba42cfa62036124a479b0c251422d8b7e7ff0d2b26a99850abaf685c",
+  "bytes": 123812075,
+  "matchedFiles": 585,
+  "checkedAt": "2026-12-02T14:56:42.813303+08:00",
+  "portableChecks": [
+    "系统 Node/Python 不在 PATH 内",
+    "重复启动复用同一进程",
+    "双端实战击毁",
+    "双浏览器毒圈与录像、五档人机、历代回放",
+    "双 Python 选手两场",
+    "停止服务"
+  ],
+  "portableTargetedTests": 16,
+  "sourceFullTests": 122
 }
